@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bassam Zakaria · Senior Software Engineer & Squad Lead</title>
+<meta name="description" content="Senior software engineer and squad lead with 9+ years building web and mobile products. React, Next.js, NestJS, TypeScript, AWS. Based in Cairo, open to roles in the Gulf and the EU.">
+<link rel="canonical" href="https://bassamzakaria.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Bassam Zakaria · Senior Software Engineer & Squad Lead">
+<meta property="og:description" content="9+ years building web and mobile products, from Hollywood delivery systems to a white-label real-estate platform. Open to roles in the Gulf and the EU.">
+<meta property="og:url" content="https://bassamzakaria.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='2' y='5' width='26' height='22' rx='3' fill='%23F2B705' stroke='%2313203A' stroke-width='2'/%3E%3Cpath d='M2 12h26' stroke='%2313203A' stroke-width='2'/%3E%3Crect x='12' y='5' width='6' height='7' fill='%2313203A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+  :root {
+    --paper: #F3F5F7;
+    --surface: #FFFFFF;
+    --ink: #13203A;
+    --muted: #556076;
+    --line: #D3D9E2;
+    --signal: #F2B705;
+    --on-signal: #13203A;
+    --ok: #1C7F53;
+    --focus: #2F5BD3;
+    --font: "Archivo", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0F1726; --surface: #162036; --ink: #E8ECF2; --muted: #9AA5B8;
+      --line: #2A3651; --ok: #3BB27D; --focus: #8AA8FF; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0F1726; --surface: #162036; --ink: #E8ECF2; --muted: #9AA5B8;
+    --line: #2A3651; --ok: #3BB27D; --focus: #8AA8FF; color-scheme: dark;
+  }
+  :root[lang="ar"] { --font: "IBM Plex Sans Arabic", "Archivo", system-ui, sans-serif; }
+
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 24px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--signal); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+  .skip { position: absolute; inset-inline-start: 16px; top: -60px; background: var(--ink); color: var(--paper); padding: 8px 12px; border-radius: 6px; z-index: 10; }
+  .skip:focus { top: 12px; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 56px 0; }
+  h2 { font-size: 28px; line-height: 1.15; margin: 0 0 6px; font-weight: 800; font-stretch: 110%; letter-spacing: -0.01em; }
+  .intro { color: var(--muted); margin: 0 0 28px; }
+
+  /* hero */
+  .top { display: flex; justify-content: flex-end; padding-top: 20px; }
+  .lang { font: inherit; font-size: 15px; font-weight: 600; background: transparent; color: var(--ink); border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .lang:hover { border-color: var(--ink); }
+  .hero { padding: 48px 0 24px; }
+  .hero h1 { font-size: clamp(44px, 9vw, 88px); line-height: .95; margin: 0 0 16px; font-weight: 800; font-stretch: 118%; letter-spacing: -0.02em; }
+  :root[lang="ar"] .hero h1 { font-weight: 700; letter-spacing: 0; line-height: 1.15; }
+  .hero .role { font-size: 21px; font-weight: 600; margin: 0 0 14px; }
+  .hero .pitch { max-width: 60ch; margin: 0 0 28px; color: var(--muted); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; padding: 10px 18px; border-radius: 10px; border: 1.5px solid var(--ink); color: var(--ink); background: transparent; cursor: pointer; }
+  .btn.primary { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
+  .btn:hover { transform: translateY(-1px); }
+  .label { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; max-width: 520px; padding: 16px 18px; border: 2px dashed var(--line); border-radius: 12px; font-size: 15px; }
+  .label dt { color: var(--muted); }
+  .label dd { margin: 0; font-weight: 600; }
+  .label .code { font-family: var(--mono); font-weight: 500; letter-spacing: .04em; }
+  .status-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); margin-inline-end: 8px; box-shadow: 0 0 0 0 var(--ok); animation: ping 2.4s ease-out infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); } 70%, 100% { box-shadow: 0 0 0 8px transparent; } }
+
+  /* journey */
+  .track { position: relative; list-style: none; margin: 0; padding: 0 0 0 0; padding-inline-start: 56px; }
+  .track::before { content: ""; position: absolute; inset-inline-start: 19px; top: 14px; bottom: 14px; width: 3px; background: repeating-linear-gradient(to bottom, var(--line) 0 10px, transparent 10px 16px); }
+  .stop { position: relative; padding: 4px 0 44px; transition: opacity .4s; }
+  .stop:last-child { padding-bottom: 8px; }
+  .stop .dot { position: absolute; inset-inline-start: -46px; top: 8px; width: 21px; height: 21px; border-radius: 50%; background: var(--paper); border: 3px solid var(--line); display: grid; place-items: center; }
+  .stop.done .dot { border-color: var(--ok); background: var(--ok); }
+  .stop.done .dot::after { content: ""; width: 5px; height: 9px; border: solid var(--paper); border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
+  .stop.next .dot { border-style: dashed; border-color: var(--muted); }
+  .when { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+  .chip { font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; border: 1.5px solid currentColor; }
+  .stop.now .chip { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
+  .stop.done .chip { color: var(--ok); }
+  .stop h3 { margin: 0; font-size: 24px; font-weight: 800; font-stretch: 108%; line-height: 1.2; }
+  .stop .title { font-weight: 600; margin: 2px 0 6px; }
+  .stop .where { color: var(--muted); margin: 0 0 12px; font-size: 15px; }
+  .points { margin: 0 0 14px; padding-inline-start: 20px; }
+  .points li { margin-bottom: 6px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; font-weight: 600; }
+  .stop video { display: block; width: 100%; max-width: 560px; border-radius: 10px; margin-bottom: 14px; background: #000; }
+  .stop.next .card { padding: 18px; border: 2px dashed var(--line); border-radius: 12px; }
+  .stop.next p { margin: 0 0 14px; }
+  .pkg { position: absolute; inset-inline-start: 6px; top: 0; width: 30px; height: 30px; transition: top .55s cubic-bezier(.3,.7,.2,1); z-index: 2; pointer-events: none; filter: drop-shadow(0 4px 8px rgba(19,32,58,.25)); }
+  .flash { animation: flash 1.8s ease; border-radius: 12px; }
+  @keyframes flash { 0%, 60% { box-shadow: 0 0 0 4px var(--signal); background: color-mix(in srgb, var(--signal) 10%, transparent); } 100% { box-shadow: 0 0 0 4px transparent; } }
+
+  /* projects */
+  .projects { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--line); }
+  .project { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 20px 4px; border-bottom: 1.5px solid var(--line); }
+  .project h3 { margin: 0; font-size: 19px; font-weight: 700; }
+  .project p { margin: 0; color: var(--muted); grid-column: 1 / -1; max-width: 64ch; }
+  .project .tech { grid-column: 1 / -1; font-size: 14px; }
+  .project .go { font-size: 15px; font-weight: 600; align-self: center; white-space: nowrap; }
+  .private { font-size: 14px; color: var(--muted); align-self: center; }
+
+  /* skills */
+  .skills { margin: 0; display: grid; grid-template-columns: minmax(150px, auto) 1fr; gap: 14px 24px; }
+  .skills dt { font-weight: 700; }
+  .skills dd { margin: 0; color: var(--muted); }
+
+  footer { padding: 56px 0 120px; }
+  footer .small { color: var(--muted); font-size: 14px; margin-top: 28px; }
+
+  /* agent */
+  .ask { position: fixed; inset-inline-end: 20px; bottom: 20px; z-index: 20; display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 16px; font-weight: 700; padding: 12px 18px; border-radius: 999px; border: 0; background: var(--ink); color: var(--paper); cursor: pointer; box-shadow: 0 10px 30px rgba(15,23,38,.3); }
+  .ask .bubble-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--signal); }
+  .panel { position: fixed; inset-inline-end: 20px; bottom: 82px; z-index: 20; width: min(380px, calc(100vw - 32px)); max-height: min(560px, calc(100dvh - 120px)); display: flex; flex-direction: column; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-radius: 16px; box-shadow: 0 20px 60px rgba(15,23,38,.3); transform-origin: bottom right; transition: transform .2s, opacity .2s, visibility .2s; }
+  :root[dir="rtl"] .panel { transform-origin: bottom left; }
+  .panel[hidden] { display: flex; visibility: hidden; opacity: 0; transform: scale(.94) translateY(8px); pointer-events: none; }
+  .panel header { display: flex; justify-content: space-between; align-items: start; gap: 12px; padding: 16px 16px 10px; }
+  .panel h2 { font-size: 18px; margin: 0; font-stretch: 100%; }
+  .panel .hint { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .x { font: inherit; font-size: 22px; line-height: 1; background: none; border: 0; color: var(--muted); cursor: pointer; padding: 4px 8px; }
+  .log { flex: 1; overflow-y: auto; padding: 4px 16px 12px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 88%; padding: 9px 13px; border-radius: 14px; font-size: 15px; line-height: 1.45; }
+  .me { align-self: flex-end; background: var(--ink); color: var(--paper); border-end-end-radius: 4px; }
+  .bot { align-self: flex-start; background: var(--paper); border-end-start-radius: 4px; }
+  .typing::after { content: "▍"; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .qs { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px 16px; border-top: 1.5px solid var(--line); max-height: 170px; overflow-y: auto; }
+  .q { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; text-align: start; }
+  .q:hover { border-color: var(--ink); }
+  .q:disabled { opacity: .4; cursor: default; }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    section { padding: 44px 0; }
+    .track { padding-inline-start: 48px; }
+    .track::before { inset-inline-start: 15px; }
+    .stop .dot { inset-inline-start: -42px; }
+    .pkg { inset-inline-start: 2px; }
+    .skills { grid-template-columns: 1fr; gap: 4px; }
+    .skills dd { margin-bottom: 12px; }
+    .panel { inset-inline: 8px; width: auto; bottom: 76px; max-height: 70dvh; }
+    .ask { inset-inline-end: 16px; bottom: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#journey" data-t="skip">Skip to career</a>
+<noscript><p class="wrap">Bassam Zakaria, Senior Software Engineer & Squad Lead. <a href="mailto:bassam.s.zakaria@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/bassam-zakaria/">LinkedIn</a> · <a href="https://github.com/bassamZakaria">GitHub</a></p></noscript>
+
+<div class="wrap">
+  <div class="top"><button class="lang" id="lang" type="button"></button></div>
+  <header class="hero" id="hero"></header>
+</div>
+<main class="wrap">
+  <section id="journey" aria-labelledby="journey-h"></section>
+  <section id="projects" aria-labelledby="projects-h"></section>
+  <section id="skills" aria-labelledby="skills-h"></section>
+</main>
+<footer class="wrap" id="contact"></footer>
+
+<button class="ask" id="ask" type="button" aria-expanded="false" aria-controls="panel"><span class="bubble-dot" aria-hidden="true"></span><span data-t="ask"></span></button>
+<div class="panel" id="panel" role="dialog" aria-labelledby="panel-h" hidden>
+  <header>
+    <div><h2 id="panel-h" data-t="chatTitle"></h2><p class="hint" data-t="chatHint"></p></div>
+    <button class="x" id="close" type="button" data-t-label="close">×</button>
+  </header>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="qs" id="qs"></div>
+</div>
+
+<script>
+const Lang = Object.freeze({ EN: 'en', AR: 'ar' });
+const Kind = Object.freeze({ NEXT: 'next', NOW: 'now', DONE: 'done' });
+
+const EMAIL = 'bassam.s.zakaria@gmail.com';
+const LINKEDIN = 'https://www.linkedin.com/in/bassam-zakaria/';
+const GITHUB = 'https://github.com/bassamZakaria';
+
+const UI = {
+  skip: { en: 'Skip to career', ar: 'انتقل إلى المسار المهني' },
+  langBtn: { en: 'عربي', ar: 'English' },
+  name: { en: 'Bassam Zakaria', ar: 'بسام زكريا' },
+  role: { en: 'Senior Software Engineer & Squad Lead', ar: 'مهندس برمجيات أول وقائد فريق' },
+  pitch: {
+    en: 'I build web and mobile products and lead the teams that ship them. 9+ years, from delivery systems for Hollywood studios to a real-estate platform that runs three developer brands from one codebase.',
+    ar: 'أبني منتجات الويب والموبايل وأقود الفرق التي تطلقها. أكثر من 9 سنوات من الخبرة، من أنظمة التسليم لاستوديوهات هوليوود إلى منصة عقارية تخدم ثلاث شركات تطوير من كود واحد.',
+  },
+  email: { en: 'Email me', ar: 'راسلني' },
+  basedIn: { en: 'Based in', ar: 'مقيم في' },
+  basedInV: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
+  openTo: { en: 'Open to', ar: 'منفتح على' },
+  openToV: { en: 'Saudi Arabia, UAE, Germany & the EU (EU Blue Card eligible)', ar: 'السعودية والإمارات وألمانيا ودول الاتحاد الأوروبي (مؤهل للبطاقة الزرقاء الأوروبية)' },
+  status: { en: 'Status', ar: 'الحالة' },
+  statusV: { en: 'Open to new roles', ar: 'متاح لفرص جديدة' },
+  tracking: { en: 'Tracking no.', ar: 'رقم التتبع' },
+  journeyH: { en: 'Career, tracked', ar: 'المسار المهني' },
+  journeyIntro: { en: 'Newest first. Scroll down to go back in time.', ar: 'الأحدث أولاً. مرّر للأسفل للعودة بالزمن.' },
+  chip: {
+    [Kind.NEXT]: { en: 'Next stop', ar: 'المحطة التالية' },
+    [Kind.NOW]: { en: 'Now', ar: 'الآن' },
+    [Kind.DONE]: { en: 'Delivered', ar: 'تم التسليم' },
+  },
+  projectsH: { en: 'Things I built', ar: 'مشاريع بنيتها' },
+  projectsIntro: { en: 'Side projects and tools. The code is on GitHub unless it says private.', ar: 'مشاريع جانبية وأدوات. الكود متاح على GitHub ما لم يُذكر أنه خاص.' },
+  viewCode: { en: 'View code', ar: 'عرض الكود' },
+  private: { en: 'Private repo', ar: 'مستودع خاص' },
+  skillsH: { en: 'Skills', ar: 'المهارات' },
+  contactH: { en: "Let's talk", ar: 'لنتحدث' },
+  contactText: { en: 'Email is the fastest way to reach me.', ar: 'البريد الإلكتروني هو أسرع طريقة للتواصل معي.' },
+  footer: { en: 'Plain HTML, hosted on GitHub Pages.', ar: 'صفحة HTML بسيطة على GitHub Pages.' },
+  ask: { en: 'Ask me', ar: 'اسألني' },
+  chatTitle: { en: 'Quick answers', ar: 'إجابات سريعة' },
+  chatHint: { en: 'Pick a question. The page jumps to where it happened.', ar: 'اختر سؤالاً وستنتقل الصفحة إلى مكانه.' },
+  chatHello: { en: "Hi, I'm a scripted guide to Bassam's work. What would you like to know?", ar: 'مرحباً، أنا دليل مُعدّ مسبقاً لأعمال بسام. ماذا تريد أن تعرف؟' },
+  close: { en: 'Close', ar: 'إغلاق' },
+};
+
+// To add a job: put a new item right after the NEXT stop and change the old NOW stop to DONE.
+const STOPS = [
+  {
+    id: 'next', kind: Kind.NEXT,
+    org: { en: 'Your team', ar: 'فريقك' },
+    text: { en: "Hiring a squad lead? I'm open to roles in Saudi Arabia, the UAE, Germany and the EU.", ar: 'تبحث عن قائد فريق؟ أنا منفتح على فرص في السعودية والإمارات وألمانيا ودول الاتحاد الأوروبي.' },
+  },
+  {
+    id: 'minly', kind: Kind.NOW,
+    when: { en: '2021 – present', ar: '2021 – الآن' },
+    org: { en: 'Minly', ar: 'Minly' },
+    title: UI.role,
+    where: { en: 'Cairo, Egypt. A celebrity–fan platform for the Middle East, plus products for sister companies.', ar: 'القاهرة، مصر. منصة تجمع المشاهير بجمهورهم في الشرق الأوسط، إلى جانب منتجات لشركات شقيقة.' },
+    points: [
+      { en: 'Lead a 3-person squad on a white-label real-estate platform: one codebase serves Grova, Noor Khuzam and ORA Developers, each with its own brand and full Arabic support.', ar: 'أقود فريقاً من 3 مهندسين على منصة عقارية قابلة لإعادة التخصيص: كود واحد يخدم Grova ونور خزام وORA Developers، لكلٍّ منها هويته الخاصة ودعم كامل للعربية.' },
+      { en: 'Designed most of its architecture, and work directly with client teams to turn their needs into shipped features.', ar: 'صممت معظم بنيتها التقنية، وأعمل مباشرة مع فرق العملاء لتحويل احتياجاتهم إلى ميزات تُطلق فعلياً.' },
+      { en: "Delivered the web front-end for Minly Live, the region's first interactive online concert platform, watched live by about 60,000 fans.", ar: 'سلّمت واجهة الويب لـ Minly Live، أول منصة حفلات تفاعلية أونلاين في المنطقة، وتابعها مباشرة نحو 60 ألف معجب.' },
+      { en: 'Helped build real-time AI chat moderation in Arabic and English that learns from admin decisions.', ar: 'شاركت في بناء نظام إشراف فوري على المحادثات بالذكاء الاصطناعي بالعربية والإنجليزية، يتعلم من قرارات المشرفين.' },
+      { en: 'Shipped Video Shoutouts, Minly Learn and the Minly apps (100K+ Android installs).', ar: 'أطلقت Video Shoutouts وMinly Learn وتطبيقات Minly (أكثر من 100 ألف تثبيت على أندرويد).' },
+      { en: 'Brought AI agents into daily delivery, with Claude Code skills for code review, security review and Figma-to-React.', ar: 'أدخلت وكلاء الذكاء الاصطناعي في العمل اليومي للفريق عبر مهارات Claude Code لمراجعة الكود ومراجعة الأمان وتحويل تصاميم Figma إلى React.' },
+    ],
+    links: [
+      { label: { en: 'Grova website', ar: 'موقع Grova' }, href: 'https://grovadevelopments.com/' },
+      { label: { en: 'ORA app on the App Store', ar: 'تطبيق ORA على App Store' }, href: 'https://apps.apple.com/app/id6756376478' },
+      { label: { en: 'Minly', ar: 'Minly' }, href: 'https://minlyapp.com/' },
+    ],
+  },
+  {
+    id: 'crossworkers', kind: Kind.DONE,
+    when: { en: '2020 – 2021', ar: '2020 – 2021' },
+    org: { en: 'Crossworkers', ar: 'Crossworkers' },
+    title: { en: 'Senior Front-End Engineer', ar: 'مهندس واجهات أمامية أول' },
+    where: { en: 'Cairo, Egypt. A Danish software offshoring company.', ar: 'القاهرة، مصر. شركة دنماركية لتطوير البرمجيات.' },
+    points: [
+      { en: "Owned the React and Material UI front-end of MyAmesto, a Norwegian client's platform that automates task workflows between employees and customers.", ar: 'توليت الواجهة الأمامية لمنصة MyAmesto باستخدام React وMaterial UI، وهي منصة لعميل نرويجي تؤتمت سير المهام بين الموظفين والعملاء.' },
+      { en: 'Tested it with Jest, React Testing Library and Cypress.', ar: 'واختبرتها باستخدام Jest وReact Testing Library وCypress.' },
+    ],
+  },
+  {
+    id: 'pixelogic', kind: Kind.DONE,
+    when: { en: '2017 – 2020', ar: '2017 – 2020' },
+    org: { en: 'Pixelogic Media', ar: 'Pixelogic Media' },
+    title: { en: 'Software Engineer', ar: 'مهندس برمجيات' },
+    where: { en: 'Cairo, Egypt. Localization and post-production for Hollywood studios.', ar: 'القاهرة، مصر. خدمات الترجمة وما بعد الإنتاج لاستوديوهات هوليوود.' },
+    points: [
+      { en: 'Built the task and asset distribution system behind localization deliveries for Netflix, Sony Pictures, Amazon, Disney and Apple, with progress visible to the studios.', ar: 'بنيت نظام توزيع المهام والملفات الذي أدار عمليات تسليم الترجمة لـ Netflix وSony Pictures وAmazon وDisney وApple، مع متابعة التقدم مباشرة من الاستوديوهات.' },
+      { en: 'Digitized film delivery to cinemas for Sony and Disney, and built Blu-ray authoring tools for FOX and Warner Bros.', ar: 'حوّلت تسليم الأفلام إلى دور السينما رقمياً لصالح Sony وDisney، وبنيت أدوات إعداد أقراص Blu-ray لـ FOX وWarner Bros.' },
+    ],
+  },
+  {
+    id: 'education', kind: Kind.DONE,
+    when: { en: '2011 – 2016', ar: '2011 – 2016' },
+    org: { en: 'AAST', ar: 'الأكاديمية العربية' },
+    title: { en: 'B.Sc. Computer Engineering', ar: 'بكالوريوس هندسة الحاسبات' },
+    where: { en: 'Arab Academy for Science, Technology & Maritime Transport, Alexandria, Egypt.', ar: 'الأكاديمية العربية للعلوم والتكنولوجيا والنقل البحري، الإسكندرية، مصر.' },
+    points: [
+      { en: 'Competed in ACM ECPC 2012 and the ACM Alexandria contest 2012–2013; member and mentor in the AAST ACM student chapter.', ar: 'شاركت في مسابقة ACM ECPC 2012 ومسابقة ACM الإسكندرية 2012–2013، وكنت عضواً ومرشداً في فرع ACM الطلابي بالأكاديمية.' },
+    ],
+  },
+];
+
+const PROJECTS = [
+  {
+    id: 'flow', name: { en: 'Flow', ar: 'Flow' }, private: true,
+    desc: { en: 'A configurable tool for running software projects: each team defines its own lifecycle, and AI agents plug in through an MCP server. I built it solo; the whole team adopted it and it replaced Jira and ClickUp at Minly.', ar: 'أداة قابلة للتخصيص لإدارة مشاريع البرمجيات: كل فريق يحدد دورة عمله الخاصة، ويتصل بها وكلاء الذكاء الاصطناعي عبر خادم MCP. بنيتها بمفردي، واعتمدها الفريق كاملاً لتحل محل Jira وClickUp في Minly.' },
+    tech: 'MCP · AI agents',
+  },
+  {
+    id: 'mezan', name: { en: 'Mezan ERP', ar: 'ميزان ERP' }, repo: 'mezan-erp',
+    desc: { en: 'Arabic-first accounting and ERP for small businesses, built with Claude Code agents. One TypeScript codebase runs as a cloud web app and a fully offline desktop app. Sold to CYAG.', ar: 'نظام محاسبة وERP للشركات الصغيرة يضع العربية أولاً، بُني بمساعدة وكلاء Claude Code. كود TypeScript واحد يعمل كتطبيق ويب سحابي وكتطبيق سطح مكتب يعمل دون إنترنت. تم بيعه لشركة CYAG.' },
+    tech: 'TypeScript · Electron',
+  },
+  {
+    id: 'wayfin', name: { en: 'Wayfin', ar: 'Wayfin' }, repo: 'wayfin',
+    desc: { en: 'A bilingual Arabic/English hotel booking demo, with a web app and a mobile app in one monorepo.', ar: 'تطبيق تجريبي لحجز الفنادق بالعربية والإنجليزية، بنسخة ويب وأخرى للموبايل في مستودع واحد.' },
+    tech: 'Next.js · React Native · RTK Query · Turborepo',
+  },
+  {
+    id: 'zero-presence', name: { en: 'Zero Presence', ar: 'Zero Presence' }, repo: 'zero-presence',
+    desc: { en: 'A Chrome extension that removes your likes, reposts and comments on Instagram, TikTok, Facebook and X.', ar: 'إضافة لمتصفح Chrome تحذف إعجاباتك ومشاركاتك وتعليقاتك على Instagram وTikTok وFacebook وX.' },
+    tech: 'JavaScript · Chrome extension',
+  },
+  {
+    id: 'auth', name: { en: 'NestJS + Next.js auth', ar: 'مصادقة NestJS + Next.js' }, repo: 'nestjs-nextjs-auth',
+    desc: { en: 'A sign-up and sign-in module with a NestJS API and a Next.js front-end.', ar: 'وحدة تسجيل ودخول بواجهة برمجية NestJS وواجهة Next.js.' },
+    tech: 'NestJS · MongoDB · Next.js',
+  },
+  {
+    id: 'cyag-devops', name: { en: 'CYAG infrastructure', ar: 'البنية التحتية لـ CYAG' }, repo: 'cyag-devops',
+    desc: { en: 'Infrastructure as code and deploy workflows for every CYAG app, starting with Mezan.', ar: 'بنية تحتية ككود وسير عمل النشر لكل تطبيقات CYAG، بدءاً بميزان.' },
+    tech: 'Terraform · CI/CD',
+  },
+];
+
+const SKILLS = [
+  { group: { en: 'Front-end & mobile', ar: 'الواجهات والموبايل' }, items: 'React, React Native, Next.js, TypeScript, Material UI, Redux, React Query, Storybook, Arabic/RTL' },
+  { group: { en: 'Back-end', ar: 'الخلفية' }, items: 'Node.js, NestJS, Spring Boot, PostgreSQL, DynamoDB, Redis, RabbitMQ, WebSockets' },
+  { group: { en: 'Cloud', ar: 'السحابة' }, items: 'AWS (Lambda, ECS, SQS, Cognito, S3, CloudFront), Docker, Terraform, GitHub Actions' },
+  { group: { en: 'AI', ar: 'الذكاء الاصطناعي' }, items: 'OpenAI API, Arabic/English LLMs, Claude Code, MCP, AI agents' },
+  { group: { en: 'Leadership', ar: 'القيادة' }, items: { en: 'Squad leadership, client requirements, sprint planning, mentoring', ar: 'قيادة الفرق، جمع متطلبات العملاء، تخطيط السبرنت، الإرشاد' } },
+];
+
+const QA = [
+  { target: 'stop-minly', q: { en: 'What do you do now?', ar: 'ماذا تعمل حالياً؟' }, a: { en: "I'm a senior engineer and squad lead at Minly. My squad builds a white-label real-estate platform for three property developers in Egypt and Saudi Arabia.", ar: 'أعمل مهندساً أول وقائد فريق في Minly. يبني فريقي منصة عقارية قابلة لإعادة التخصيص لثلاث شركات تطوير عقاري في مصر والسعودية.' } },
+  { target: 'stop-minly', q: { en: 'Have you led a team?', ar: 'هل قدت فريقاً من قبل؟' }, a: { en: "Yes. I lead a 3-person squad: sprint planning, 1:1s and mentoring. I also led one of Minly's internship programs, which ended in a hire.", ar: 'نعم، أقود فريقاً من 3 مهندسين: تخطيط السبرنت والاجتماعات الفردية والإرشاد. كما قدت أحد برامج التدريب في Minly وانتهى بتوظيف أحد المتدربين.' } },
+  { target: 'stop-minly', q: { en: "What's the biggest thing you shipped?", ar: 'ما أكبر مشروع أطلقته؟' }, a: { en: "The web front-end for Minly Live, the region's first interactive online concert platform. About 60,000 fans watched live.", ar: 'واجهة الويب لـ Minly Live، أول منصة حفلات تفاعلية أونلاين في المنطقة، وتابعها مباشرة نحو 60 ألف معجب.' } },
+  { target: 'stop-pixelogic', q: { en: 'Have you worked with big clients?', ar: 'هل عملت مع عملاء كبار؟' }, a: { en: 'Yes. At Pixelogic I built the system that ran localization deliveries for Netflix, Disney, Sony Pictures, Amazon and Apple.', ar: 'نعم، في Pixelogic بنيت النظام الذي أدار عمليات تسليم الترجمة لـ Netflix وDisney وSony Pictures وAmazon وApple.' } },
+  { target: 'project-flow', q: { en: 'How do you use AI?', ar: 'كيف تستخدم الذكاء الاصطناعي؟' }, a: { en: 'Every day. I built Flow, a project tool that AI agents connect to, and Claude Code skills my squad uses for code review, security review and turning Figma designs into React.', ar: 'يومياً. بنيت Flow، أداة لإدارة المشاريع يتصل بها وكلاء الذكاء الاصطناعي، ومهارات Claude Code يستخدمها فريقي لمراجعة الكود والأمان وتحويل تصاميم Figma إلى React.' } },
+  { target: 'skills', q: { en: 'Front-end or back-end?', ar: 'واجهات أمامية أم خلفية؟' }, a: { en: 'Both, with the deepest experience on the front-end: React, Next.js and React Native, plus NestJS, Spring Boot and AWS on the back-end.', ar: 'الاثنان، مع خبرة أعمق في الواجهات الأمامية: React وNext.js وReact Native، إلى جانب NestJS وSpring Boot وAWS في الخلفية.' } },
+  { target: 'project-wayfin', q: { en: 'Can you build Arabic products?', ar: 'هل تبني منتجات بالعربية؟' }, a: { en: "Yes. Arabic is my native language, and most of what I've built at Minly is fully bilingual with right-to-left layouts. This page is too: try the عربي button at the top.", ar: 'نعم، العربية لغتي الأم، ومعظم ما بنيته في Minly ثنائي اللغة بالكامل ويدعم الاتجاه من اليمين لليسار. وهذه الصفحة كذلك: جرّب زر English في الأعلى.' } },
+  { target: 'stop-next', q: { en: 'Are you open to relocation?', ar: 'هل أنت مستعد للانتقال؟' }, a: { en: "Yes: Saudi Arabia, the UAE, Germany and the EU. I'm eligible for the EU Blue Card.", ar: 'نعم: السعودية والإمارات وألمانيا ودول الاتحاد الأوروبي، وأنا مؤهل للبطاقة الزرقاء الأوروبية.' } },
+  { target: 'contact', q: { en: 'How do I reach you?', ar: 'كيف أتواصل معك؟' }, a: { en: `Email is fastest: ${EMAIL}. I'm also on LinkedIn.`, ar: `البريد الإلكتروني هو الأسرع: ${EMAIL}. ويمكنك أيضاً التواصل عبر LinkedIn.` } },
+];
+
+const PKG_SVG = '<svg class="pkg" id="pkg" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="5" width="26" height="22" rx="3" fill="#F2B705" stroke="#13203A" stroke-width="2"/><path d="M2 12h26" stroke="#13203A" stroke-width="2"/><rect x="12" y="5" width="6" height="7" fill="#13203A"/></svg>';
+
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const isPhone = matchMedia('(max-width: 640px)');
+let lang = Lang.EN;
+const t = v => (typeof v === 'string' ? v : v[lang]);
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ext = href => `href="${href}" target="_blank" rel="noopener"`;
+
+function renderHero() {
+  document.getElementById('hero').innerHTML = `
+    <h1>${t(UI.name)}</h1>
+    <p class="role">${t(UI.role)}</p>
+    <p class="pitch">${t(UI.pitch)}</p>
+    <div class="ctas">
+      <a class="btn primary" href="mailto:${EMAIL}">${t(UI.email)}</a>
+      <a class="btn" ${ext(LINKEDIN)}>LinkedIn</a>
+      <a class="btn" ${ext(GITHUB)}>GitHub</a>
+    </div>
+    <dl class="label">
+      <dt>${t(UI.tracking)}</dt><dd class="code">BZ-2017-CAI</dd>
+      <dt>${t(UI.basedIn)}</dt><dd>${t(UI.basedInV)}</dd>
+      <dt>${t(UI.openTo)}</dt><dd>${t(UI.openToV)}</dd>
+      <dt>${t(UI.status)}</dt><dd><span class="status-dot" aria-hidden="true"></span>${t(UI.statusV)}</dd>
+    </dl>`;
+}
+
+function renderStop(s) {
+  const chip = `<span class="chip">${t(UI.chip[s.kind])}</span>`;
+  if (s.kind === Kind.NEXT) {
+    return `<li class="stop next" id="stop-${s.id}"><span class="dot" aria-hidden="true"></span>
+      <div class="when">${chip}</div>
+      <div class="card"><h3>${t(s.org)}</h3><p>${t(s.text)}</p>
+        <div class="ctas" style="margin:0"><a class="btn primary" href="mailto:${EMAIL}">${t(UI.contactH)}</a><a class="btn" ${ext(LINKEDIN)}>LinkedIn</a></div>
+      </div></li>`;
+  }
+  const video = s.video ? `<video src="${s.video}" controls muted playsinline preload="none"></video>` : '';
+  const links = s.links ? `<div class="links">${s.links.map(l => `<a ${ext(l.href)}>${t(l.label)}</a>`).join('')}</div>` : '';
+  return `<li class="stop ${s.kind}" id="stop-${s.id}"><span class="dot" aria-hidden="true"></span>
+    <div class="when">${chip}<span>${t(s.when)}</span></div>
+    <h3>${t(s.org)}</h3>
+    <p class="title">${t(s.title)}</p>
+    <p class="where">${t(s.where)}</p>
+    <ul class="points">${s.points.map(p => `<li>${t(p)}</li>`).join('')}</ul>
+    ${video}${links}</li>`;
+}
+
+function renderJourney() {
+  document.getElementById('journey').innerHTML = `
+    <h2 id="journey-h">${t(UI.journeyH)}</h2>
+    <p class="intro">${t(UI.journeyIntro)}</p>
+    <ol class="track" id="track">${STOPS.map(renderStop).join('')}${PKG_SVG}</ol>`;
+}
+
+function renderProjects() {
+  document.getElementById('projects').innerHTML = `
+    <h2 id="projects-h">${t(UI.projectsH)}</h2>
+    <p class="intro">${t(UI.projectsIntro)}</p>
+    <ul class="projects">${PROJECTS.map(p => `
+      <li class="project" id="project-${p.id}">
+        <h3>${t(p.name)}</h3>
+        ${p.private ? `<span class="private">${t(UI.private)}</span>` : `<a class="go" ${ext(`${GITHUB}/${p.repo}`)}>${t(UI.viewCode)}<span class="sr"></span></a>`}
+        <p>${t(p.desc)}</p>
+        <div class="tech">${p.tech}</div>
+      </li>`).join('')}</ul>`;
+}
+
+function renderSkills() {
+  document.getElementById('skills').innerHTML = `
+    <h2 id="skills-h">${t(UI.skillsH)}</h2>
+    <dl class="skills">${SKILLS.map(s => `<dt>${t(s.group)}</dt><dd>${t(s.items)}</dd>`).join('')}</dl>`;
+}
+
+function renderContact() {
+  document.getElementById('contact').innerHTML = `
+    <h2>${t(UI.contactH)}</h2>
+    <p class="intro">${t(UI.contactText)}</p>
+    <div class="ctas">
+      <a class="btn primary" href="mailto:${EMAIL}">${EMAIL}</a>
+      <a class="btn" ${ext(LINKEDIN)}>LinkedIn</a>
+      <a class="btn" ${ext(GITHUB)}>GitHub</a>
+    </div>
+    <p class="small">${t(UI.footer)}</p>`;
+}
+
+function movePackage() {
+  const track = document.getElementById('track');
+  const pkg = document.getElementById('pkg');
+  if (!track || !pkg) return;
+  const stops = [...track.querySelectorAll('.stop')];
+  const line = innerHeight * 0.45;
+  let active = stops[0];
+  for (const s of stops) if (s.getBoundingClientRect().top <= line) active = s;
+  pkg.style.top = (active.offsetTop + 4) + 'px';
+}
+let ticking = false;
+const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { movePackage(); ticking = false; }); };
+
+const panel = document.getElementById('panel');
+const askBtn = document.getElementById('ask');
+const log = document.getElementById('log');
+const qs = document.getElementById('qs');
+let typingTimer = null;
+
+function setPanel(open) {
+  panel.hidden = !open;
+  askBtn.setAttribute('aria-expanded', String(open));
+  if (open) (qs.querySelector('.q:not(:disabled)') || document.getElementById('close')).focus();
+}
+
+function renderChat() {
+  clearInterval(typingTimer); typingTimer = null;
+  log.innerHTML = `<div class="msg bot">${t(UI.chatHello)}</div>`;
+  qs.innerHTML = '';
+  QA.forEach(item => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'q'; b.textContent = t(item.q);
+    b.onclick = () => answer(item, b);
+    qs.appendChild(b);
+  });
+}
+
+function answer(item, btn) {
+  if (typingTimer) return;
+  btn.disabled = true;
+  log.insertAdjacentHTML('beforeend', `<div class="msg me">${esc(t(item.q))}</div>`);
+  const m = document.createElement('div');
+  m.className = 'msg bot typing';
+  log.appendChild(m);
+  log.setAttribute('aria-busy', 'true');
+  const text = t(item.a);
+  const done = () => {
+    clearInterval(typingTimer); typingTimer = null;
+    m.textContent = text; m.classList.remove('typing');
+    log.setAttribute('aria-busy', 'false');
+    log.scrollTop = log.scrollHeight;
+    setTimeout(() => showOnPage(item.target), reduceMotion.matches ? 0 : 350);
+  };
+  if (reduceMotion.matches) return done();
+  let i = 0;
+  typingTimer = setInterval(() => {
+    i += 2;
+    m.textContent = text.slice(0, i);
+    log.scrollTop = log.scrollHeight;
+    if (i >= text.length) done();
+  }, 16);
+}
+
+function showOnPage(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (isPhone.matches) setPanel(false);
+  el.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+
+function applyText() {
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(UI[el.dataset.t]); });
+  document.querySelectorAll('[data-t-label]').forEach(el => el.setAttribute('aria-label', t(UI[el.dataset.tLabel])));
+  const btn = document.getElementById('lang');
+  btn.textContent = t(UI.langBtn);
+  btn.setAttribute('lang', lang === Lang.EN ? Lang.AR : Lang.EN);
+}
+
+function render() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === Lang.AR ? 'rtl' : 'ltr';
+  applyText();
+  renderHero(); renderJourney(); renderProjects(); renderSkills(); renderContact(); renderChat();
+  movePackage();
+}
+
+function setLang(next) {
+  lang = next;
+  try { localStorage.setItem('lang', lang); } catch {}
+  const url = new URL(location.href);
+  if (lang === Lang.AR) url.searchParams.set('lang', Lang.AR); else url.searchParams.delete('lang');
+  history.replaceState(null, '', url);
+  render();
+}
+
+const fromUrl = new URLSearchParams(location.search).get('lang');
+let saved = null;
+try { saved = localStorage.getItem('lang'); } catch {}
+lang = Object.values(Lang).includes(fromUrl) ? fromUrl : Object.values(Lang).includes(saved) ? saved : Lang.EN;
+
+document.getElementById('lang').onclick = () => setLang(lang === Lang.EN ? Lang.AR : Lang.EN);
+askBtn.onclick = () => setPanel(panel.hidden);
+document.getElementById('close').onclick = () => { setPanel(false); askBtn.focus(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { setPanel(false); askBtn.focus(); } });
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+document.fonts?.ready.then(movePackage);
+render();
+</script>
+</body>
+</html>
