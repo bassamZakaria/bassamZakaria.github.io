@@ -31,19 +31,15 @@
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
+    :root {
       --paper: #0F1726; --surface: #162036; --ink: #E8ECF2; --muted: #9AA5B8;
       --line: #2A3651; --ok: #3BB27D; --focus: #8AA8FF; color-scheme: dark;
     }
   }
-  :root[data-theme="dark"] {
-    --paper: #0F1726; --surface: #162036; --ink: #E8ECF2; --muted: #9AA5B8;
-    --line: #2A3651; --ok: #3BB27D; --focus: #8AA8FF; color-scheme: dark;
-  }
   :root[lang="ar"] { --font: "IBM Plex Sans Arabic", "Archivo", system-ui, sans-serif; }
 
   * { box-sizing: border-box; }
-  html { scroll-padding-top: 24px; }
+  html { scroll-padding-top: 24px; scroll-padding-bottom: 96px; }
   body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
   a:hover { text-decoration-color: var(--signal); }
@@ -55,7 +51,6 @@
   h2 { font-size: 28px; line-height: 1.15; margin: 0 0 6px; font-weight: 800; font-stretch: 110%; letter-spacing: -0.01em; }
   .intro { color: var(--muted); margin: 0 0 28px; }
 
-  /* hero */
   .top { display: flex; justify-content: flex-end; padding-top: 20px; }
   .lang { font: inherit; font-size: 15px; font-weight: 600; background: transparent; color: var(--ink); border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
   .lang:hover { border-color: var(--ink); }
@@ -72,11 +67,10 @@
   .label dt { color: var(--muted); }
   .label dd { margin: 0; font-weight: 600; }
   .label .code { font-family: var(--mono); font-weight: 500; letter-spacing: .04em; }
-  .status-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); margin-inline-end: 8px; box-shadow: 0 0 0 0 var(--ok); animation: ping 2.4s ease-out infinite; }
+  .status-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); margin-inline-end: 8px; box-shadow: 0 0 0 0 var(--ok); animation: ping 2.4s ease-out 3; }
   @keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); } 70%, 100% { box-shadow: 0 0 0 8px transparent; } }
 
-  /* journey */
-  .track { position: relative; list-style: none; margin: 0; padding: 0 0 0 0; padding-inline-start: 56px; }
+  .track { position: relative; list-style: none; margin: 0; padding-inline-start: 56px; }
   .track::before { content: ""; position: absolute; inset-inline-start: 19px; top: 14px; bottom: 14px; width: 3px; background: repeating-linear-gradient(to bottom, var(--line) 0 10px, transparent 10px 16px); }
   .stop { position: relative; padding: 4px 0 44px; transition: opacity .4s; }
   .stop:last-child { padding-bottom: 8px; }
@@ -84,6 +78,9 @@
   .stop.done .dot { border-color: var(--ok); background: var(--ok); }
   .stop.done .dot::after { content: ""; width: 5px; height: 9px; border: solid var(--paper); border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
   .stop.next .dot { border-style: dashed; border-color: var(--muted); }
+  .stop.now .dot { border-color: var(--signal); background: var(--signal); }
+  .pkg-slot { height: 0; padding: 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .when { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
   .chip { font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; border: 1.5px solid currentColor; }
   .stop.now .chip { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
@@ -101,7 +98,6 @@
   .flash { animation: flash 1.8s ease; border-radius: 12px; }
   @keyframes flash { 0%, 60% { box-shadow: 0 0 0 4px var(--signal); background: color-mix(in srgb, var(--signal) 10%, transparent); } 100% { box-shadow: 0 0 0 4px transparent; } }
 
-  /* projects */
   .projects { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--line); }
   .project { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 20px 4px; border-bottom: 1.5px solid var(--line); }
   .project h3 { margin: 0; font-size: 19px; font-weight: 700; }
@@ -110,7 +106,6 @@
   .project .go { font-size: 15px; font-weight: 600; align-self: center; white-space: nowrap; }
   .private { font-size: 14px; color: var(--muted); align-self: center; }
 
-  /* skills */
   .skills { margin: 0; display: grid; grid-template-columns: minmax(150px, auto) 1fr; gap: 14px 24px; }
   .skills dt { font-weight: 700; }
   .skills dd { margin: 0; color: var(--muted); }
@@ -118,12 +113,11 @@
   footer { padding: 56px 0 120px; }
   footer .small { color: var(--muted); font-size: 14px; margin-top: 28px; }
 
-  /* agent */
   .ask { position: fixed; inset-inline-end: 20px; bottom: 20px; z-index: 20; display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 16px; font-weight: 700; padding: 12px 18px; border-radius: 999px; border: 0; background: var(--ink); color: var(--paper); cursor: pointer; box-shadow: 0 10px 30px rgba(15,23,38,.3); }
   .ask .bubble-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--signal); }
-  .panel { position: fixed; inset-inline-end: 20px; bottom: 82px; z-index: 20; width: min(380px, calc(100vw - 32px)); max-height: min(560px, calc(100dvh - 120px)); display: flex; flex-direction: column; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-radius: 16px; box-shadow: 0 20px 60px rgba(15,23,38,.3); transform-origin: bottom right; transition: transform .2s, opacity .2s, visibility .2s; }
+  .panel { position: fixed; inset-inline-end: 20px; bottom: 82px; z-index: 20; width: min(380px, calc(100vw - 32px)); max-height: min(560px, calc(100dvh - 120px)); display: flex; flex-direction: column; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-radius: 16px; box-shadow: 0 20px 60px rgba(15,23,38,.3); transform-origin: bottom right; transition: transform .2s, opacity .2s, visibility 0s; }
   :root[dir="rtl"] .panel { transform-origin: bottom left; }
-  .panel[hidden] { display: flex; visibility: hidden; opacity: 0; transform: scale(.94) translateY(8px); pointer-events: none; }
+  .panel[hidden] { display: flex; transition-delay: 0s, 0s, .2s; visibility: hidden; opacity: 0; transform: scale(.94) translateY(8px); pointer-events: none; }
   .panel header { display: flex; justify-content: space-between; align-items: start; gap: 12px; padding: 16px 16px 10px; }
   .panel h2 { font-size: 18px; margin: 0; font-stretch: 100%; }
   .panel .hint { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
@@ -137,7 +131,7 @@
   .qs { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px 16px; border-top: 1.5px solid var(--line); max-height: 170px; overflow-y: auto; }
   .q { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; text-align: start; }
   .q:hover { border-color: var(--ink); }
-  .q:disabled { opacity: .4; cursor: default; }
+  .q[aria-disabled="true"] { opacity: .4; cursor: default; }
 
   @media (max-width: 640px) {
     body { font-size: 16px; }
@@ -153,7 +147,6 @@
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
-    html { scroll-behavior: auto; }
   }
 </style>
 </head>
@@ -185,6 +178,8 @@
 <script>
 const Lang = Object.freeze({ EN: 'en', AR: 'ar' });
 const Kind = Object.freeze({ NEXT: 'next', NOW: 'now', DONE: 'done' });
+const Dir = Object.freeze({ LTR: 'ltr', RTL: 'rtl' });
+const LANG_KEY = 'lang';
 
 const EMAIL = 'bassam.s.zakaria@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/bassam-zakaria/';
@@ -197,12 +192,12 @@ const UI = {
   role: { en: 'Senior Software Engineer & Squad Lead', ar: 'مهندس برمجيات أول وقائد فريق' },
   pitch: {
     en: 'I build web and mobile products and lead the teams that ship them. 9+ years, from delivery systems for Hollywood studios to a real-estate platform that runs three developer brands from one codebase.',
-    ar: 'أبني منتجات الويب والموبايل وأقود الفرق التي تطلقها. أكثر من 9 سنوات من الخبرة، من أنظمة التسليم لاستوديوهات هوليوود إلى منصة عقارية تخدم ثلاث شركات تطوير من كود واحد.',
+    ar: 'أبني منتجات الويب والموبايل وأقود الفرق التي تطلقها. أكثر من 9 سنوات من الخبرة، من أنظمة التسليم لاستوديوهات هوليوود إلى منصة عقارية تخدم ثلاث شركات تطوير من قاعدة كود واحدة.',
   },
   email: { en: 'Email me', ar: 'راسلني' },
   basedIn: { en: 'Based in', ar: 'مقيم في' },
   basedInV: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
-  openTo: { en: 'Open to', ar: 'منفتح على' },
+  openTo: { en: 'Open to', ar: 'أرحب بفرص في' },
   openToV: { en: 'Saudi Arabia, UAE, Germany & the EU (EU Blue Card eligible)', ar: 'السعودية والإمارات وألمانيا ودول الاتحاد الأوروبي (مؤهل للبطاقة الزرقاء الأوروبية)' },
   status: { en: 'Status', ar: 'الحالة' },
   statusV: { en: 'Open to new roles', ar: 'متاح لفرص جديدة' },
@@ -217,7 +212,7 @@ const UI = {
   projectsH: { en: 'Things I built', ar: 'مشاريع بنيتها' },
   projectsIntro: { en: 'Side projects and tools. The code is on GitHub unless it says private.', ar: 'مشاريع جانبية وأدوات. الكود متاح على GitHub ما لم يُذكر أنه خاص.' },
   viewCode: { en: 'View code', ar: 'عرض الكود' },
-  private: { en: 'Private repo', ar: 'مستودع خاص' },
+  private: { en: 'Private', ar: 'خاص' },
   skillsH: { en: 'Skills', ar: 'المهارات' },
   contactH: { en: "Let's talk", ar: 'لنتحدث' },
   contactText: { en: 'Email is the fastest way to reach me.', ar: 'البريد الإلكتروني هو أسرع طريقة للتواصل معي.' },
@@ -229,12 +224,11 @@ const UI = {
   close: { en: 'Close', ar: 'إغلاق' },
 };
 
-// To add a job: put a new item right after the NEXT stop and change the old NOW stop to DONE.
 const STOPS = [
   {
     id: 'next', kind: Kind.NEXT,
     org: { en: 'Your team', ar: 'فريقك' },
-    text: { en: "Hiring a squad lead? I'm open to roles in Saudi Arabia, the UAE, Germany and the EU.", ar: 'تبحث عن قائد فريق؟ أنا منفتح على فرص في السعودية والإمارات وألمانيا ودول الاتحاد الأوروبي.' },
+    text: { en: "Hiring a squad lead? I'm open to roles in Saudi Arabia, the UAE, Germany and the EU.", ar: 'تبحث عن قائد فريق؟ أرحب بفرص في السعودية والإمارات وألمانيا ودول الاتحاد الأوروبي.' },
   },
   {
     id: 'minly', kind: Kind.NOW,
@@ -243,9 +237,10 @@ const STOPS = [
     title: UI.role,
     where: { en: 'Cairo, Egypt. A celebrity–fan platform for the Middle East, plus products for sister companies.', ar: 'القاهرة، مصر. منصة تجمع المشاهير بجمهورهم في الشرق الأوسط، إلى جانب منتجات لشركات شقيقة.' },
     points: [
-      { en: 'Lead a 3-person squad on a white-label real-estate platform: one codebase serves Grova, Noor Khuzam and ORA Developers, each with its own brand and full Arabic support.', ar: 'أقود فريقاً من 3 مهندسين على منصة عقارية قابلة لإعادة التخصيص: كود واحد يخدم Grova ونور خزام وORA Developers، لكلٍّ منها هويته الخاصة ودعم كامل للعربية.' },
+      { en: 'Lead a 3-person squad on a white-label real-estate platform: one codebase serves Grova, Noor Khuzam and ORA Developers, each with its own brand and full Arabic support.', ar: 'أقود فريقاً من 3 مهندسين على منصة عقارية متعددة العلامات التجارية: قاعدة كود واحدة تخدم Grova ونور خزام وORA Developers، لكلٍّ منها هويته الخاصة ودعم كامل للعربية.' },
+      { en: 'Mentored the engineer who cut the ORA residents app startup from 10 s to under 1 s, and introduced contract testing and Storybook to Minly.', ar: 'أرشدت المهندس الذي خفّض زمن تشغيل تطبيق سكان ORA من 10 ثوانٍ إلى أقل من ثانية، وأدخلت اختبارات العقود وStorybook إلى Minly.' },
       { en: 'Designed most of its architecture, and work directly with client teams to turn their needs into shipped features.', ar: 'صممت معظم بنيتها التقنية، وأعمل مباشرة مع فرق العملاء لتحويل احتياجاتهم إلى ميزات تُطلق فعلياً.' },
-      { en: "Delivered the web front-end for Minly Live, the region's first interactive online concert platform, watched live by about 60,000 fans.", ar: 'سلّمت واجهة الويب لـ Minly Live، أول منصة حفلات تفاعلية أونلاين في المنطقة، وتابعها مباشرة نحو 60 ألف معجب.' },
+      { en: "Delivered the web front-end for Minly Live, the region's first interactive online concert platform, watched live by about 60,000 fans.", ar: 'سلّمت واجهة الويب لـ Minly Live، أول منصة حفلات تفاعلية عبر الإنترنت في المنطقة، وتابعها مباشرة نحو 60 ألف معجب.' },
       { en: 'Helped build real-time AI chat moderation in Arabic and English that learns from admin decisions.', ar: 'شاركت في بناء نظام إشراف فوري على المحادثات بالذكاء الاصطناعي بالعربية والإنجليزية، يتعلم من قرارات المشرفين.' },
       { en: 'Shipped Video Shoutouts, Minly Learn and the Minly apps (100K+ Android installs).', ar: 'أطلقت Video Shoutouts وMinly Learn وتطبيقات Minly (أكثر من 100 ألف تثبيت على أندرويد).' },
       { en: 'Brought AI agents into daily delivery, with Claude Code skills for code review, security review and Figma-to-React.', ar: 'أدخلت وكلاء الذكاء الاصطناعي في العمل اليومي للفريق عبر مهارات Claude Code لمراجعة الكود ومراجعة الأمان وتحويل تصاميم Figma إلى React.' },
@@ -274,12 +269,13 @@ const STOPS = [
     title: { en: 'Software Engineer', ar: 'مهندس برمجيات' },
     where: { en: 'Cairo, Egypt. Localization and post-production for Hollywood studios.', ar: 'القاهرة، مصر. خدمات الترجمة وما بعد الإنتاج لاستوديوهات هوليوود.' },
     points: [
-      { en: 'Built the task and asset distribution system behind localization deliveries for Netflix, Sony Pictures, Amazon, Disney and Apple, with progress visible to the studios.', ar: 'بنيت نظام توزيع المهام والملفات الذي أدار عمليات تسليم الترجمة لـ Netflix وSony Pictures وAmazon وDisney وApple، مع متابعة التقدم مباشرة من الاستوديوهات.' },
-      { en: 'Digitized film delivery to cinemas for Sony and Disney, and built Blu-ray authoring tools for FOX and Warner Bros.', ar: 'حوّلت تسليم الأفلام إلى دور السينما رقمياً لصالح Sony وDisney، وبنيت أدوات إعداد أقراص Blu-ray لـ FOX وWarner Bros.' },
+      { en: "Built Operation Manager, the system that ran the company's whole media lifecycle: receiving studio assets, then creating and tracking localization and dubbing tasks through to delivery for Netflix, Sony Pictures, Amazon, Disney and Apple, with progress visible to the studios.", ar: 'بنيت Operation Manager، النظام الذي أدار دورة حياة الوسائط في الشركة بالكامل: من استلام ملفات الاستوديوهات، إلى إنشاء مهام الترجمة والدبلجة ومتابعتها حتى التسليم لـ Netflix وSony Pictures وAmazon وDisney وApple، مع متابعة التقدم مباشرة من الاستوديوهات.' },
+      { en: 'Built tools that create Digital Cinema Packages (DCPs), digitizing film delivery to cinemas for Sony Pictures and Disney.', ar: 'بنيت أدوات لإنشاء حزم السينما الرقمية (DCP)، لتحويل تسليم الأفلام إلى دور السينما رقمياً لصالح Sony Pictures وDisney.' },
+      { en: 'Started on Blu-ray authoring tools covering the disc lifecycle and its menus, for FOX, Disney, Sony and Warner Bros.', ar: 'بدأت ببناء أدوات إعداد أقراص Blu-ray، من دورة حياة القرص إلى قوائمه، لصالح FOX وDisney وSony وWarner Bros.' },
     ],
   },
   {
-    id: 'education', kind: Kind.DONE,
+    id: 'education', kind: Kind.DONE, chip: { en: 'Graduated', ar: 'تخرّج' },
     when: { en: '2011 – 2016', ar: '2011 – 2016' },
     org: { en: 'AAST', ar: 'الأكاديمية العربية' },
     title: { en: 'B.Sc. Computer Engineering', ar: 'بكالوريوس هندسة الحاسبات' },
@@ -293,17 +289,17 @@ const STOPS = [
 const PROJECTS = [
   {
     id: 'flow', name: { en: 'Flow', ar: 'Flow' }, private: true,
-    desc: { en: 'A configurable tool for running software projects: each team defines its own lifecycle, and AI agents plug in through an MCP server. I built it solo; the whole team adopted it and it replaced Jira and ClickUp at Minly.', ar: 'أداة قابلة للتخصيص لإدارة مشاريع البرمجيات: كل فريق يحدد دورة عمله الخاصة، ويتصل بها وكلاء الذكاء الاصطناعي عبر خادم MCP. بنيتها بمفردي، واعتمدها الفريق كاملاً لتحل محل Jira وClickUp في Minly.' },
+    desc: { en: 'A configurable tool for running software projects: each team defines its own lifecycle, and AI agents connect to it directly. I built it solo; the whole team adopted it, and it became the base of the platform that replaced Jira and ClickUp at Minly.', ar: 'أداة قابلة للتخصيص لإدارة مشاريع البرمجيات: كل فريق يحدد دورة عمله الخاصة، ويتصل بها وكلاء الذكاء الاصطناعي مباشرة. بنيتها بمفردي، واعتمدها الفريق كاملاً، وأصبحت أساس المنصة التي حلّت محل Jira وClickUp في Minly.' },
     tech: 'MCP · AI agents',
   },
   {
     id: 'mezan', name: { en: 'Mezan ERP', ar: 'ميزان ERP' }, repo: 'mezan-erp',
-    desc: { en: 'Arabic-first accounting and ERP for small businesses, built with Claude Code agents. One TypeScript codebase runs as a cloud web app and a fully offline desktop app. Sold to CYAG.', ar: 'نظام محاسبة وERP للشركات الصغيرة يضع العربية أولاً، بُني بمساعدة وكلاء Claude Code. كود TypeScript واحد يعمل كتطبيق ويب سحابي وكتطبيق سطح مكتب يعمل دون إنترنت. تم بيعه لشركة CYAG.' },
+    desc: { en: 'Arabic-first accounting and ERP for small businesses, built with Claude Code agents. One TypeScript codebase runs as a cloud web app and a fully offline desktop app. Sold to CYAG.', ar: 'نظام محاسبة وERP للشركات الصغيرة يضع العربية أولاً، بُني بمساعدة وكلاء Claude Code. قاعدة كود TypeScript واحدة تعمل كتطبيق ويب سحابي وكتطبيق سطح مكتب يعمل دون إنترنت. تم بيعه لشركة CYAG.' },
     tech: 'TypeScript · Electron',
   },
   {
     id: 'wayfin', name: { en: 'Wayfin', ar: 'Wayfin' }, repo: 'wayfin',
-    desc: { en: 'A bilingual Arabic/English hotel booking demo, with a web app and a mobile app in one monorepo.', ar: 'تطبيق تجريبي لحجز الفنادق بالعربية والإنجليزية، بنسخة ويب وأخرى للموبايل في مستودع واحد.' },
+    desc: { en: 'A bilingual Arabic/English hotel booking demo, with a web app and a mobile app built in one project.', ar: 'تطبيق تجريبي لحجز الفنادق بالعربية والإنجليزية، بنسخة ويب وأخرى للموبايل ضمن مشروع واحد.' },
     tech: 'Next.js · React Native · RTK Query · Turborepo',
   },
   {
@@ -318,7 +314,7 @@ const PROJECTS = [
   },
   {
     id: 'cyag-devops', name: { en: 'CYAG infrastructure', ar: 'البنية التحتية لـ CYAG' }, repo: 'cyag-devops',
-    desc: { en: 'Infrastructure as code and deploy workflows for every CYAG app, starting with Mezan.', ar: 'بنية تحتية ككود وسير عمل النشر لكل تطبيقات CYAG، بدءاً بميزان.' },
+    desc: { en: 'Cloud setup and release automation for every CYAG app, starting with Mezan.', ar: 'إعداد السحابة وأتمتة الإصدارات لكل تطبيقات CYAG، بدءاً بميزان.' },
     tech: 'Terraform · CI/CD',
   },
 ];
@@ -332,13 +328,13 @@ const SKILLS = [
 ];
 
 const QA = [
-  { target: 'stop-minly', q: { en: 'What do you do now?', ar: 'ماذا تعمل حالياً؟' }, a: { en: "I'm a senior engineer and squad lead at Minly. My squad builds a white-label real-estate platform for three property developers in Egypt and Saudi Arabia.", ar: 'أعمل مهندساً أول وقائد فريق في Minly. يبني فريقي منصة عقارية قابلة لإعادة التخصيص لثلاث شركات تطوير عقاري في مصر والسعودية.' } },
+  { target: 'stop-minly', q: { en: 'What do you do now?', ar: 'ماذا تعمل حالياً؟' }, a: { en: "I'm a senior engineer and squad lead at Minly. My squad builds a white-label real-estate platform for three property developers in Egypt and Saudi Arabia.", ar: 'أعمل مهندساً أول وقائد فريق في Minly. يبني فريقي منصة عقارية متعددة العلامات التجارية لثلاث شركات تطوير عقاري في مصر والسعودية.' } },
   { target: 'stop-minly', q: { en: 'Have you led a team?', ar: 'هل قدت فريقاً من قبل؟' }, a: { en: "Yes. I lead a 3-person squad: sprint planning, 1:1s and mentoring. I also led one of Minly's internship programs, which ended in a hire.", ar: 'نعم، أقود فريقاً من 3 مهندسين: تخطيط السبرنت والاجتماعات الفردية والإرشاد. كما قدت أحد برامج التدريب في Minly وانتهى بتوظيف أحد المتدربين.' } },
-  { target: 'stop-minly', q: { en: "What's the biggest thing you shipped?", ar: 'ما أكبر مشروع أطلقته؟' }, a: { en: "The web front-end for Minly Live, the region's first interactive online concert platform. About 60,000 fans watched live.", ar: 'واجهة الويب لـ Minly Live، أول منصة حفلات تفاعلية أونلاين في المنطقة، وتابعها مباشرة نحو 60 ألف معجب.' } },
-  { target: 'stop-pixelogic', q: { en: 'Have you worked with big clients?', ar: 'هل عملت مع عملاء كبار؟' }, a: { en: 'Yes. At Pixelogic I built the system that ran localization deliveries for Netflix, Disney, Sony Pictures, Amazon and Apple.', ar: 'نعم، في Pixelogic بنيت النظام الذي أدار عمليات تسليم الترجمة لـ Netflix وDisney وSony Pictures وAmazon وApple.' } },
+  { target: 'stop-minly', q: { en: "What's the biggest thing you shipped?", ar: 'ما أكبر مشروع أطلقته؟' }, a: { en: "The web front-end for Minly Live, the region's first interactive online concert platform. About 60,000 fans watched live.", ar: 'واجهة الويب لـ Minly Live، أول منصة حفلات تفاعلية عبر الإنترنت في المنطقة، وتابعها مباشرة نحو 60 ألف معجب.' } },
+  { target: 'stop-pixelogic', q: { en: 'Have you worked with big clients?', ar: 'هل عملت مع عملاء كبار؟' }, a: { en: 'Yes. At Pixelogic I built Operation Manager, the system that ran localization and dubbing for Netflix, Disney, Sony Pictures, Amazon and Apple, plus cinema and Blu-ray tools for FOX, Sony, Disney and Warner Bros.', ar: 'نعم، في Pixelogic بنيت Operation Manager، النظام الذي أدار الترجمة والدبلجة لـ Netflix وDisney وSony Pictures وAmazon وApple، إلى جانب أدوات السينما الرقمية وأقراص Blu-ray لـ FOX وSony وDisney وWarner Bros.' } },
   { target: 'project-flow', q: { en: 'How do you use AI?', ar: 'كيف تستخدم الذكاء الاصطناعي؟' }, a: { en: 'Every day. I built Flow, a project tool that AI agents connect to, and Claude Code skills my squad uses for code review, security review and turning Figma designs into React.', ar: 'يومياً. بنيت Flow، أداة لإدارة المشاريع يتصل بها وكلاء الذكاء الاصطناعي، ومهارات Claude Code يستخدمها فريقي لمراجعة الكود والأمان وتحويل تصاميم Figma إلى React.' } },
   { target: 'skills', q: { en: 'Front-end or back-end?', ar: 'واجهات أمامية أم خلفية؟' }, a: { en: 'Both, with the deepest experience on the front-end: React, Next.js and React Native, plus NestJS, Spring Boot and AWS on the back-end.', ar: 'الاثنان، مع خبرة أعمق في الواجهات الأمامية: React وNext.js وReact Native، إلى جانب NestJS وSpring Boot وAWS في الخلفية.' } },
-  { target: 'project-wayfin', q: { en: 'Can you build Arabic products?', ar: 'هل تبني منتجات بالعربية؟' }, a: { en: "Yes. Arabic is my native language, and most of what I've built at Minly is fully bilingual with right-to-left layouts. This page is too: try the عربي button at the top.", ar: 'نعم، العربية لغتي الأم، ومعظم ما بنيته في Minly ثنائي اللغة بالكامل ويدعم الاتجاه من اليمين لليسار. وهذه الصفحة كذلك: جرّب زر English في الأعلى.' } },
+  { target: 'stop-minly', q: { en: 'Can you build Arabic products?', ar: 'هل تبني منتجات بالعربية؟' }, a: { en: "Yes. Arabic is my native language, and the real-estate platform I lead is fully Arabic and English with right-to-left layouts. This page is too: try the عربي button at the top.", ar: 'نعم، العربية لغتي الأم، والمنصة العقارية التي أقودها تدعم العربية والإنجليزية بالكامل مع الاتجاه من اليمين لليسار. وهذه الصفحة كذلك: جرّب زر English في الأعلى.' } },
   { target: 'stop-next', q: { en: 'Are you open to relocation?', ar: 'هل أنت مستعد للانتقال؟' }, a: { en: "Yes: Saudi Arabia, the UAE, Germany and the EU. I'm eligible for the EU Blue Card.", ar: 'نعم: السعودية والإمارات وألمانيا ودول الاتحاد الأوروبي، وأنا مؤهل للبطاقة الزرقاء الأوروبية.' } },
   { target: 'contact', q: { en: 'How do I reach you?', ar: 'كيف أتواصل معك؟' }, a: { en: `Email is fastest: ${EMAIL}. I'm also on LinkedIn.`, ar: `البريد الإلكتروني هو الأسرع: ${EMAIL}. ويمكنك أيضاً التواصل عبر LinkedIn.` } },
 ];
@@ -349,7 +345,6 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const isPhone = matchMedia('(max-width: 640px)');
 let lang = Lang.EN;
 const t = v => (typeof v === 'string' ? v : v[lang]);
-const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ext = href => `href="${href}" target="_blank" rel="noopener"`;
 
 function renderHero() {
@@ -363,15 +358,15 @@ function renderHero() {
       <a class="btn" ${ext(GITHUB)}>GitHub</a>
     </div>
     <dl class="label">
-      <dt>${t(UI.tracking)}</dt><dd class="code">BZ-2017-CAI</dd>
       <dt>${t(UI.basedIn)}</dt><dd>${t(UI.basedInV)}</dd>
       <dt>${t(UI.openTo)}</dt><dd>${t(UI.openToV)}</dd>
       <dt>${t(UI.status)}</dt><dd><span class="status-dot" aria-hidden="true"></span>${t(UI.statusV)}</dd>
+      <dt>${t(UI.tracking)}</dt><dd class="code">BZ-2017-CAI</dd>
     </dl>`;
 }
 
 function renderStop(s) {
-  const chip = `<span class="chip">${t(UI.chip[s.kind])}</span>`;
+  const chip = `<span class="chip">${t(s.chip || UI.chip[s.kind])}</span>`;
   if (s.kind === Kind.NEXT) {
     return `<li class="stop next" id="stop-${s.id}"><span class="dot" aria-hidden="true"></span>
       <div class="when">${chip}</div>
@@ -394,7 +389,7 @@ function renderJourney() {
   document.getElementById('journey').innerHTML = `
     <h2 id="journey-h">${t(UI.journeyH)}</h2>
     <p class="intro">${t(UI.journeyIntro)}</p>
-    <ol class="track" id="track">${STOPS.map(renderStop).join('')}${PKG_SVG}</ol>`;
+    <ol class="track" id="track">${STOPS.map(renderStop).join('')}<li class="pkg-slot" aria-hidden="true">${PKG_SVG}</li></ol>`;
 }
 
 function renderProjects() {
@@ -404,7 +399,7 @@ function renderProjects() {
     <ul class="projects">${PROJECTS.map(p => `
       <li class="project" id="project-${p.id}">
         <h3>${t(p.name)}</h3>
-        ${p.private ? `<span class="private">${t(UI.private)}</span>` : `<a class="go" ${ext(`${GITHUB}/${p.repo}`)}>${t(UI.viewCode)}<span class="sr"></span></a>`}
+        ${p.private ? `<span class="private">${t(UI.private)}</span>` : `<a class="go" ${ext(`${GITHUB}/${p.repo}`)}>${t(UI.viewCode)}<span class="sr"> ${t(p.name)}</span></a>`}
         <p>${t(p.desc)}</p>
         <div class="tech">${p.tech}</div>
       </li>`).join('')}</ul>`;
@@ -450,11 +445,12 @@ let typingTimer = null;
 function setPanel(open) {
   panel.hidden = !open;
   askBtn.setAttribute('aria-expanded', String(open));
-  if (open) (qs.querySelector('.q:not(:disabled)') || document.getElementById('close')).focus();
+  if (open) (qs.querySelector('.q:not([aria-disabled="true"])') || document.getElementById('close')).focus();
 }
 
 function renderChat() {
   clearInterval(typingTimer); typingTimer = null;
+  log.removeAttribute('aria-busy');
   log.innerHTML = `<div class="msg bot">${t(UI.chatHello)}</div>`;
   qs.innerHTML = '';
   QA.forEach(item => {
@@ -466,9 +462,11 @@ function renderChat() {
 }
 
 function answer(item, btn) {
-  if (typingTimer) return;
-  btn.disabled = true;
-  log.insertAdjacentHTML('beforeend', `<div class="msg me">${esc(t(item.q))}</div>`);
+  if (typingTimer || btn.getAttribute('aria-disabled') === 'true') return;
+  btn.setAttribute('aria-disabled', 'true');
+  const q = document.createElement('div');
+  q.className = 'msg me'; q.textContent = t(item.q);
+  log.appendChild(q);
   const m = document.createElement('div');
   m.className = 'msg bot typing';
   log.appendChild(m);
@@ -476,8 +474,8 @@ function answer(item, btn) {
   const text = t(item.a);
   const done = () => {
     clearInterval(typingTimer); typingTimer = null;
-    m.textContent = text; m.classList.remove('typing');
     log.setAttribute('aria-busy', 'false');
+    m.textContent = text; m.classList.remove('typing');
     log.scrollTop = log.scrollHeight;
     setTimeout(() => showOnPage(item.target), reduceMotion.matches ? 0 : 350);
   };
@@ -494,7 +492,11 @@ function answer(item, btn) {
 function showOnPage(id) {
   const el = document.getElementById(id);
   if (!el) return;
-  if (isPhone.matches) setPanel(false);
+  if (isPhone.matches) {
+    setPanel(false);
+    el.tabIndex = -1;
+    el.focus({ preventScroll: true });
+  }
   el.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
   el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
 }
@@ -509,7 +511,7 @@ function applyText() {
 
 function render() {
   document.documentElement.lang = lang;
-  document.documentElement.dir = lang === Lang.AR ? 'rtl' : 'ltr';
+  document.documentElement.dir = lang === Lang.AR ? Dir.RTL : Dir.LTR;
   applyText();
   renderHero(); renderJourney(); renderProjects(); renderSkills(); renderContact(); renderChat();
   movePackage();
@@ -517,7 +519,7 @@ function render() {
 
 function setLang(next) {
   lang = next;
-  try { localStorage.setItem('lang', lang); } catch {}
+  try { localStorage.setItem(LANG_KEY, lang); } catch {}
   const url = new URL(location.href);
   if (lang === Lang.AR) url.searchParams.set('lang', Lang.AR); else url.searchParams.delete('lang');
   history.replaceState(null, '', url);
@@ -526,13 +528,16 @@ function setLang(next) {
 
 const fromUrl = new URLSearchParams(location.search).get('lang');
 let saved = null;
-try { saved = localStorage.getItem('lang'); } catch {}
+try { saved = localStorage.getItem(LANG_KEY); } catch {}
 lang = Object.values(Lang).includes(fromUrl) ? fromUrl : Object.values(Lang).includes(saved) ? saved : Lang.EN;
 
 document.getElementById('lang').onclick = () => setLang(lang === Lang.EN ? Lang.AR : Lang.EN);
 askBtn.onclick = () => setPanel(panel.hidden);
 document.getElementById('close').onclick = () => { setPanel(false); askBtn.focus(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { setPanel(false); askBtn.focus(); } });
+panel.addEventListener('focusout', e => {
+  if (e.relatedTarget && !panel.contains(e.relatedTarget) && e.relatedTarget !== askBtn) setPanel(false);
+});
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 document.fonts?.ready.then(movePackage);
