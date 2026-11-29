@@ -89,7 +89,9 @@
   .stop .where { color: var(--muted); margin: 0 0 12px; font-size: 15px; }
   .points { margin: 0 0 14px; padding-inline-start: 20px; }
   .points li { margin-bottom: 6px; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+  .links.org { font-size: 14px; margin-top: -4px; }
+  .links.work span { color: var(--muted); font-weight: 400; }
   .stop video { display: block; width: 100%; max-width: 560px; border-radius: 10px; margin-bottom: 14px; background: #000; }
   .stop.next .card { padding: 18px; border: 2px dashed var(--line); border-radius: 12px; }
   .stop.next p { margin: 0 0 14px; }
@@ -142,6 +144,7 @@
     .ask, .x { display: none; }
     .panel, .panel[hidden] { visibility: visible; transform: none; top: 0; bottom: 0; inset-inline: 0 auto; width: 380px; max-height: none; border-radius: 0; border-top: 0; border-inline-end: 1.5px solid var(--line); box-shadow: none; z-index: 5; }
     .panel-in { padding: 28px 24px 32px; }
+    .panel { scroll-padding-top: calc(var(--ah, 0px) + 16px); }
     .answer { position: sticky; top: 0; z-index: 1; box-shadow: 0 0 0 12px var(--surface); }
   }
 
@@ -165,6 +168,10 @@
 <a class="skip" href="#journey" data-t="skip">Skip to career</a>
 <noscript><p class="wrap">Bassam Zakaria, Senior Software Engineer & Squad Lead. <a href="mailto:bassam.s.zakaria@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/bassam-zakaria/">LinkedIn</a> · <a href="https://github.com/bassamZakaria">GitHub</a></p></noscript>
 
+<div class="wrap">
+  <div class="top"><button class="lang" id="lang" type="button"></button></div>
+  <header class="hero" id="hero"></header>
+</div>
 <aside class="panel" id="panel" aria-labelledby="panel-h" hidden>
   <div class="panel-in">
     <header>
@@ -176,10 +183,6 @@
     <div class="panel-cv" id="panel-cv"></div>
   </div>
 </aside>
-<div class="wrap">
-  <div class="top"><button class="lang" id="lang" type="button"></button></div>
-  <header class="hero" id="hero"></header>
-</div>
 <main class="wrap">
   <section id="journey" aria-labelledby="journey-h"></section>
   <section id="projects" aria-labelledby="projects-h"></section>
@@ -243,6 +246,8 @@ const UI = {
     [Group.CONTACT]: { en: 'Contact', ar: 'التواصل' },
   },
   showMe: { en: 'Show me on the page', ar: 'أرني في الصفحة' },
+  site: { en: 'Website', ar: 'الموقع الإلكتروني' },
+  seeWork: { en: 'See the work:', ar: 'شاهد العمل:' },
   cvBtn: { en: 'Download CV', ar: 'تحميل السيرة الذاتية' },
   cvShort: { en: 'CV (1 page)', ar: 'السيرة الذاتية (صفحة واحدة)' },
   cvLong: { en: 'Detailed CV (2 pages)', ar: 'السيرة الذاتية المفصّلة (صفحتان)' },
@@ -273,16 +278,17 @@ const STOPS = [
       { en: 'Shipped Video Shoutouts, Minly Learn and the Minly apps (100K+ Android installs).', ar: 'أطلقت Video Shoutouts وMinly Learn وتطبيقات Minly (أكثر من 100 ألف تثبيت على أندرويد).' },
       { en: 'Brought AI agents into daily delivery, with Claude Code skills for code review, security review and Figma-to-React.', ar: 'أدخلت وكلاء الذكاء الاصطناعي في العمل اليومي للفريق عبر مهارات Claude Code لمراجعة الكود ومراجعة الأمان وتحويل تصاميم Figma إلى React.' },
     ],
+    site: 'https://minlyapp.com/', linkedin: 'https://www.linkedin.com/company/minly/',
     links: [
       { label: { en: 'Grova website', ar: 'موقع Grova' }, href: 'https://grovadevelopments.com/' },
       { label: { en: 'ORA app on the App Store', ar: 'تطبيق ORA على App Store' }, href: 'https://apps.apple.com/app/id6756376478' },
-      { label: { en: 'Minly', ar: 'Minly' }, href: 'https://minlyapp.com/' },
     ],
   },
   {
     id: 'crossworkers', kind: Kind.DONE,
     when: { en: '2020 – 2021', ar: '2020 – 2021' },
     org: { en: 'Crossworkers', ar: 'Crossworkers' },
+    site: 'https://crossworkers.com/', linkedin: 'https://www.linkedin.com/company/crossworkers/',
     title: { en: 'Senior Front-End Engineer', ar: 'مهندس واجهات أمامية أول' },
     where: { en: 'Cairo, Egypt. A Danish software offshoring company.', ar: 'القاهرة، مصر. شركة دنماركية لتطوير البرمجيات.' },
     points: [
@@ -294,6 +300,7 @@ const STOPS = [
     id: 'pixelogic', kind: Kind.DONE,
     when: { en: '2017 – 2020', ar: '2017 – 2020' },
     org: { en: 'Pixelogic Media', ar: 'Pixelogic Media' },
+    site: 'https://pixelogicmedia.com/', linkedin: 'https://www.linkedin.com/company/pixelogic-media/',
     title: { en: 'Software Engineer', ar: 'مهندس برمجيات' },
     where: { en: 'Cairo, Egypt. Localization and post-production for Hollywood studios.', ar: 'القاهرة، مصر. خدمات الترجمة وما بعد الإنتاج لاستوديوهات هوليوود.' },
     points: [
@@ -306,6 +313,7 @@ const STOPS = [
     id: 'education', kind: Kind.DONE, chip: { en: 'Graduated', ar: 'تخرّج' },
     when: { en: '2011 – 2016', ar: '2011 – 2016' },
     org: { en: 'AAST', ar: 'الأكاديمية العربية' },
+    site: 'https://aast.edu/',
     title: { en: 'B.Sc. Computer Engineering', ar: 'بكالوريوس هندسة الحاسبات' },
     where: { en: 'Arab Academy for Science, Technology & Maritime Transport, Alexandria, Egypt.', ar: 'الأكاديمية العربية للعلوم والتكنولوجيا والنقل البحري، الإسكندرية، مصر.' },
     points: [
@@ -410,14 +418,17 @@ function renderStop(s) {
       </div></li>`;
   }
   const video = s.video ? `<video src="${s.video}" controls muted playsinline preload="none"></video>` : '';
-  const links = s.links ? `<div class="links">${s.links.map(l => `<a ${ext(l.href)}>${t(l.label)}</a>`).join('')}</div>` : '';
+  const org = [s.site && `<a ${ext(s.site)}>${t(UI.site)}<span class="sr"> ${t(s.org)}</span></a>`, s.linkedin && `<a ${ext(s.linkedin)}>LinkedIn<span class="sr"> ${t(s.org)}</span></a>`].filter(Boolean).join('');
+  const orgLinks = org ? `<div class="links org">${org}</div>` : '';
+  const links = s.links ? `<div class="links work"><span>${t(UI.seeWork)}</span>${s.links.map(l => `<a ${ext(l.href)}>${t(l.label)}</a>`).join('')}</div>` : '';
   return `<li class="stop ${s.kind}" id="stop-${s.id}"><span class="dot" aria-hidden="true"></span>
     <div class="when">${chip}<span>${t(s.when)}</span></div>
     <h3>${t(s.org)}</h3>
     <p class="title">${t(s.title)}</p>
     <p class="where">${t(s.where)}</p>
+    ${orgLinks}${links}
     <ul class="points">${s.points.map(p => `<li>${t(p)}</li>`).join('')}</ul>
-    ${video}${links}</li>`;
+    ${video}</li>`;
 }
 
 function renderJourney() {
@@ -593,6 +604,7 @@ document.addEventListener('focusin', e => {
   if (!isDocked.matches && !panel.hidden && !panel.contains(e.target) && e.target !== askBtn) setPanel(false);
 });
 isDocked.addEventListener('change', syncDock);
+new ResizeObserver(() => panel.style.setProperty('--ah', answerEl.offsetHeight + 'px')).observe(answerEl);
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 document.fonts?.ready.then(movePackage);
