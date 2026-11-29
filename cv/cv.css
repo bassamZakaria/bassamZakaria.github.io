@@ -1,0 +1,24 @@
+@import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+@page { size: A4; margin: 8mm 12mm 6mm; }
+:root { --navy: #1F3864; --ink: #111; }
+* { box-sizing: border-box; }
+html { background: #fff; }
+body { margin: 0; font-family: "Lato", Arial, sans-serif; color: var(--ink); font-size: 8.8pt; line-height: 1.2; }
+a { color: var(--navy); }
+h1 { font-size: 20pt; color: var(--navy); margin: 0 0 2pt; line-height: 1.1; }
+.headline { font-weight: 700; margin: 0 0 1pt; }
+.meta p { margin: 0 0 1pt; }
+h2 { font-size: 10pt; color: var(--navy); margin: 5pt 0 2.5pt; padding-bottom: 1pt; border-bottom: 1.2pt solid var(--navy); }
+p { margin: 0 0 2pt; }
+.skills p { margin: 0 0 1.5pt; }
+.job { margin-bottom: 3pt; break-inside: avoid-page; }
+.row span:last-child { white-space: nowrap; }
+.row { display: flex; justify-content: space-between; gap: 12pt; font-weight: 700; }
+.role { color: var(--navy); font-weight: 700; }
+.what { font-style: italic; }
+.sub { font-weight: 700; font-style: italic; margin-top: 2pt; }
+ul { margin: 1pt 0 2pt; padding-left: 16pt; }
+li { margin-bottom: .6pt; }
+.long { font-size: 9.4pt; line-height: 1.3; }
+.long h2 { margin-top: 7pt; }
+.long li { margin-bottom: 1.5pt; }
