@@ -73,13 +73,12 @@
   .track { position: relative; list-style: none; margin: 0; padding-inline-start: 56px; }
   .track::before { content: ""; position: absolute; inset-inline-start: 19px; top: 14px; bottom: 14px; width: 3px; background: repeating-linear-gradient(to bottom, var(--line) 0 10px, transparent 10px 16px); }
   .stop { position: relative; padding: 4px 0 44px; transition: opacity .4s; }
-  .stop:last-child { padding-bottom: 8px; }
+  .stop:nth-last-child(2) { padding-bottom: 8px; }
   .stop .dot { position: absolute; inset-inline-start: -46px; top: 8px; width: 21px; height: 21px; border-radius: 50%; background: var(--paper); border: 3px solid var(--line); display: grid; place-items: center; }
   .stop.done .dot { border-color: var(--ok); background: var(--ok); }
   .stop.done .dot::after { content: ""; width: 5px; height: 9px; border: solid var(--paper); border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
   .stop.next .dot { border-style: dashed; border-color: var(--muted); }
   .stop.now .dot { border-color: var(--signal); background: var(--signal); }
-  .pkg-slot { height: 0; padding: 0; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .when { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
   .chip { font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; border: 1.5px solid currentColor; }
@@ -269,9 +268,9 @@ const STOPS = [
     title: { en: 'Software Engineer', ar: 'مهندس برمجيات' },
     where: { en: 'Cairo, Egypt. Localization and post-production for Hollywood studios.', ar: 'القاهرة، مصر. خدمات الترجمة وما بعد الإنتاج لاستوديوهات هوليوود.' },
     points: [
-      { en: "Built Operation Manager, the system that ran the company's whole media lifecycle: receiving studio assets, then creating and tracking localization and dubbing tasks through to delivery for Netflix, Sony Pictures, Amazon, Disney and Apple, with progress visible to the studios.", ar: 'بنيت Operation Manager، النظام الذي أدار دورة حياة الوسائط في الشركة بالكامل: من استلام ملفات الاستوديوهات، إلى إنشاء مهام الترجمة والدبلجة ومتابعتها حتى التسليم لـ Netflix وSony Pictures وAmazon وDisney وApple، مع متابعة التقدم مباشرة من الاستوديوهات.' },
+      { en: "Built Operation Manager, the system that ran the company's whole media lifecycle: receiving studio assets, then creating and tracking localization and dubbing tasks through to delivery for Netflix, Sony Pictures, Amazon, Disney and Apple. Studios could follow progress live.", ar: 'بنيت Operation Manager، النظام الذي أدار دورة حياة الوسائط في الشركة بالكامل: من استلام ملفات الاستوديوهات، إلى إنشاء مهام الترجمة والدبلجة ومتابعتها حتى التسليم لـ Netflix وSony Pictures وAmazon وDisney وApple، مع إتاحة متابعة التقدم للاستوديوهات مباشرةً.' },
       { en: 'Built tools that create Digital Cinema Packages (DCPs), digitizing film delivery to cinemas for Sony Pictures and Disney.', ar: 'بنيت أدوات لإنشاء حزم السينما الرقمية (DCP)، لتحويل تسليم الأفلام إلى دور السينما رقمياً لصالح Sony Pictures وDisney.' },
-      { en: 'Started on Blu-ray authoring tools covering the disc lifecycle and its menus, for FOX, Disney, Sony and Warner Bros.', ar: 'بدأت ببناء أدوات إعداد أقراص Blu-ray، من دورة حياة القرص إلى قوائمه، لصالح FOX وDisney وSony وWarner Bros.' },
+      { en: 'Built Blu-ray authoring tools for FOX, Disney, Sony and Warner Bros., covering each disc from production through to its on-screen menus.', ar: 'بنيت أدوات لإعداد أقراص Blu-ray لصالح FOX وDisney وSony وWarner Bros.، تغطي مراحل إنتاج القرص حتى تصميم قوائمه.' },
     ],
   },
   {
@@ -535,8 +534,8 @@ document.getElementById('lang').onclick = () => setLang(lang === Lang.EN ? Lang.
 askBtn.onclick = () => setPanel(panel.hidden);
 document.getElementById('close').onclick = () => { setPanel(false); askBtn.focus(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { setPanel(false); askBtn.focus(); } });
-panel.addEventListener('focusout', e => {
-  if (e.relatedTarget && !panel.contains(e.relatedTarget) && e.relatedTarget !== askBtn) setPanel(false);
+document.addEventListener('focusin', e => {
+  if (!panel.hidden && !panel.contains(e.target) && e.target !== askBtn) setPanel(false);
 });
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
