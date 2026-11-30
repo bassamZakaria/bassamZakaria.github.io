@@ -117,7 +117,7 @@ const NAV_KEYS = ['route', 'work', 'infra', 'side', 'contact'];
 function renderBar() {
   const n = isGame() ? GUI.nav : isEng() ? UI.navEng : UI.nav;
   const themeLabel = t(theme() === Theme.DARK ? UI.themeToLight : UI.themeToDark);
-  const links = NAV_KEYS.map(k => `<a href="#${k}">${t(n[k])}</a>`).join('');
+  const links = (isGame() ? ['route', 'work', 'arcade', 'side', 'contact'] : NAV_KEYS).map(k => `<a href="#${k}">${t(n[k])}</a>`).join('');
   const views = Object.values(View).map(v => `<button type="button" role="menuitemradio" aria-checked="${v === view}" data-view-btn="${v}">
       <b>${t(UI.views[v])}</b><small>${t(UI.viewNotes[v])}</small></button>`).join('');
   $('bar').innerHTML = `<div class="wrap">
@@ -677,7 +677,7 @@ function render() {
   syncHead();
   document.documentElement.dataset.view = view;
   document.querySelector('.skip').textContent = t(UI.skip);
-  renderBar(); renderModes(); renderHero(); renderRoute(); renderWork(); renderInfra(); renderSide(); renderFun(); renderSkills(); renderContact(); renderAsk();
+  renderBar(); renderModes(); renderHero(); renderRoute(); renderWork(); renderInfra(); renderSide(); renderArcade(); renderFun(); renderSkills(); renderContact(); renderAsk();
   observe();
 }
 const HEAD = {

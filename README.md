@@ -6,7 +6,7 @@ Static files, no framework and no build step. English and Arabic (`?lang=ar`), a
 
 - **Recruiter** (default): the career as a shipment route, company intros and project cards.
 - **Engineer** (`?view=engineer`): the career as pull requests, commits, CI checks and a `package.json`.
-- **Game** (`?view=game`): just for fun. The career as a quest map with XP, achievements, a skill tree and a final boss.
+- **Game** (`?view=game`): just for fun. The career as a walkable world map with quests, XP and levels, an arcade with two mini-games based on real projects (Chat Guard for the bilingual AI chat moderation, Delivery Rush for the Hollywood delivery system), a four-round boss fight with questions about my work, sound effects (off by default) and one secret.
 
 ## Files
 
