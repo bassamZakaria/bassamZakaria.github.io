@@ -153,6 +153,27 @@ function renderBar() {
   }
 }
 
+/* ---------- why gamification (all views) ---------- */
+function renderFun() {
+  const h = isGame() ? GAMIFY.hGame : isEng() ? GAMIFY.hEng : GAMIFY.h;
+  const used = GAMIFY.used.map(u => {
+    const action = u.view
+      ? (isGame() ? `<span class="fun-now">▶ ${t(GAMIFY.playing)}</span>` : `<button class="btn primary" type="button" data-mode="game">🎮 ${t(GAMIFY.tryGame)}</button>`)
+      : `<a class="btn" href="#${u.target}" data-jump="${u.target}">${t(GAMIFY.open)}</a>`;
+    return `<div class="fun-used rv"><h4>${t(u.h)}</h4><p>${t(u.p)}</p>${action}</div>`;
+  }).join('');
+  $('fun').innerHTML = `<div class="wrap">
+    <h2${isGame() ? ' class="pix"' : ''}>${t(h)}</h2>
+    <p class="intro fun-intro">${t(GAMIFY.intro)}</p>
+    <div class="fun-ideas">${GAMIFY.ideas.map(x => `<div class="fun-idea rv"><span class="fi" aria-hidden="true">${x.icon}</span><h3>${t(x.h)}</h3><p>${t(x.p)}</p></div>`).join('')}</div>
+    <h3 class="fun-sub">${t(GAMIFY.usedH)}</h3>
+    <div class="fun-uses">${used}</div>
+    <p class="fun-outro">${t(GAMIFY.outro)}</p>
+  </div>`;
+  $('fun').querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { setView(b.dataset.mode); scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' }); });
+  $('fun').querySelectorAll('[data-jump]').forEach(a => a.onclick = e => { e.preventDefault(); jump(a.dataset.jump); });
+}
+
 /* ---------- view switcher (top of page) ---------- */
 function renderModes() {
   $('modes').innerHTML = `<div class="modes" role="group" aria-label="${t(UI.modesH)}">
@@ -645,7 +666,7 @@ function render() {
   syncHead();
   document.documentElement.dataset.view = view;
   document.querySelector('.skip').textContent = t(UI.skip);
-  renderBar(); renderModes(); renderHero(); renderRoute(); renderWork(); renderInfra(); renderSide(); renderSkills(); renderContact(); renderAsk();
+  renderBar(); renderModes(); renderHero(); renderRoute(); renderWork(); renderInfra(); renderSide(); renderFun(); renderSkills(); renderContact(); renderAsk();
   observe();
 }
 const HEAD = {

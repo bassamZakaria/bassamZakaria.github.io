@@ -25,6 +25,7 @@ Everything lives in `assets/data.js`. Every text field has `en` and `ar`.
 - `SIDE`: side projects. `repo` links to `github.com/bassamZakaria/<repo>`; `private: true` shows a note instead of a code link.
 - `INFRA` and `INFRA_NOTE`: the Infrastructure section. Each system has `nodes` (id, column, row, kind, title, subtitle), `edges` (with optional `via` waypoints, `dash`, `learn`, `label`), `flow` (the animated packet's path), `lanes`, `part` (what was mine) and `mine: true` for my own systems.
 - `assets/bassam.jpg`: the photo on the shipping label and the engineer-view avatar.
+- `GAMIFY`: the "Why I love gamification" section (shown in every view).
 - `STATS`, `SKILLS`, `QA` (the "Ask me" answers; `target` is the element id to scroll to: `co-<company>` or `p-<project>`).
 - To add a job: add it at the top of `COMPANIES` with `kind: Kind.NOW`, and change the previous one to `Kind.DONE`.
 

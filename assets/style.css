@@ -531,3 +531,22 @@ footer { padding: 36px 0 110px; color: var(--muted); font-size: 14px; }
   .mode small { display: none; }
   .mode b { font-size: 14px; }
 }
+
+/* why gamification */
+.fun-intro { font-size: 18px; max-width: 70ch; }
+.fun-ideas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px; }
+.fun-idea { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+.fun-idea .fi { font-size: 26px; line-height: 1; display: block; margin-bottom: 10px; }
+.fun-idea h3 { margin: 0 0 6px; font-size: 16px; }
+.fun-idea p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.fun-sub { margin: 32px 0 12px; font-size: 18px; }
+.fun-uses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 14px; }
+.fun-used { background: var(--surface); border: 1px solid var(--line); border-inline-start: 4px solid var(--signal); border-radius: var(--radius); padding: 18px 20px; display: grid; gap: 8px; justify-items: start; box-shadow: var(--shadow); }
+.fun-used h4 { margin: 0; font-size: 16px; }
+.fun-used p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.fun-used .btn { white-space: nowrap; margin-top: 4px; }
+.fun-now { font-weight: 700; color: var(--ok); font-size: 14px; margin-top: 4px; }
+.fun-outro { margin: 22px 0 0; color: var(--muted); max-width: 72ch; }
+[data-view="game"] .fun-idea, [data-view="game"] .fun-used { border-width: 2px; border-radius: 6px; }
+[data-view="engineer"] .fun-idea h3::before { content: "## "; color: var(--muted); font-family: var(--mono); font-size: 13px; }
+@media (max-width: 560px) { .fun-ideas { grid-template-columns: 1fr 1fr; gap: 10px; } .fun-idea { padding: 14px; } .fun-idea p { font-size: 13.5px; } .fun-intro { font-size: 16.5px; } }

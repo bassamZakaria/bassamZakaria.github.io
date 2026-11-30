@@ -476,8 +476,32 @@ const SKILLS = [
   { group: { en: 'Leadership', ar: 'القيادة' }, items: [{ en: 'Squad leadership', ar: 'قيادة الفريق' }, { en: 'Client requirements', ar: 'متطلبات العملاء' }, { en: 'Sprint planning', ar: 'تخطيط السبرنت' }, { en: '1:1s & mentoring', ar: 'الاجتماعات الفردية والإرشاد' }, { en: 'Hiring interviews', ar: 'مقابلات التوظيف' }] },
 ];
 
+// "Why I love gamification": shown in every view.
+const GAMIFY = {
+  h: { en: 'Why I love gamification', ar: 'لماذا أحب التلعيب' },
+  hEng: { en: 'docs/gamification.md', ar: 'docs/gamification.md' },
+  hGame: { en: 'Why this game exists', ar: 'لماذا توجد هذه اللعبة' },
+  intro: { en: 'I believe almost anything gets better when it feels like a game, and learning most of all. Clear goals, quick feedback and visible progress turn “I should” into “one more level”.', ar: 'أؤمن بأن كل شيء تقريباً يصبح أفضل حين يبدو كلعبة، والتعلّم قبل كل شيء. الأهداف الواضحة والتغذية الراجعة السريعة والتقدّم المرئي تحوّل «يجب أن أفعل» إلى «مستوى واحد آخر».' },
+  ideas: [
+    { icon: '🎯', h: { en: 'Clear goals', ar: 'أهداف واضحة' }, p: { en: 'Each level says exactly what to do next, so a big task stops feeling vague.', ar: 'كل مستوى يقول بالضبط ما الخطوة التالية، فلا تعود المهمة الكبيرة غامضة.' } },
+    { icon: '⚡', h: { en: 'Instant feedback', ar: 'تغذية راجعة فورية' }, p: { en: 'Points and hints show right away what worked, so people correct course while it still matters.', ar: 'النقاط والتلميحات تُظهر فوراً ما نجح، فيصحّح الناس مسارهم في الوقت المناسب.' } },
+    { icon: '📈', h: { en: 'Visible progress', ar: 'تقدّم مرئي' }, p: { en: 'XP bars and levels make small wins visible, and small wins keep people going.', ar: 'أشرطة الخبرة والمستويات تُظهر الإنجازات الصغيرة، وهي ما يجعل الناس يستمرون.' } },
+    { icon: '🔁', h: { en: 'A reason to come back', ar: 'سبب للعودة' }, p: { en: 'Streaks, badges and unlocks turn a one-off effort into a habit.', ar: 'السلاسل والشارات والمكافآت تحوّل الجهد المؤقت إلى عادة.' } },
+  ],
+  usedH: { en: 'Where I’ve used it', ar: 'أين استخدمته' },
+  used: [
+    { target: 'p-valeo', h: { en: 'Graduation project, with Valeo Egypt', ar: 'مشروع التخرج، مع Valeo مصر' }, p: { en: 'A Unity 3D game in C# where employees level up their skills by answering questions from a question bank and solving algorithm-based levels. Grade: Excellent.', ar: 'لعبة Unity 3D بلغة C# يرفع فيها الموظفون مستوى مهاراتهم بالإجابة عن أسئلة من بنك أسئلة وحلّ مستويات مبنية على الخوارزميات. التقدير: امتياز.' } },
+    { view: 'game', h: { en: 'This portfolio', ar: 'هذا الموقع' }, p: { en: 'The game view turns my career into quests, XP and achievements. Same facts, more fun.', ar: 'عرض اللعبة يحوّل مسيرتي إلى مهام ونقاط خبرة وإنجازات. الحقائق نفسها، بمتعة أكبر.' } },
+  ],
+  outro: { en: 'It helps with onboarding, training, habits and team rituals too: wherever people need to keep going, a little play goes a long way.', ar: 'ويفيد أيضاً في تهيئة الموظفين الجدد والتدريب والعادات وطقوس الفريق: أينما احتاج الناس إلى الاستمرار، يصنع قليل من اللعب فرقاً كبيراً.' },
+  tryGame: { en: 'Try the game view', ar: 'جرّب عرض اللعبة' },
+  playing: { en: 'You’re playing it right now', ar: 'أنت تلعبها الآن' },
+  open: { en: 'See the project', ar: 'اعرض المشروع' },
+};
+
 // "Ask me about my work": target is the element id the page scrolls to.
 const QA = [
+  { target: 'fun', q: { en: 'Why is there a game mode?', ar: 'لماذا يوجد وضع اللعبة؟' }, a: { en: 'Because I love gamification. Clear goals, quick feedback and visible progress help with almost everything, learning most of all. My graduation project with Valeo Egypt was a game that helps employees level up their skills.', ar: 'لأنني أحب التلعيب. الأهداف الواضحة والتغذية الراجعة السريعة والتقدّم المرئي تساعد في كل شيء تقريباً، والتعلّم قبل كل شيء. كان مشروع تخرجي مع Valeo مصر لعبة تساعد الموظفين على رفع مستوى مهاراتهم.' } },
   { target: 'co-minly', q: { en: 'What do you do now?', ar: 'ماذا تعمل حالياً؟' }, a: { en: 'I’m a senior engineer and squad lead at Minly. My squad builds Olympus, a white-label real-estate platform for three property developers in Egypt and Saudi Arabia, and I work directly with the clients.', ar: 'أعمل مهندساً أول وقائد فريق في Minly. يبني فريقي Olympus، منصة عقارية متعددة العلامات لثلاث شركات تطوير في مصر والسعودية، وأعمل مباشرة مع العملاء.' } },
   { target: 'co-minly', q: { en: 'What is Minly?', ar: 'ما هي Minly؟' }, a: { en: 'Think Cameo for the Middle East: fans book personalized video messages from their favourite stars. Minly also builds products for its sister companies, like the real-estate platform I lead.', ar: 'تخيّل Cameo للشرق الأوسط: يطلب المعجبون رسائل فيديو مخصصة من نجومهم المفضلين. وتبني Minly أيضاً منتجات لشركاتها الشقيقة، مثل المنصة العقارية التي أقودها.' } },
   { target: 'contact', q: { en: 'What role are you looking for?', ar: 'ما الدور الذي تبحث عنه؟' }, a: { en: 'A full-time Senior, Staff or Lead role where I own architecture and delivery, including Product and Forward Deployed Engineer roles. Remote or with relocation anywhere (EU Blue Card eligible); part-time and freelance work too.', ar: 'دور بدوام كامل بمستوى Senior أو Staff أو قيادي أتولى فيه البنية والتسليم، ومنها أدوار Product Engineer وForward Deployed Engineer. عن بُعد أو مع الانتقال إلى أي مكان (مؤهل للبطاقة الزرقاء الأوروبية)، ودوام جزئي وعمل مستقل أيضاً.' } },
