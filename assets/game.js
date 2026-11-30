@@ -18,6 +18,11 @@ const GUI = {
   ach: { en: 'Achievements', ar: 'الإنجازات' },
   mapH: { en: 'World map', ar: 'خريطة العالم' },
   mapIntro: { en: 'Four worlds cleared, one still to unlock. Click a world to travel there.', ar: 'أربعة عوالم أُنجزت، وواحد ينتظر الفتح. اضغط على عالم للسفر إليه.' },
+  mapIntroNew: { en: 'Start where Bassam is now and travel back in time. The next world is still locked. Click a world to travel there.', ar: 'ابدأ من حيث يقف بسام الآن وعُد بالزمن إلى الوراء. العالم التالي ما زال مغلقاً. اضغط على عالم للسفر إليه.' },
+  orderLabel: { en: 'Play order', ar: 'ترتيب اللعب' },
+  newest: { en: 'Newest first', ar: 'الأحدث أولاً' },
+  oldest: { en: 'Oldest first', ar: 'الأقدم أولاً' },
+  nextWorld: { en: 'Next world', ar: 'العالم التالي' },
   world: { en: 'World', ar: 'العالم' },
   cleared: { en: 'Cleared', ar: 'أُنجز' }, current: { en: 'You are here', ar: 'أنت هنا' }, locked: { en: 'Locked', ar: 'مغلق' },
   questsH: { en: 'Quest log', ar: 'سجل المهام' },
@@ -58,6 +63,14 @@ const ACHIEVEMENTS = [
 ];
 
 const GAME_KEY = 'game-progress';
+const Order = Object.freeze({ NEW: 'new', OLD: 'old' });
+let playOrder = Order.NEW;
+try { if (localStorage.getItem('game-order') === Order.OLD) playOrder = Order.OLD; } catch { /* storage off */ }
+const setOrder = o => { playOrder = o; worldIdx = -1; try { localStorage.setItem('game-order', o); } catch { /* storage off */ } render(); };
+// Worlds in play order: newest first starts at the current job and walks back in time.
+const worldsInOrder = () => (playOrder === Order.NEW ? [...COMPANIES] : [...COMPANIES].reverse());
+const orderSwitch = () => `<div class="switch order-switch" role="group" aria-label="${t(GUI.orderLabel)}">${[Order.NEW, Order.OLD].map(o => `<button type="button" data-order="${o}" aria-pressed="${o === playOrder}">${t(o === Order.NEW ? GUI.newest : GUI.oldest)}</button>`).join('')}</div>`;
+const bindOrder = root => root.querySelectorAll('[data-order]').forEach(b => b.onclick = () => setOrder(b.dataset.order));
 let claimed = new Set();
 try { claimed = new Set(JSON.parse(localStorage.getItem(GAME_KEY) || '[]')); } catch { /* storage off */ }
 const saveClaimed = () => { try { localStorage.setItem(GAME_KEY, JSON.stringify([...claimed])); } catch { /* storage off */ } };
@@ -134,15 +147,16 @@ function gameHero() {
 /* world map */
 let worldIdx = -1;
 function gameRoute() {
-  const stops = [...COMPANIES].reverse();
-  const nodes = [...stops.map(c => ({ id: c.id, name: c.org, when: c.when, state: c.kind === Kind.NOW ? 'cur' : 'clear' })), { id: 'next', name: UI.nextName, when: UI.nextWhen, state: 'lock' }];
+  const past = worldsInOrder().map(c => ({ id: c.id, name: c.org, when: c.when, state: c.kind === Kind.NOW ? 'cur' : 'clear' }));
+  const next = { id: 'next', name: UI.nextName, when: UI.nextWhen, state: 'lock' };
+  const nodes = playOrder === Order.NEW ? [next, ...past] : [...past, next];
   if (worldIdx < 0) worldIdx = nodes.findIndex(n => n.state === 'cur');
   const W = 1000, H = 330, xs = nodes.map((_, i) => 90 + i * ((W - 180) / (nodes.length - 1))), ys = nodes.map((_, i) => (i % 2 ? 80 : 180));
   const path = xs.map((x, i) => `${i ? 'L' : 'M'}${x} ${ys[i]}`).join(' ');
   const label = n => n.state === 'clear' ? GUI.cleared : n.state === 'cur' ? GUI.current : GUI.locked;
   $('route').innerHTML = `<div class="wrap">
-    <h2 class="pix" id="route-h">${t(GUI.mapH)}</h2>
-    <p class="intro">${t(GUI.mapIntro)}</p>
+    <div class="map-head"><h2 class="pix" id="route-h">${t(GUI.mapH)}</h2>${orderSwitch()}</div>
+    <p class="intro">${t(playOrder === Order.NEW ? GUI.mapIntroNew : GUI.mapIntro)}</p>
     <div class="map rv" id="map" tabindex="0" aria-label="${t(GUI.mapH)}">
       <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <path d="${path}" class="trail"/>
@@ -150,7 +164,7 @@ function gameRoute() {
       </svg>
       <img class="hero-sprite" id="sprite" src="assets/bassam.jpg" alt="" width="54" height="54">
       <div class="map-labels">${nodes.map((n, i) => `<button type="button" class="world-btn ${n.state}" data-w="${i}" style="left:${(xs[i] / W) * 100}%;top:${((ys[i] + 46) / H) * 100}%">
-        <span class="pix">${t(GUI.world)} ${i + 1}</span><b>${t(n.name)}</b><small>${t(label(n))} · ${t(n.when)}</small></button>`).join('')}</div>
+        <span class="pix">${n.state === 'lock' ? t(GUI.nextWorld) : `${t(GUI.world)} ${past.indexOf(n) + 1}`}</span><b>${t(n.name)}</b><small>${t(label(n))} · ${t(n.when)}</small></button>`).join('')}</div>
     </div>
   </div>`;
   const go = (i, jumpTo) => {
@@ -165,6 +179,7 @@ function gameRoute() {
     if (d) { go(worldIdx + (lang === Lang.AR ? -d : d)); e.preventDefault(); }
     if (e.key === 'Enter') go(worldIdx, true);
   };
+  bindOrder($('route'));
   requestAnimationFrame(() => go(worldIdx));
 }
 
@@ -195,9 +210,9 @@ function bindQuests(root) {
   }));
 }
 function gameWork() {
-  const worlds = [...COMPANIES].reverse();
+  const worlds = worldsInOrder();
   $('work').innerHTML = `<div class="wrap">
-    <h2 class="pix">${t(GUI.questsH)}</h2>
+    <div class="map-head"><h2 class="pix">${t(GUI.questsH)}</h2>${orderSwitch()}</div>
     <p class="intro">${t(GUI.questsIntro)}</p>
     ${worlds.map((c, i) => `<div class="company world" id="co-${c.id}">
       <div class="lore rv">
@@ -212,6 +227,7 @@ function gameWork() {
     </div>`).join('')}
   </div>`;
   bindQuests($('work'));
+  bindOrder($('work'));
 }
 function gameSide() {
   $('side').innerHTML = `<div class="wrap"><h2 class="pix">${t(GUI.sideH)}</h2><p class="intro">${t(GUI.sideIntro)}</p>

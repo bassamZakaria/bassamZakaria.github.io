@@ -468,3 +468,7 @@ footer { padding: 36px 0 110px; color: var(--muted); font-size: 14px; }
   .char-top { flex-wrap: wrap; } .lvnote { margin-top: 8px; }
 }
 :root[lang="ar"] .pixbtn { font-family: var(--font); font-size: 14px !important; letter-spacing: 0; font-weight: 700; }
+
+.map-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; margin-bottom: 8px; }
+.map-head h2 { margin: 0; }
+.order-switch button { font-size: 13px; }
