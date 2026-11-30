@@ -5,6 +5,7 @@ const UI = {
   skip: { en: 'Skip to work', ar: 'انتقل إلى الخبرة' },
   kicker: { en: 'Cairo · Remote · Anywhere', ar: 'القاهرة · عن بُعد · أي مكان' },
   photoAlt: { en: 'Photo of Bassam Zakaria', ar: 'صورة بسام زكريا' },
+  playVideo: { en: 'Play video', ar: 'تشغيل الفيديو' },
   name: { en: 'Bassam Zakaria', ar: 'بسام زكريا' },
   role: { en: 'Senior Software Engineer & Squad Lead', ar: 'مهندس برمجيات أول وقائد فريق' },
   pitch: { en: 'I build web and mobile products and lead the teams that ship them. 9+ years, from the systems behind Hollywood’s localization to a real-estate platform that runs three developer brands from one codebase. Today I lead a squad at Minly.', ar: 'أبني منتجات الويب والموبايل وأقود الفرق التي تطلقها. أكثر من 9 سنوات، من الأنظمة التي تدير ترجمة أعمال هوليوود إلى منصة عقارية تخدم ثلاث علامات من قاعدة كود واحدة. أقود اليوم فريقاً في Minly.' },
@@ -213,6 +214,17 @@ const nowIndex = () => routeStops().findIndex(s => s.kind === Kind.NOW);
 
 /* ---------- work ---------- */
 const mark = c => (c.org.en.length <= 4 ? c.org.en : c.org.en.split(' ').map(w => w[0]).join('').slice(0, 2));
+const PLAY = '<svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.6 8.6 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.6 8.6 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.6 8.6 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.6 8.6 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#FF0033"/><path d="M45 24 27 14v20z" fill="#fff"/></svg>';
+const videoList = vids => (vids || []).map(v => `<figure class="yt-wrap"><button type="button" class="yt" data-yt="${v.id}" aria-label="${t(UI.playVideo)}: ${t(v.title)}">
+  <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" onerror="this.remove()"><span class="yt-play">${PLAY}</span></button>
+  <figcaption>${t(v.title)} · <a ${ext(`https://www.youtube.com/watch?v=${v.id}`)}>YouTube</a></figcaption></figure>`).join('');
+document.addEventListener('click', e => {
+  const b = e.target.closest('.yt'); if (!b) return;
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+  f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+  f.className = 'yt-frame'; b.replaceWith(f);
+});
 const linkList = links => (links || []).map(l => `<a ${ext(l.href)}>${t(l.label)}</a>`).join('');
 
 function flowDiagram() {
@@ -239,6 +251,7 @@ function cardRecruiter(p) {
       <p class="myrole">${t(p.role)}</p>
     </div>
     <details><summary>${t(UI.details)}</summary><div class="body">
+      ${videoList(p.videos)}
       ${p.flow ? flowDiagram() : ''}
       ${p.points.length ? `<ul>${p.points.map(x => `<li>${t(x)}</li>`).join('')}</ul>` : ''}
       <p class="stack">${p.stack}</p>
@@ -254,6 +267,7 @@ function commitRow(p, extra = '') {
       <span class="sub">${t(p.name)} · ${t(p.impact || p.stack)}</span></summary>
     <div class="body">
       <p>${t(p.tagline)}</p>
+      ${videoList(p.videos)}
       ${p.flow ? flowDiagram() : ''}
       ${p.points.length ? `<ul>${p.points.map(x => `<li>${t(x)}</li>`).join('')}</ul>` : ''}
       <p class="stack">${p.stack}</p>
@@ -284,6 +298,7 @@ function companyRecruiter(c) {
         <p class="role">${t(c.role)}</p>
         <p class="about"><span class="sr">${t(UI.aboutCo)}: </span>${t(c.about)}</p>
         <div class="links">${linkList(c.links)}</div>
+        ${c.videos ? `<div class="co-videos">${videoList(c.videos)}</div>` : ''}
       </div>
     </div>
     <div data-scope="${c.id}">
@@ -313,6 +328,7 @@ function companyEngineer(c) {
         <div data-scope="${c.id}">
           <p class="pr-desc">${t(c.about)}</p>
           <div class="links" style="margin-bottom:14px">${linkList(c.links)}</div>
+          ${c.videos ? `<div class="co-videos">${videoList(c.videos)}</div>` : ''}
           ${filterBar(c.id, c.projects)}
           <div class="commits">${c.projects.map(p => commitRow(p)).join('')}</div>
         </div>
@@ -468,7 +484,7 @@ function renderContact() {
         <div class="ctas">${contactBtns()}</div></div>
         <div class="ctas" style="flex-direction:column;align-items:stretch">${cvBtns()}<a class="btn" href="mailto:${EMAIL}">${EMAIL}</a></div></div>`;
   $('contact').innerHTML = `<div class="wrap">${inner}</div>`;
-  $('foot').innerHTML = `<div class="wrap">© Bassam Zakaria · ${t(UI.footer)} · <span class="mono">v4 · 30 Nov 2026, 09:15 Cairo</span></div>`;
+  $('foot').innerHTML = `<div class="wrap">© Bassam Zakaria · ${t(UI.footer)} · <span class="mono">v5 · 30 Nov 2026, 09:30 Cairo</span></div>`;
   const m = $('merge'); if (m) m.onclick = () => { confetti(); setTimeout(() => { location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Approved: let’s talk')}`; }, reduceMotion.matches ? 0 : 900); };
 }
 

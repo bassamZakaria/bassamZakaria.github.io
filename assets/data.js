@@ -41,9 +41,11 @@ const COMPANIES = [
     links: [
       { label: { en: 'minlyapp.com', ar: 'minlyapp.com' }, href: 'https://minlyapp.com/' },
       { label: { en: 'What Cameo does', ar: 'ما الذي تقدمه Cameo' }, href: 'https://www.cameo.com/' },
+      { label: { en: 'YouTube channel', ar: 'قناة YouTube' }, href: 'https://www.youtube.com/@Minly' },
       { label: { en: 'TechCrunch on Minly', ar: 'TechCrunch عن Minly' }, href: 'https://techcrunch.com/2021/06/27/egypts-minly-raises-3-6m-to-connect-celebrities-and-fans-through-personalized-experiences' },
       { label: { en: 'LinkedIn', ar: 'LinkedIn' }, href: 'https://www.linkedin.com/company/minly/' },
     ],
+    videos: [{ id: 'bGeZsnkPzZ0', title: { en: 'Discover Minly', ar: 'تعرّف على Minly' } }],
     checks: [
       { en: 'Minly Live: ~60K fans', ar: 'Minly Live: نحو 60 ألف معجب' },
       { en: 'Olympus × 3 brands', ar: 'Olympus × 3 علامات' },
@@ -155,6 +157,8 @@ const COMPANIES = [
           { en: 'Delivered the web front-end that about 60,000 fans used to watch live.', ar: 'سلّمت واجهة الويب التي تابع من خلالها نحو 60 ألف معجب العرض مباشرة.' },
         ],
         stack: 'Web front-end · real-time',
+        videos: [{ id: 'dzO1g6EixRA', title: { en: 'Minly Live: bringing the front row to you', ar: 'Minly Live: الصف الأول يأتي إليك' } }],
+        links: [{ label: { en: 'Minly on YouTube', ar: 'Minly على YouTube' }, href: 'https://www.youtube.com/@Minly' }],
       },
       {
         id: 'moderation', cats: [Cat.AI, Cat.BACK], sha: 'f3e8a77', flow: true,
