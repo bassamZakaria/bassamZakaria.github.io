@@ -186,7 +186,7 @@ function gameRoute() {
 /* quests */
 function questCard(p, mainQuest, hTag = 'h4') {
   const done = claimed.has(p.id);
-  return `<article class="quest rv ${done ? 'done' : ''}" id="p-${p.id}" data-cats="${(p.cats || []).join(' ')}">
+  return `<div class="quest rv ${done ? 'done' : ''}" id="p-${p.id}" data-cats="${(p.cats || []).join(' ')}">
     <div class="q-head"><span class="q-badge pix">${mainQuest ? t(GUI.main) : (p.impact ? t(p.impact) : '')}</span><span class="q-xp pix">+${questXp(p)} XP</span></div>
     <${hTag} class="q-h">${t(p.name)}</${hTag}>
     <p class="tag">${t(p.tagline)}</p>
@@ -198,7 +198,7 @@ function questCard(p, mainQuest, hTag = 'h4') {
       <p class="stack">${p.stack}</p>
       <div class="links">${linkList(p.links)}${p.repo && !p.private ? `<a ${ext(`${GITHUB}/${p.repo}`)}>${t(UI.viewCode)}</a>` : ''}${p.live ? `<a ${ext(p.live)}>${t(UI.liveSite)}</a>` : ''}${p.private ? `<span class="private">${t(UI.private)}</span>` : ''}</div>
     </div></details>
-  </article>`;
+  </div>`;
 }
 function bindQuests(root) {
   root.querySelectorAll('details[data-quest]').forEach(d => d.addEventListener('toggle', () => {

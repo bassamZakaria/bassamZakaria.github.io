@@ -124,7 +124,7 @@ function renderBar() {
     <a class="brand" href="#top" aria-label="${t(UI.name)}">${LOGO}<span>${t(UI.name)}</span></a>
     <nav class="nav" aria-label="${t(UI.menu)}">${links}</nav>
     <div class="pop" data-pop="view">
-      <button class="pill view-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="${t(UI.viewLabel)}">
+      <button class="pill view-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="${t(UI.viewLabel)}: ${t(UI.views[view])}">
         <span class="k">${t(UI.viewBtn)}</span><span>${t(UI.views[view])}</span><span class="car" aria-hidden="true">▾</span></button>
       <div class="pop-menu views-menu" role="menu" hidden>${views}</div>
     </div>
@@ -181,7 +181,7 @@ function renderFun() {
 function renderModes() {
   $('modes').innerHTML = `<div class="modes" role="group" aria-label="${t(UI.modesH)}">
     <span class="modes-h">${t(UI.modesH)}</span>
-    <div class="modes-row">${Object.values(View).map(v => `<button type="button" class="mode" data-mode="${v}" aria-pressed="${v === view}">
+    <div class="modes-row">${Object.values(View).map(v => `<button type="button" class="mode" data-mode="${v}" aria-pressed="${v === view}" aria-label="${t(UI.views[v])}: ${t(UI.viewNotes[v])}">
       <span class="mi" aria-hidden="true">${UI.viewIcons[v]}</span>
       <span class="mt"><b>${t(UI.views[v])}</b><small>${t(UI.viewNotes[v])}</small></span></button>`).join('')}</div>
   </div>`;
@@ -332,7 +332,7 @@ function cardRecruiter(p, c) {
       ${p.points.length ? (flat ? `<p class="point">${t(p.points[0])}</p>` : `<ul>${p.points.map(x => `<li>${t(x)}</li>`).join('')}</ul>`) : ''}
       <p class="stack">${p.stack}</p>
       <div class="links">${linkList(p.links)}${code}</div>`;
-  return `<article class="card rv${p.flow ? ' wide' : ''}" id="p-${p.id}" data-cats="${p.cats.join(' ')}"${extra}>
+  return `<div class="card rv${p.flow ? ' wide' : ''}" id="p-${p.id}" data-cats="${p.cats.join(' ')}"${extra}>
     <div class="top">
       <span class="impact">${t(p.impact)}</span>
       <h4>${t(p.name)}</h4>
@@ -340,7 +340,7 @@ function cardRecruiter(p, c) {
       <p class="myrole">${t(p.role)}</p>
     </div>
     ${flat ? `<div class="body flat">${body}</div>` : `<details><summary>${t(UI.details)}</summary><div class="body">${body}</div></details>`}
-  </article>`;
+  </div>`;
 }
 
 function commitRow(p, extra = '') {
@@ -541,12 +541,12 @@ function renderSide() {
   const live = p => p.live ? `<a ${ext(p.live)}>${t(UI.liveSite)}</a>` : '';
   const body = isEng()
     ? `<div class="commits rv">${SIDE.map(p => commitRow({ ...p, impact: { en: p.stack, ar: p.stack }, private: false }, live(p) + codeLink(p))).join('')}</div>`
-    : `<div class="grid">${SIDE.map(p => `<article class="card rv" id="p-${p.id}">
+    : `<div class="grid">${SIDE.map(p => `<div class="card rv" id="p-${p.id}">
         <div class="top"><h3 class="card-h">${t(p.name)}</h3><p class="tag">${t(p.tagline)}</p></div>
         <details><summary>${t(UI.details)}</summary><div class="body">
           ${p.points.length ? `<ul>${p.points.map(x => `<li>${t(x)}</li>`).join('')}</ul>` : ''}
           <p class="stack">${p.stack}</p><div class="links">${live(p)}${codeLink(p)}</div>
-        </div></details></article>`).join('')}</div>`;
+        </div></details></div>`).join('')}</div>`;
   $('side').innerHTML = `<div class="wrap"><h2>${t(isEng() ? UI.sideHEng : UI.sideH)}</h2><p class="intro">${t(UI.sideIntro)}</p>${body}</div>`;
 }
 

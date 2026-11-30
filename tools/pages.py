@@ -206,7 +206,7 @@ def render(page):
         f'<a href="/{p["slug"]}/"{" aria-current=\"page\"" if p is page else ""}>{e(p["nav"])}</a>' for p in PAGES)
     what = "".join(f"<li>{e(x)}</li>" for x in page["what"])
     work = "".join(
-        f'<article class="item"><h3>{e(h)}</h3><p>{e(t)}</p><p class="stack">{e(s)}</p></article>'
+        f'<div class="item"><h3>{e(h)}</h3><p>{e(t)}</p><p class="stack">{e(s)}</p></div>'
         for h, t, s in page["work"])
     stack = "".join(f"<li>{e(s)}</li>" for s in page["stack"])
     extra = "".join(f'<a class="btn" href="{e(u)}" rel="noopener">{e(l)}</a>' for l, u in page.get("links", []))
@@ -245,7 +245,7 @@ def render(page):
   <a class="btn small" href="/">Full portfolio</a>
 </div></header>
 <nav class="skills-nav wrap" aria-label="Skill pages">{nav}</nav>
-<main class="wrap">
+<main class="wrap"><article>
   <p class="crumbs"><a href="/">{NAME}</a> › {e(page['h1'])}</p>
   <div class="intro">
     <img class="photo" src="/assets/bassam.jpg" alt="Portrait of {NAME}" width="120" height="120">
@@ -284,7 +284,7 @@ def render(page):
       <a class="rel" href="/"><b>Full portfolio</b><span>Every company and project, infrastructure designs, and recruiter, engineer and game views.</span></a>
     </div>
   </section>
-</main>
+</article></main>
 <footer class="foot"><div class="wrap">© {NAME} · Cairo, Egypt · <a href="mailto:{EMAIL}">{EMAIL}</a></div></footer>
 </body>
 </html>
