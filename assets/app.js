@@ -1,5 +1,6 @@
 const Lang = Object.freeze({ EN: 'en', AR: 'ar' });
-const View = Object.freeze({ RECRUITER: 'recruiter', ENGINEER: 'engineer' });
+const View = Object.freeze({ RECRUITER: 'recruiter', ENGINEER: 'engineer', GAME: 'game' });
+const Theme = Object.freeze({ LIGHT: 'light', DARK: 'dark' });
 
 const UI = {
   skip: { en: 'Skip to work', ar: 'انتقل إلى الخبرة' },
@@ -10,7 +11,9 @@ const UI = {
   role: { en: 'Senior Software Engineer & Squad Lead', ar: 'مهندس برمجيات أول وقائد فريق' },
   pitch: { en: 'I build web and mobile products and lead the teams that ship them. 9+ years, from the systems behind Hollywood’s localization to a real-estate platform that runs three developer brands from one codebase. Today I lead a squad at Minly.', ar: 'أبني منتجات الويب والموبايل وأقود الفرق التي تطلقها. أكثر من 9 سنوات، من الأنظمة التي تدير ترجمة أعمال هوليوود إلى منصة عقارية تخدم ثلاث علامات من قاعدة كود واحدة. أقود اليوم فريقاً في Minly.' },
   langBtn: { en: 'عربي', ar: 'English' },
-  views: { [View.RECRUITER]: { en: 'Recruiter', ar: 'التوظيف' }, [View.ENGINEER]: { en: 'Engineer', ar: 'المهندسون' } },
+  views: { [View.RECRUITER]: { en: 'Recruiter', ar: 'التوظيف' }, [View.ENGINEER]: { en: 'Engineer', ar: 'المهندسون' }, [View.GAME]: { en: 'Game', ar: 'اللعبة' } },
+  themeToDark: { en: 'Switch to dark theme', ar: 'التبديل إلى الوضع الداكن' },
+  themeToLight: { en: 'Switch to light theme', ar: 'التبديل إلى الوضع الفاتح' },
   viewLabel: { en: 'Choose a view', ar: 'اختر طريقة العرض' },
   nav: { route: { en: 'Route', ar: 'المسار' }, work: { en: 'Work', ar: 'الخبرة' }, infra: { en: 'Infra', ar: 'البنية التحتية' }, side: { en: 'Side projects', ar: 'مشاريع جانبية' }, skills: { en: 'Skills', ar: 'المهارات' }, contact: { en: 'Contact', ar: 'تواصل' } },
   navEng: { route: { en: 'Pipeline', ar: 'خط الإنتاج' }, work: { en: 'Pull requests', ar: 'طلبات الدمج' }, infra: { en: 'infra/', ar: 'infra/' }, side: { en: 'Repos', ar: 'المستودعات' }, skills: { en: 'package.json', ar: 'package.json' }, contact: { en: 'Merge', ar: 'الدمج' } },
@@ -91,6 +94,7 @@ const t = v => (v == null ? '' : typeof v === 'string' ? v : v[lang] ?? v.en);
 const ext = href => `href="${href}" target="_blank" rel="noopener"`;
 const $ = id => document.getElementById(id);
 const isEng = () => view === View.ENGINEER;
+const isGame = () => view === View.GAME;
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 
 const LOGO = '<svg class="logo" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="5" width="26" height="22" rx="3" fill="#F2B705" stroke="#13203A" stroke-width="2"/><path d="M2 12h26" stroke="#13203A" stroke-width="2"/><rect x="12" y="5" width="6" height="7" fill="#13203A"/></svg>';
@@ -98,15 +102,17 @@ const TRUCK = '<svg viewBox="0 0 46 40" aria-hidden="true"><rect x="2" y="8" wid
 
 /* ---------- bar ---------- */
 function renderBar() {
-  const n = isEng() ? UI.navEng : UI.nav;
+  const n = isGame() ? GUI.nav : isEng() ? UI.navEng : UI.nav;
   $('bar').innerHTML = `<div class="wrap">
     <a class="brand" href="#top">${LOGO}<span>${t(UI.name)}</span></a>
     <nav class="nav" aria-label="Sections">${['route', 'work', 'infra', 'side', 'skills', 'contact'].map(k => `<a href="#${k}">${t(n[k])}</a>`).join('')}</nav>
     <div class="switch" role="group" aria-label="${t(UI.viewLabel)}">${Object.values(View).map(v => `<button type="button" data-view-btn="${v}" aria-pressed="${v === view}">${t(UI.views[v])}</button>`).join('')}</div>
+    <button class="lang theme" id="theme" type="button" aria-label="${t(theme() === Theme.DARK ? UI.themeToLight : UI.themeToDark)}" title="${t(theme() === Theme.DARK ? UI.themeToLight : UI.themeToDark)}">${theme() === Theme.DARK ? '☀' : '☾'}</button>
     <button class="lang" id="lang" type="button" lang="${lang === Lang.EN ? 'ar' : 'en'}">${t(UI.langBtn)}</button>
   </div>`;
   $('bar').querySelectorAll('[data-view-btn]').forEach(b => b.onclick = () => setView(b.dataset.viewBtn));
   $('lang').onclick = () => setLang(lang === Lang.EN ? Lang.AR : Lang.EN);
+  $('theme').onclick = () => setTheme(theme() === Theme.DARK ? Theme.LIGHT : Theme.DARK);
 }
 
 /* ---------- hero ---------- */
@@ -114,6 +120,7 @@ const cvBtns = () => `<a class="btn" href="${CV_SHORT}" download>${t(UI.cvShort)
 const contactBtns = () => `<a class="btn primary" href="mailto:${EMAIL}">${t(UI.email)}</a><a class="btn" ${ext(LINKEDIN)}>LinkedIn</a><a class="btn" ${ext(GITHUB)}>GitHub</a>`;
 
 function renderHero() {
+  if (isGame()) return gameHero();
   const left = `<div class="rv">
       ${isEng() ? `<div class="badges">
         <span class="badge"><span>build</span><span>passing</span></span>
@@ -179,6 +186,7 @@ function nodeIcon(s) {
   return { school: '✓', done: '✓', now: '●', next: lang === Lang.AR ? '←' : '→' }[s.kind];
 }
 function renderRoute() {
+  if (isGame()) return gameRoute();
   const stops = routeStops();
   $('route').innerHTML = `<div class="wrap">
     <h2 id="route-h">${t(isEng() ? UI.routeHEng : UI.routeH)}</h2>
@@ -342,6 +350,7 @@ function companyEngineer(c) {
 }
 
 function renderWork() {
+  if (isGame()) return gameWork();
   $('work').innerHTML = `<div class="wrap">
     <h2>${t(isEng() ? UI.workHEng : UI.workH)}</h2>
     <p class="intro">${t(isEng() ? UI.workIntroEng : UI.workIntro)}</p>
@@ -408,8 +417,8 @@ function renderInfra() {
     : `<div class="note"><b>${t(UI.noteLabel)}</b><p>${t(INFRA_NOTE)}</p></div>`;
   const plan = isEng() ? `<p class="plan mono"><span class="p">$</span> terraform plan · <span class="okc">Plan: ${sys.nodes.length} to add, 0 to change, 0 to destroy.</span></p>` : '';
   $('infra').innerHTML = `<div class="wrap">
-    <h2>${t(isEng() ? UI.infraHEng : UI.infraH)}</h2>
-    <p class="intro">${t(isEng() ? UI.infraIntroEng : UI.infraIntro)}</p>
+    <h2${isGame() ? ' class="pix"' : ''}>${t(isGame() ? GUI.infraH : isEng() ? UI.infraHEng : UI.infraH)}</h2>
+    <p class="intro">${t(isGame() ? GUI.infraIntro : isEng() ? UI.infraIntroEng : UI.infraIntro)}</p>
     ${note}
     <div class="itabs" role="tablist" aria-label="${t(UI.infraH)}">${tabs}</div>
     <article class="ipanel" id="infra-panel" role="tabpanel" aria-labelledby="tab-${sys.id}">
@@ -439,6 +448,7 @@ function renderInfra() {
 
 /* ---------- side projects ---------- */
 function renderSide() {
+  if (isGame()) return gameSide();
   const codeLink = p => p.private ? `<span class="private">${t(UI.private)}</span>` : `<a ${ext(`${GITHUB}/${p.repo}`)}>${t(UI.viewCode)}</a>`;
   const live = p => p.live ? `<a ${ext(p.live)}>${t(UI.liveSite)}</a>` : '';
   const body = isEng()
@@ -454,6 +464,7 @@ function renderSide() {
 
 /* ---------- skills ---------- */
 function renderSkills() {
+  if (isGame()) return gameSkills();
   if (isEng()) {
     const esc = s => s.replace(/"/g, '\\"');
     const groups = SKILLS.map(g => `    <span class="k">"${esc(t(g.group))}"</span>: [${g.items.map(i => `<span class="s">"${esc(t(i))}"</span>`).join(', ')}]`).join(',\n');
@@ -476,6 +487,7 @@ ${groups}
 
 /* ---------- contact ---------- */
 function renderContact() {
+  if (isGame()) return gameContact();
   const inner = isEng()
     ? `<div class="merge-box rv"><span class="big" aria-hidden="true">✓</span><div>
         <h3>${t(UI.mergeH)}</h3><p>${t(UI.mergeP)}</p></div>
@@ -484,7 +496,7 @@ function renderContact() {
         <div class="ctas">${contactBtns()}</div></div>
         <div class="ctas" style="flex-direction:column;align-items:stretch">${cvBtns()}<a class="btn" href="mailto:${EMAIL}">${EMAIL}</a></div></div>`;
   $('contact').innerHTML = `<div class="wrap">${inner}</div>`;
-  $('foot').innerHTML = `<div class="wrap">© Bassam Zakaria · ${t(UI.footer)} · <span class="mono">v5 · 30 Nov 2026, 09:30 Cairo</span></div>`;
+  $('foot').innerHTML = `<div class="wrap">© Bassam Zakaria · ${t(UI.footer)} · <span class="mono">v6 · 30 Nov 2026, 09:45 Cairo</span></div>`;
   const m = $('merge'); if (m) m.onclick = () => { confetti(); setTimeout(() => { location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Approved: let’s talk')}`; }, reduceMotion.matches ? 0 : 900); };
 }
 
@@ -573,15 +585,17 @@ function render() {
 function syncUrl() {
   const u = new URL(location.href);
   lang === Lang.AR ? u.searchParams.set('lang', 'ar') : u.searchParams.delete('lang');
-  view === View.ENGINEER ? u.searchParams.set('view', 'engineer') : u.searchParams.delete('view');
+  view === View.RECRUITER ? u.searchParams.delete('view') : u.searchParams.set('view', view);
   try { history.replaceState(null, '', u); } catch { /* sandboxed preview */ }
 }
+function theme() { return document.documentElement.dataset.theme === Theme.DARK ? Theme.DARK : Theme.LIGHT; }
+function setTheme(th) { document.documentElement.dataset.theme = th; store.set('theme', th); renderBar(); }
 function setView(v) { if (v === view) return; view = v; store.set('view', v); syncUrl(); render(); }
 function setLang(l) { lang = l; store.set('lang', l); syncUrl(); render(); }
 
 const params = new URLSearchParams(location.search);
 lang = params.get('lang') === 'ar' ? Lang.AR : params.has('lang') ? Lang.EN : (store.get('lang') === 'ar' ? Lang.AR : Lang.EN);
-view = params.get('view') === 'engineer' ? View.ENGINEER : View.RECRUITER;
+view = Object.values(View).includes(params.get('view')) ? params.get('view') : View.RECRUITER;
 askBtn.onclick = () => setPanel(panel.hidden);
 $('close').onclick = () => { setPanel(false); askBtn.focus(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { setPanel(false); askBtn.focus(); } });
