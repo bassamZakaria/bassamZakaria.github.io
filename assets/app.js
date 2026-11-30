@@ -9,13 +9,20 @@ const UI = {
   playVideo: { en: 'Play video', ar: 'تشغيل الفيديو' },
   name: { en: 'Bassam Zakaria', ar: 'بسام زكريا' },
   role: { en: 'Senior Software Engineer & Squad Lead', ar: 'مهندس برمجيات أول وقائد فريق' },
+  seekingK: { en: 'Looking for', ar: 'أبحث عن' },
+  seeking: { en: 'Senior, Staff or Lead engineering roles, including Product and Forward Deployed Engineer.', ar: 'أدوار هندسية بمستوى Senior أو Staff أو قيادية، ومنها Product Engineer وForward Deployed Engineer.' },
   pitch: { en: 'I build web and mobile products and lead the teams that ship them. 9+ years, from the systems behind Hollywood’s localization to a real-estate platform that runs three developer brands from one codebase. Today I lead a squad at Minly.', ar: 'أبني منتجات الويب والموبايل وأقود الفرق التي تطلقها. أكثر من 9 سنوات، من الأنظمة التي تدير ترجمة أعمال هوليوود إلى منصة عقارية تخدم ثلاث علامات من قاعدة كود واحدة. أقود اليوم فريقاً في Minly.' },
   langBtn: { en: 'عربي', ar: 'English' },
   views: { [View.RECRUITER]: { en: 'Recruiter', ar: 'التوظيف' }, [View.ENGINEER]: { en: 'Engineer', ar: 'المهندسون' }, [View.GAME]: { en: 'Game', ar: 'اللعبة' } },
   themeToDark: { en: 'Switch to dark theme', ar: 'التبديل إلى الوضع الداكن' },
   themeToLight: { en: 'Switch to light theme', ar: 'التبديل إلى الوضع الفاتح' },
   viewLabel: { en: 'Choose a view', ar: 'اختر طريقة العرض' },
-  nav: { route: { en: 'Route', ar: 'المسار' }, work: { en: 'Work', ar: 'الخبرة' }, infra: { en: 'Infra', ar: 'البنية التحتية' }, side: { en: 'Side projects', ar: 'مشاريع جانبية' }, skills: { en: 'Skills', ar: 'المهارات' }, contact: { en: 'Contact', ar: 'تواصل' } },
+  viewBtn: { en: 'View', ar: 'العرض' },
+  viewNotes: { [View.RECRUITER]: { en: 'The clear, quick version', ar: 'النسخة الواضحة والسريعة' }, [View.ENGINEER]: { en: 'PRs, pipelines and commits', ar: 'طلبات الدمج وخطوط الإنتاج' }, [View.GAME]: { en: 'Just for fun: play my career', ar: 'للمتعة فقط: العب مسيرتي' } },
+  menu: { en: 'Sections', ar: 'الأقسام' },
+  modesH: { en: 'Three ways to read this page', ar: 'ثلاث طرق لقراءة هذه الصفحة' },
+  viewIcons: { recruiter: '📦', engineer: '⌨️', game: '🎮' },
+  nav: { route: { en: 'Career', ar: 'المسيرة' }, work: { en: 'Work', ar: 'الخبرة' }, infra: { en: 'Infra', ar: 'البنية التحتية' }, side: { en: 'Side projects', ar: 'مشاريع جانبية' }, skills: { en: 'Skills', ar: 'المهارات' }, contact: { en: 'Contact', ar: 'تواصل' } },
   navEng: { route: { en: 'Pipeline', ar: 'خط الإنتاج' }, work: { en: 'Pull requests', ar: 'طلبات الدمج' }, infra: { en: 'infra/', ar: 'infra/' }, side: { en: 'Repos', ar: 'المستودعات' }, skills: { en: 'package.json', ar: 'package.json' }, contact: { en: 'Merge', ar: 'الدمج' } },
   email: { en: 'Email me', ar: 'راسلني' },
   cv: { en: 'Download CV', ar: 'تحميل السيرة الذاتية' },
@@ -25,7 +32,7 @@ const UI = {
   tracking: { en: 'Tracking no.', ar: 'رقم التتبع' },
   from: { en: 'From', ar: 'من' }, fromV: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
   now: { en: 'Currently at', ar: 'حالياً في' }, nowV: { en: 'Minly, leading a squad', ar: 'Minly، أقود فريقاً' },
-  to: { en: 'Can ship to', ar: 'يمكن الشحن إلى' }, toV: { en: 'Remote, full-time, part-time or freelance; relocation anywhere (Gulf, EU, beyond). EU Blue Card eligible.', ar: 'عن بُعد أو دوام كامل أو جزئي أو مستقل، والانتقال إلى أي مكان (الخليج وأوروبا وغيرهما). مؤهل للبطاقة الزرقاء الأوروبية.' },
+  to: { en: 'Can ship to', ar: 'يمكن الشحن إلى' }, toV: { en: 'Full-time, remote or with relocation (Gulf, EU, beyond). Part-time and freelance too. EU Blue Card eligible.', ar: 'دوام كامل، عن بُعد أو مع الانتقال (الخليج وأوروبا وغيرهما). ودوام جزئي وعمل مستقل أيضاً. مؤهل للبطاقة الزرقاء الأوروبية.' },
   status: { en: 'Status', ar: 'الحالة' }, statusV: { en: 'Open to the next stop', ar: 'متاح للمحطة التالية' },
   routeH: { en: 'Career, tracked', ar: 'المسار المهني' },
   routeIntro: { en: 'Every stop on the route so far. Tap one to jump to it.', ar: 'كل المحطات حتى الآن. اضغط على أي محطة للانتقال إليها.' },
@@ -40,6 +47,8 @@ const UI = {
   aboutCo: { en: 'About the company', ar: 'عن الشركة' },
   projectsAt: { en: 'Projects', ar: 'المشاريع' },
   details: { en: 'Details', ar: 'التفاصيل' },
+  showAll: { en: 'Show all {n} projects', ar: 'اعرض كل المشاريع ({n})' },
+  showFewer: { en: 'Show fewer', ar: 'اعرض أقل' },
   stackL: { en: 'Stack', ar: 'التقنيات' },
   private: { en: 'Private code', ar: 'الكود خاص' },
   viewCode: { en: 'View code', ar: 'عرض الكود' },
@@ -75,6 +84,7 @@ const UI = {
   mergeBtn: { en: 'Approve & merge', ar: 'موافقة ودمج' },
   footer: { en: 'Plain HTML, CSS and JS on GitHub Pages. No frameworks were harmed.', ar: 'HTML وCSS وJS على GitHub Pages، بلا أطر عمل.' },
   ask: { en: 'Ask me about my work', ar: 'اسألني عن عملي' },
+  askShort: { en: 'Ask me', ar: 'اسألني' },
   askHint: { en: 'Pick a question; the page jumps to where it happened.', ar: 'اختر سؤالاً وستنتقل الصفحة إلى مكانه.' },
   askHello: { en: 'Hi! I’m a scripted guide to Bassam’s work. What would you like to know?', ar: 'مرحباً! أنا دليل مُعدّ مسبقاً لأعمال بسام. ماذا تريد أن تعرف؟' },
   close: { en: 'Close', ar: 'إغلاق' },
@@ -89,6 +99,7 @@ const UI = {
 let lang = Lang.EN;
 let view = View.RECRUITER;
 const filters = {};
+const expanded = {};
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const t = v => (v == null ? '' : typeof v === 'string' ? v : v[lang] ?? v.en);
 const ext = href => `href="${href}" target="_blank" rel="noopener"`;
@@ -101,18 +112,56 @@ const LOGO = '<svg class="logo" viewBox="0 0 30 30" aria-hidden="true"><rect x="
 const TRUCK = '<svg viewBox="0 0 46 40" aria-hidden="true"><rect x="2" y="8" width="26" height="20" rx="3" fill="#F2B705" stroke="#13203A" stroke-width="2"/><path d="M28 14h8l7 7v7H28z" fill="#E8ECF2" stroke="#13203A" stroke-width="2" stroke-linejoin="round"/><circle cx="11" cy="31" r="4" fill="#13203A"/><circle cx="35" cy="31" r="4" fill="#13203A"/><path d="M8 14h10" stroke="#13203A" stroke-width="2"/></svg>';
 
 /* ---------- bar ---------- */
+const NAV_KEYS = ['route', 'work', 'infra', 'side', 'contact'];
 function renderBar() {
   const n = isGame() ? GUI.nav : isEng() ? UI.navEng : UI.nav;
+  const themeLabel = t(theme() === Theme.DARK ? UI.themeToLight : UI.themeToDark);
+  const links = NAV_KEYS.map(k => `<a href="#${k}">${t(n[k])}</a>`).join('');
+  const views = Object.values(View).map(v => `<button type="button" role="menuitemradio" aria-checked="${v === view}" data-view-btn="${v}">
+      <b>${t(UI.views[v])}</b><small>${t(UI.viewNotes[v])}</small></button>`).join('');
   $('bar').innerHTML = `<div class="wrap">
     <a class="brand" href="#top">${LOGO}<span>${t(UI.name)}</span></a>
-    <nav class="nav" aria-label="Sections">${['route', 'work', 'infra', 'side', 'skills', 'contact'].map(k => `<a href="#${k}">${t(n[k])}</a>`).join('')}</nav>
-    <div class="switch" role="group" aria-label="${t(UI.viewLabel)}">${Object.values(View).map(v => `<button type="button" data-view-btn="${v}" aria-pressed="${v === view}">${t(UI.views[v])}</button>`).join('')}</div>
-    <button class="lang theme" id="theme" type="button" aria-label="${t(theme() === Theme.DARK ? UI.themeToLight : UI.themeToDark)}" title="${t(theme() === Theme.DARK ? UI.themeToLight : UI.themeToDark)}">${theme() === Theme.DARK ? '☀' : '☾'}</button>
-    <button class="lang" id="lang" type="button" lang="${lang === Lang.EN ? 'ar' : 'en'}">${t(UI.langBtn)}</button>
+    <nav class="nav" aria-label="${t(UI.menu)}">${links}</nav>
+    <div class="pop" data-pop="view">
+      <button class="pill view-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="${t(UI.viewLabel)}">
+        <span class="k">${t(UI.viewBtn)}</span><span>${t(UI.views[view])}</span><span class="car" aria-hidden="true">▾</span></button>
+      <div class="pop-menu views-menu" role="menu" hidden>${views}</div>
+    </div>
+    <div class="tools">
+      <button class="tool" id="theme" type="button" aria-label="${themeLabel}" title="${themeLabel}">${theme() === Theme.DARK ? '☀' : '☾'}</button>
+      <button class="tool" id="lang" type="button" lang="${lang === Lang.EN ? 'ar' : 'en'}">${t(UI.langBtn)}</button>
+    </div>
+    <div class="pop menu-pop" data-pop="nav">
+      <button class="pill tool-menu" type="button" aria-haspopup="true" aria-expanded="false" aria-label="${t(UI.menu)}"><span aria-hidden="true">☰</span></button>
+      <nav class="pop-menu nav-menu" aria-label="${t(UI.menu)}" hidden>${links}</nav>
+    </div>
   </div>`;
-  $('bar').querySelectorAll('[data-view-btn]').forEach(b => b.onclick = () => setView(b.dataset.viewBtn));
+  const bar = $('bar');
+  const close = except => bar.querySelectorAll('.pop').forEach(p => { if (p === except) return; p.querySelector('.pop-menu').hidden = true; p.querySelector('button').setAttribute('aria-expanded', 'false'); });
+  bar.querySelectorAll('.pop').forEach(p => {
+    const btn = p.querySelector('button'), menu = p.querySelector('.pop-menu');
+    btn.onclick = e => { e.stopPropagation(); close(p); menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', String(!menu.hidden)); if (!menu.hidden) menu.querySelector('button, a')?.focus(); };
+    menu.onclick = e => { if (e.target.closest('a, button')) close(); };
+  });
+  bar.querySelectorAll('[data-view-btn]').forEach(b => b.onclick = () => setView(b.dataset.viewBtn));
   $('lang').onclick = () => setLang(lang === Lang.EN ? Lang.AR : Lang.EN);
   $('theme').onclick = () => setTheme(theme() === Theme.DARK ? Theme.LIGHT : Theme.DARK);
+  if (!bar.dataset.wired) {
+    bar.dataset.wired = '1';
+    document.addEventListener('click', e => { if (!e.target.closest('.pop')) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && bar.querySelector('.pop-menu:not([hidden])')) { close(); bar.querySelector('.view-btn')?.focus(); } });
+  }
+}
+
+/* ---------- view switcher (top of page) ---------- */
+function renderModes() {
+  $('modes').innerHTML = `<div class="modes" role="group" aria-label="${t(UI.modesH)}">
+    <span class="modes-h">${t(UI.modesH)}</span>
+    <div class="modes-row">${Object.values(View).map(v => `<button type="button" class="mode" data-mode="${v}" aria-pressed="${v === view}">
+      <span class="mi" aria-hidden="true">${UI.viewIcons[v]}</span>
+      <span class="mt"><b>${t(UI.views[v])}</b><small>${t(UI.viewNotes[v])}</small></span></button>`).join('')}</div>
+  </div>`;
+  $('modes').querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setView(b.dataset.mode));
 }
 
 /* ---------- hero ---------- */
@@ -132,6 +181,7 @@ function renderHero() {
       <h1>${t(UI.name)}</h1>
       <p class="role">${t(UI.role)}</p>
       <p class="pitch">${t(UI.pitch)}</p>
+      <p class="seeking"><b>${t(UI.seekingK)}:</b> ${t(UI.seeking)}</p>
       <div class="ctas">${contactBtns()}<a class="btn" href="${CV_SHORT}" download>${t(UI.cv)}</a></div>
     </div>`;
   const right = isEng()
@@ -163,7 +213,7 @@ function typeTerminal() {
     ...top,
     '<span class="p">$</span> cat status.json',
     '{ <span class="k">"at"</span>: <span class="s">"Minly"</span>, <span class="k">"based"</span>: <span class="s">"Cairo"</span>,',
-    '  <span class="k">"open_to"</span>: [<span class="s">"remote"</span>, <span class="s">"full-time"</span>, <span class="s">"freelance"</span>, <span class="s">"relocation"</span>] }',
+    '  <span class="k">"open_to"</span>: [<span class="s">"full-time"</span>, <span class="s">"remote"</span>, <span class="s">"relocation"</span>, <span class="s">"freelance"</span>] }',
     '<span class="p">$</span> npm run hire',
     '<span class="m">&gt; waiting for a reviewer…</span> <span class="c">(that’s you)</span>',
   ];
@@ -249,22 +299,23 @@ function flowDiagram() {
     </svg></div>`;
 }
 
-function cardRecruiter(p) {
+function cardRecruiter(p, c) {
   const code = p.private ? `<span class="private">${t(UI.private)}</span>` : '';
-  return `<article class="card rv${p.flow ? ' wide' : ''}" id="p-${p.id}" data-cats="${p.cats.join(' ')}">
+  const extra = c && c.featured && !c.featured.includes(p.id) ? ' data-extra' : '';
+  const flat = !p.videos && !p.flow && p.points.length <= 1;
+  const body = `${videoList(p.videos)}
+      ${p.flow ? flowDiagram() : ''}
+      ${p.points.length ? (flat ? `<p class="point">${t(p.points[0])}</p>` : `<ul>${p.points.map(x => `<li>${t(x)}</li>`).join('')}</ul>`) : ''}
+      <p class="stack">${p.stack}</p>
+      <div class="links">${linkList(p.links)}${code}</div>`;
+  return `<article class="card rv${p.flow ? ' wide' : ''}" id="p-${p.id}" data-cats="${p.cats.join(' ')}"${extra}>
     <div class="top">
       <span class="impact">${t(p.impact)}</span>
       <h4>${t(p.name)}</h4>
       <p class="tag">${t(p.tagline)}</p>
       <p class="myrole">${t(p.role)}</p>
     </div>
-    <details><summary>${t(UI.details)}</summary><div class="body">
-      ${videoList(p.videos)}
-      ${p.flow ? flowDiagram() : ''}
-      ${p.points.length ? `<ul>${p.points.map(x => `<li>${t(x)}</li>`).join('')}</ul>` : ''}
-      <p class="stack">${p.stack}</p>
-      <div class="links">${linkList(p.links)}${code}</div>
-    </div></details>
+    ${flat ? `<div class="body flat">${body}</div>` : `<details><summary>${t(UI.details)}</summary><div class="body">${body}</div></details>`}
   </article>`;
 }
 
@@ -291,7 +342,14 @@ function filterBar(id, projects) {
 }
 function applyFilter(id) {
   const cur = filters[id] || 'all';
-  document.querySelectorAll(`[data-scope="${id}"] [data-cats]`).forEach(el => { el.hidden = cur !== 'all' && !el.dataset.cats.split(' ').includes(cur); });
+  const open = expanded[id] || cur !== 'all';
+  document.querySelectorAll(`[data-scope="${id}"] [data-cats]`).forEach(el => { el.hidden = (cur !== 'all' && !el.dataset.cats.split(' ').includes(cur)) || (!open && el.hasAttribute('data-extra')); });
+  document.querySelectorAll(`[data-more="${id}"]`).forEach(b => {
+    const co = COMPANIES.find(x => x.id === id);
+    b.parentElement.hidden = cur !== 'all';
+    b.textContent = expanded[id] ? t(UI.showFewer) : t(UI.showAll).replace('{n}', co.projects.length);
+    b.setAttribute('aria-expanded', String(!!expanded[id]));
+  });
   document.querySelectorAll(`[data-filter^="${id}:"]`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter.endsWith(':' + cur))));
 }
 
@@ -299,7 +357,7 @@ function companyRecruiter(c) {
   const chip = `<span class="chip ${c.kind}">${t(UI.chip[c.kind])}</span>`;
   return `<div class="company" id="co-${c.id}">
     <div class="co-head rv">
-      <div class="co-mark" aria-hidden="true">${mark(c)}</div>
+      <div class="co-mark${mark(c).length > 2 ? ' long' : ''}" aria-hidden="true">${mark(c)}</div>
       <div>
         <div class="chips">${chip}<span class="chip">${t(c.when)}</span><span class="chip">${t(c.place)}</span></div>
         <h3>${t(c.org)}</h3>
@@ -311,7 +369,8 @@ function companyRecruiter(c) {
     </div>
     <div data-scope="${c.id}">
       ${filterBar(c.id, c.projects)}
-      <div class="grid">${c.projects.map(cardRecruiter).join('')}</div>
+      <div class="grid">${c.projects.map(p => cardRecruiter(p, c)).join('')}</div>
+      ${c.featured ? `<div class="more-row"><button class="btn more" type="button" data-more="${c.id}" aria-expanded="false"></button></div>` : ''}
     </div>
   </div>`;
 }
@@ -358,6 +417,11 @@ function renderWork() {
   </div>`;
   $('work').querySelectorAll('[data-filter]').forEach(b => b.onclick = () => {
     const [id, cat] = b.dataset.filter.split(':'); filters[id] = cat; applyFilter(id);
+  });
+  $('work').querySelectorAll('[data-more]').forEach(b => b.onclick = () => {
+    const id = b.dataset.more; expanded[id] = !expanded[id]; applyFilter(id);
+    if (!expanded[id]) $('co-' + id)?.querySelector('.grid')?.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+    observe();
   });
   COMPANIES.forEach(c => applyFilter(c.id));
 }
@@ -496,7 +560,7 @@ function renderContact() {
         <div class="ctas">${contactBtns()}</div></div>
         <div class="ctas" style="flex-direction:column;align-items:stretch">${cvBtns()}<a class="btn" href="mailto:${EMAIL}">${EMAIL}</a></div></div>`;
   $('contact').innerHTML = `<div class="wrap">${inner}</div>`;
-  $('foot').innerHTML = `<div class="wrap">© Bassam Zakaria · ${t(UI.footer)} · <span class="mono">v7 · 30 Nov 2026, 09:55 Cairo</span></div>`;
+  $('foot').innerHTML = `<div class="wrap">© Bassam Zakaria · ${t(UI.footer)}</div>`;
   const m = $('merge'); if (m) m.onclick = () => { confetti(); setTimeout(() => { location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Approved: let’s talk')}`; }, reduceMotion.matches ? 0 : 900); };
 }
 
@@ -518,7 +582,8 @@ function confetti() {
 const panel = $('panel'), askBtn = $('ask'), answerEl = $('answer'), qs = $('qs');
 let typing = null;
 function renderAsk() {
-  askBtn.innerHTML = `<i aria-hidden="true"></i>${t(UI.ask)}`;
+  askBtn.innerHTML = `<i aria-hidden="true"></i><span class="ask-l">${t(UI.ask)}</span><span class="ask-s" aria-hidden="true">${t(UI.askShort)}</span>`;
+  askBtn.setAttribute('aria-label', t(UI.ask));
   $('panel-h').textContent = t(UI.ask);
   $('panel-hint').textContent = t(UI.askHint);
   $('close').setAttribute('aria-label', t(UI.close));
@@ -544,8 +609,8 @@ function answer(item, btn) {
 function jump(id) {
   const el = $(id); if (!el) return;
   if (el.tagName === 'DETAILS') el.open = true;
-  const card = el.closest('.card'); if (card) card.querySelector('details').open = true;
-  const scope = el.closest('[data-scope]'); if (scope && el.hidden) { filters[scope.dataset.scope] = 'all'; applyFilter(scope.dataset.scope); }
+  const card = el.closest('.card'); const det = card?.querySelector('details'); if (det) det.open = true;
+  const scope = el.closest('[data-scope]'); if (scope && el.hidden) { const id = scope.dataset.scope; filters[id] = 'all'; if (el.hasAttribute('data-extra')) expanded[id] = true; applyFilter(id); }
   el.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
   el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
 }
@@ -580,7 +645,7 @@ function render() {
   syncHead();
   document.documentElement.dataset.view = view;
   document.querySelector('.skip').textContent = t(UI.skip);
-  renderBar(); renderHero(); renderRoute(); renderWork(); renderInfra(); renderSide(); renderSkills(); renderContact(); renderAsk();
+  renderBar(); renderModes(); renderHero(); renderRoute(); renderWork(); renderInfra(); renderSide(); renderSkills(); renderContact(); renderAsk();
   observe();
 }
 const HEAD = {

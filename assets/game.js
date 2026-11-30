@@ -6,7 +6,7 @@ const GUI = {
   lvNote: { en: 'one level per year shipping', ar: 'مستوى لكل سنة من الإطلاق' },
   guild: { en: 'Guild', ar: 'النقابة' }, guildV: { en: 'Minly', ar: 'Minly' },
   base: { en: 'Home base', ar: 'المقر' }, baseV: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
-  party: { en: 'Can join', ar: 'يمكنه الانضمام' }, partyV: { en: 'Remote, full-time, part-time or freelance parties; relocates anywhere', ar: 'فرق عن بُعد أو بدوام كامل أو جزئي أو مستقل، ويتنقل إلى أي مكان' },
+  party: { en: 'Can join', ar: 'يمكنه الانضمام' }, partyV: { en: 'Full-time parties, remote or with relocation anywhere; part-time and freelance too', ar: 'فرق بدوام كامل، عن بُعد أو مع الانتقال إلى أي مكان؛ ودوام جزئي وعمل مستقل أيضاً' },
   start: { en: 'Press start', ar: 'ابدأ اللعب' },
   howH: { en: 'How to play', ar: 'طريقة اللعب' },
   how: [

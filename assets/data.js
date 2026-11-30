@@ -23,12 +23,13 @@ const STATS = [
   { n: 3, suffix: '', label: { en: 'developer brands on one codebase', ar: 'علامات عقارية على قاعدة كود واحدة' } },
   { n: 60, suffix: 'K', prefix: '~', label: { en: 'fans at Minly Live', ar: 'معجب في Minly Live' } },
   { n: 100, suffix: 'K+', label: { en: 'Android installs', ar: 'تثبيت على أندرويد' } },
-  { n: 5, suffix: '', label: { en: 'studios & streamers served', ar: 'استوديوهات ومنصات بث' } },
+  { n: 10, suffix: '', label: { en: 'Hollywood studios & streamers served at Pixelogic', ar: 'استوديوهات ومنصات بث خدمتها في Pixelogic' } },
 ];
 
 const COMPANIES = [
   {
     id: 'minly', kind: Kind.NOW, pr: 2021,
+    featured: ['olympus', 'apps', 'live', 'moderation', 'flow', 'shoutouts'],
     org: { en: 'Minly', ar: 'Minly' },
     role: { en: 'Senior Software Engineer & Squad Lead', ar: 'مهندس برمجيات أول وقائد فريق' },
     when: { en: 'Jun 2021 – present', ar: 'يونيو 2021 – الآن' },
@@ -110,10 +111,10 @@ const COMPANIES = [
       },
       {
         id: 'ora', cats: [Cat.MOBILE, Cat.LEAD], sha: 'e41a0f3',
-        commit: 'perf(ora-app): startup 10 s → <1 s (coffee no longer required)',
+        commit: 'mentor(ora-app): startup 10 s → <1 s (coffee no longer required)',
         name: { en: 'ORA Developers residents app', ar: 'تطبيق سكان ORA Developers' },
         tagline: { en: 'The React Native app residents use for gate entry, guests and payments.', ar: 'تطبيق React Native يستخدمه السكان للدخول من البوابة واستقبال الضيوف والدفع.' },
-        impact: { en: 'Startup 10 s → under 1 s', ar: 'التشغيل من 10 ثوانٍ إلى أقل من ثانية' },
+        impact: { en: 'Mentored a 10 s → under 1 s startup fix', ar: 'أرشدت إصلاحاً خفّض التشغيل من 10 ثوانٍ إلى أقل من ثانية' },
         role: { en: 'Mobile-squad member · mentor', ar: 'عضو فريق الموبايل · مرشد' },
         points: [
           { en: 'Member of the mobile squad that builds the app (gate entry, guests, payments).', ar: 'عضو في فريق الموبايل الذي يبني التطبيق (البوابة، الضيوف، المدفوعات).' },
@@ -365,7 +366,7 @@ const COMPANIES = [
         commit: 'fix(blu-ray): menus that work on every player (we tried)',
         name: { en: 'Blu-ray authoring tools', ar: 'أدوات إعداد أقراص Blu-ray' },
         tagline: { en: 'Built and optimized the tools that author Blu-ray disc menus and set up each disc’s lifecycle.', ar: 'بنيت وحسّنت الأدوات التي تُعدّ قوائم أقراص Blu-ray وتجهّز دورة حياة كل قرص.' },
-        impact: { en: '7 Hollywood studios', ar: '7 استوديوهات في هوليوود' },
+        impact: { en: '7 studios on Blu-ray', ar: '7 استوديوهات على Blu-ray' },
         role: { en: 'Blu-ray team', ar: 'فريق Blu-ray' },
         points: [{ en: 'Discs for FOX, Disney, Sony Pictures, Universal, Paramount, Lionsgate and Warner Bros.', ar: 'أقراص لـ FOX وDisney وSony Pictures وUniversal وParamount وLionsgate وWarner Bros.' }],
         stack: 'Java · C#',
@@ -478,7 +479,7 @@ const SKILLS = [
 const QA = [
   { target: 'co-minly', q: { en: 'What do you do now?', ar: 'ماذا تعمل حالياً؟' }, a: { en: 'I’m a senior engineer and squad lead at Minly. My squad builds Olympus, a white-label real-estate platform for three property developers in Egypt and Saudi Arabia, and I work directly with the clients.', ar: 'أعمل مهندساً أول وقائد فريق في Minly. يبني فريقي Olympus، منصة عقارية متعددة العلامات لثلاث شركات تطوير في مصر والسعودية، وأعمل مباشرة مع العملاء.' } },
   { target: 'co-minly', q: { en: 'What is Minly?', ar: 'ما هي Minly؟' }, a: { en: 'Think Cameo for the Middle East: fans book personalized video messages from their favourite stars. Minly also builds products for its sister companies, like the real-estate platform I lead.', ar: 'تخيّل Cameo للشرق الأوسط: يطلب المعجبون رسائل فيديو مخصصة من نجومهم المفضلين. وتبني Minly أيضاً منتجات لشركاتها الشقيقة، مثل المنصة العقارية التي أقودها.' } },
-  { target: 'contact', q: { en: 'What role are you looking for?', ar: 'ما الدور الذي تبحث عنه؟' }, a: { en: 'A senior, staff or lead role where I own architecture and delivery. Remote, full-time, part-time or freelance, and I’m happy to relocate anywhere (EU Blue Card eligible).', ar: 'دور أول أو Staff أو قيادي أتولى فيه البنية والتسليم. عن بُعد أو بدوام كامل أو جزئي أو مستقل، ومستعد للانتقال إلى أي مكان (مؤهل للبطاقة الزرقاء الأوروبية).' } },
+  { target: 'contact', q: { en: 'What role are you looking for?', ar: 'ما الدور الذي تبحث عنه؟' }, a: { en: 'A full-time Senior, Staff or Lead role where I own architecture and delivery, including Product and Forward Deployed Engineer roles. Remote or with relocation anywhere (EU Blue Card eligible); part-time and freelance work too.', ar: 'دور بدوام كامل بمستوى Senior أو Staff أو قيادي أتولى فيه البنية والتسليم، ومنها أدوار Product Engineer وForward Deployed Engineer. عن بُعد أو مع الانتقال إلى أي مكان (مؤهل للبطاقة الزرقاء الأوروبية)، ودوام جزئي وعمل مستقل أيضاً.' } },
   { target: 'p-olympus', q: { en: 'Have you led a team?', ar: 'هل قدت فريقاً؟' }, a: { en: 'Yes. I lead a 3-person cross-functional squad: sprint planning, 1:1s, mentoring and coordinating with the platform’s other squads.', ar: 'نعم، أقود فريقاً متعدد التخصصات من 3 أشخاص: تخطيط السبرنت والاجتماعات الفردية والإرشاد والتنسيق مع بقية الفرق.' } },
   { target: 'p-apps', q: { en: 'Do you build mobile apps?', ar: 'هل تبني تطبيقات موبايل؟' }, a: { en: 'Yes, both kinds. I work on Minly’s native iOS and Android apps (Android in Java and Kotlin, 100K+ installs), and I’m on the React Native squad for the ORA residents app.', ar: 'نعم، بالنوعين. أعمل على تطبيقات Minly لـ iOS وأندرويد (أندرويد بـ Java وKotlin، أكثر من 100 ألف تثبيت)، وأنا ضمن فريق React Native لتطبيق سكان ORA.' } },
   { target: 'co-pixelogic', q: { en: 'Have you worked with big clients?', ar: 'هل عملت مع عملاء كبار؟' }, a: { en: 'Yes. At Pixelogic I built Operation Manager, which ran localization and dubbing for Netflix, Disney, Sony Pictures, Amazon and Apple, plus digital-cinema tools for Sony and Disney and Blu-ray tools for FOX, Disney, Sony and Warner Bros.', ar: 'نعم. في Pixelogic بنيت Operation Manager الذي أدار الترجمة والدبلجة لـ Netflix وDisney وSony Pictures وAmazon وApple، إلى جانب أدوات السينما الرقمية لـ Sony وDisney وأدوات Blu-ray لـ FOX وDisney وSony وWarner Bros.' } },
