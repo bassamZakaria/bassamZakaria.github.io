@@ -438,7 +438,8 @@ const SIDE = [
     tagline: { en: 'The Claude Code skills I use every day, written so they work in any project.', ar: 'مهارات Claude Code التي أستخدمها يومياً، مكتوبة لتعمل في أي مشروع.' },
     points: [
       { en: 'Figma-to-React and UI review that check the result in a real browser at desktop, mobile and RTL, and probe computed styles instead of guessing.', ar: 'تحويل Figma إلى React ومراجعة الواجهات مع فحص النتيجة في متصفح حقيقي على سطح المكتب والموبايل وبالعربية (RTL)، وقراءة الأنماط المحسوبة بدل التخمين.' },
-      { en: 'A duplicate-component review that compares changes against the whole codebase, a 30-agent stakeholder review, PR writing and safe git worktree cleanup.', ar: 'مراجعة للمكوّنات المكررة تقارن التغييرات بقاعدة الكود كاملة، ومراجعة من 30 وكيلاً يمثلون أصحاب المصلحة، وكتابة وصف طلبات الدمج، وتنظيف آمن لـ git worktrees.' },
+      { en: 'A duplicate-component review that compares changes against the whole codebase, a 33-agent stakeholder review, PR writing, a live-site feature audit and safe git worktree cleanup.', ar: 'مراجعة للمكوّنات المكررة تقارن التغييرات بقاعدة الكود كاملة، ومراجعة من 33 وكيلاً يمثلون أصحاب المصلحة، وكتابة وصف طلبات الدمج، وتدقيق ميزات المواقع الحية، وتنظيف آمن لـ git worktrees.' },
+      { en: 'An ERP persona pack of 37 reviewers (accountants, tax, audit, construction, warehouse and SMB clients) that works in any market, with notes for Egypt.', ar: 'حزمة من 37 شخصية مراجِعة لأنظمة ERP (محاسبون وضرائب ومراجعة ومقاولات ومخازن وعملاء من الشركات الصغيرة) تصلح لأي سوق، مع ملاحظات خاصة بمصر.' },
     ],
     stack: 'Claude Code · SKILL.md · Playwright',
   },
