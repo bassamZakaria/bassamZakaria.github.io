@@ -45,7 +45,10 @@ const COMPANIES = [
       { label: { en: 'TechCrunch on Minly', ar: 'TechCrunch عن Minly' }, href: 'https://techcrunch.com/2021/06/27/egypts-minly-raises-3-6m-to-connect-celebrities-and-fans-through-personalized-experiences' },
       { label: { en: 'LinkedIn', ar: 'LinkedIn' }, href: 'https://www.linkedin.com/company/minly/' },
     ],
-    videos: [{ id: 'bGeZsnkPzZ0', title: { en: 'Discover Minly', ar: 'تعرّف على Minly' } }],
+    videos: [
+      { id: 'bGeZsnkPzZ0', title: { en: 'Discover Minly', ar: 'تعرّف على Minly' } },
+      { id: 'dzO1g6EixRA', title: { en: 'Minly Live: bringing the front row to you', ar: 'Minly Live: الصف الأول يأتي إليك' } },
+    ],
     checks: [
       { en: 'Minly Live: ~60K fans', ar: 'Minly Live: نحو 60 ألف معجب' },
       { en: 'Olympus × 3 brands', ar: 'Olympus × 3 علامات' },
