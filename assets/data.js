@@ -225,6 +225,7 @@ const COMPANIES = [
           { en: 'Custom skills for code review, security review, story-readiness checks and Figma-to-React scaffolding, plus multi-agent reviews.', ar: 'مهارات مخصصة لمراجعة الكود ومراجعة الأمان وفحص جاهزية المهام وتحويل تصاميم Figma إلى React، إلى جانب مراجعات بعدة وكلاء.' },
         ],
         stack: 'Claude Code · MCP · skills',
+        links: [{ label: { en: 'View my skills', ar: 'عرض مهاراتي' }, href: 'https://github.com/bassamZakaria/agent-skills' }],
       },
       {
         id: 'nawy', cats: [Cat.BACK], sha: '6f3a1c5',
@@ -429,6 +430,17 @@ const SIDE = [
     ],
     stack: 'TypeScript · Electron · Hono · Drizzle · SQLite',
     live: 'https://mezan.cyag.net/',
+  },
+  {
+    id: 'skills', repo: 'agent-skills', sha: '5k1ll50', cats: [Cat.AI, Cat.WEB],
+    commit: 'feat(skills): teach the agents to open the browser',
+    name: { en: 'Agent Skills', ar: 'Agent Skills' },
+    tagline: { en: 'The Claude Code skills I use every day, written so they work in any project.', ar: 'مهارات Claude Code التي أستخدمها يومياً، مكتوبة لتعمل في أي مشروع.' },
+    points: [
+      { en: 'Figma-to-React and UI review that check the result in a real browser at desktop, mobile and RTL, and probe computed styles instead of guessing.', ar: 'تحويل Figma إلى React ومراجعة الواجهات مع فحص النتيجة في متصفح حقيقي على سطح المكتب والموبايل وRTL، وقراءة الأنماط المحسوبة بدل التخمين.' },
+      { en: 'A duplicate-component review that compares changes against the whole codebase, a 30-agent stakeholder review, PR writing and safe git worktree cleanup.', ar: 'مراجعة للمكوّنات المكررة تقارن التغييرات بقاعدة الكود كاملة، ومراجعة من 30 وكيلاً يمثلون أصحاب المصلحة، وكتابة وصف طلبات الدمج، وتنظيف آمن لـ git worktrees.' },
+    ],
+    stack: 'Claude Code · Agent Skills · Playwright',
   },
   {
     id: 'wayfin', repo: 'wayfin', sha: 'w4yf1n0', cats: [Cat.WEB, Cat.MOBILE],
