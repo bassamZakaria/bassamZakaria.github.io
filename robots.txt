@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bassamzakaria.github.io/sitemap.xml

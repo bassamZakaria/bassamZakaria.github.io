@@ -472,3 +472,7 @@ footer { padding: 36px 0 110px; color: var(--muted); font-size: 14px; }
 .map-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; margin-bottom: 8px; }
 .map-head h2 { margin: 0; }
 .order-switch button { font-size: 13px; }
+
+/* plain-text profile shown before the script runs (for crawlers and no-JS visitors) */
+.static-hero { padding: 56px 0 24px; max-width: 760px; display: grid; gap: 10px; }
+.static-hero h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.05; }

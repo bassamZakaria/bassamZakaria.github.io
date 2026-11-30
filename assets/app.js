@@ -577,10 +577,24 @@ function countUp(el) {
 function render() {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === Lang.AR ? 'rtl' : 'ltr';
+  syncHead();
   document.documentElement.dataset.view = view;
   document.querySelector('.skip').textContent = t(UI.skip);
   renderBar(); renderHero(); renderRoute(); renderWork(); renderInfra(); renderSide(); renderSkills(); renderContact(); renderAsk();
   observe();
+}
+const HEAD = {
+  en: { url: 'https://bassamzakaria.github.io/', title: 'Bassam Zakaria · Senior Software Engineer & Squad Lead', desc: 'Bassam Zakaria, senior software engineer and squad lead in Cairo. 9+ years building web and mobile products with React, Next.js, React Native and NestJS.' },
+  ar: { url: 'https://bassamzakaria.github.io/?lang=ar', title: 'بسام زكريا · مهندس برمجيات أول وقائد فريق', desc: 'بسام زكريا، مهندس برمجيات أول وقائد فريق في القاهرة، بخبرة تزيد على 9 سنوات في بناء منتجات الويب والموبايل باستخدام React وNext.js وReact Native وNestJS.' },
+};
+function syncHead() {
+  const h = HEAD[lang] || HEAD.en;
+  document.title = h.title;
+  const set = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
+  set('link[rel="canonical"]', 'href', h.url);
+  set('meta[name="description"]', 'content', h.desc);
+  set('meta[property="og:url"]', 'content', h.url);
+  set('meta[property="og:title"]', 'content', h.title);
 }
 function syncUrl() {
   const u = new URL(location.href);
