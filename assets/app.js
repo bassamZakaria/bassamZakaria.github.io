@@ -371,7 +371,7 @@ function renderContact() {
         <div class="ctas">${contactBtns()}</div></div>
         <div class="ctas" style="flex-direction:column;align-items:stretch">${cvBtns()}<a class="btn" href="mailto:${EMAIL}">${EMAIL}</a></div></div>`;
   $('contact').innerHTML = `<div class="wrap">${inner}</div>`;
-  $('foot').innerHTML = `<div class="wrap">© Bassam Zakaria · ${t(UI.footer)} · <span class="mono">v2 · 30 Nov 2026, 08:20 Cairo</span></div>`;
+  $('foot').innerHTML = `<div class="wrap">© Bassam Zakaria · ${t(UI.footer)} · <span class="mono">v3 · 30 Nov 2026, 09:10 Cairo</span></div>`;
   const m = $('merge'); if (m) m.onclick = () => { confetti(); setTimeout(() => { location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Approved: let’s talk')}`; }, reduceMotion.matches ? 0 : 900); };
 }
 

@@ -202,7 +202,7 @@ const COMPANIES = [
           { en: 'The whole team adopted it as the base of Minly’s SDLC platform, which replaced Jira and ClickUp.', ar: 'تبناها الفريق كله أساساً لمنصة إدارة التطوير في Minly، التي حلّت محل Jira وClickUp.' },
         ],
         stack: 'TypeScript · MCP · AI agents',
-        private: true,
+        links: [{ label: { en: 'View code', ar: 'عرض الكود' }, href: 'https://github.com/bassamZakaria/flow' }],
       },
       {
         id: 'agents', cats: [Cat.AI, Cat.LEAD], sha: '4b1d2e9',
@@ -423,7 +423,7 @@ const SIDE = [
     stack: 'NestJS · MongoDB · Next.js',
   },
   {
-    id: 'cyag', repo: 'cyag-devops', private: true, sha: 'cy4gops', cats: [Cat.BACK],
+    id: 'cyag', repo: 'cyag-devops', sha: 'cy4gops', cats: [Cat.BACK],
     commit: 'chore(infra): terraform apply, then breathe',
     name: { en: 'CYAG infrastructure', ar: 'البنية التحتية لـ CYAG' },
     tagline: { en: 'Cloud setup and release automation for CYAG’s apps, starting with Mezan.', ar: 'إعداد السحابة وأتمتة الإصدارات لتطبيقات CYAG، بدءاً بميزان.' },
