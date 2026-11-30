@@ -20,6 +20,8 @@ Everything lives in `assets/data.js`. Every text field has `en` and `ar`.
 
 - `COMPANIES`: newest first. Each has an `about` intro, `links`, the engineer-view `checks` and `comments`, and `projects`. Each project has `cats` (filter chips), `tagline`, `impact`, `role`, `points`, `stack`, optional `links`, and a `commit` message and `sha` for the engineer view. `flow: true` adds the moderation flow diagram.
 - `SIDE`: side projects. `repo` links to `github.com/bassamZakaria/<repo>`; `private: true` shows a note instead of a code link.
+- `INFRA` and `INFRA_NOTE`: the Infrastructure section. Each system has `nodes` (id, column, row, kind, title, subtitle), `edges` (with optional `via` waypoints, `dash`, `learn`, `label`), `flow` (the animated packet's path), `lanes`, `part` (what was mine) and `mine: true` for my own systems.
+- `assets/bassam.jpg`: the photo on the shipping label and the engineer-view avatar.
 - `STATS`, `SKILLS`, `QA` (the "Ask me" answers; `target` is the element id to scroll to: `co-<company>` or `p-<project>`).
 - To add a job: add it at the top of `COMPANIES` with `kind: Kind.NOW`, and change the previous one to `Kind.DONE`.
 
