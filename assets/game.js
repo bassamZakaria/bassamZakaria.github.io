@@ -260,7 +260,7 @@ function gameContact() {
     <div class="ctas"><button type="button" class="btn primary pixbtn" id="attack">⚔ ${t(GUI.attack)}</button><a class="btn" ${ext(LINKEDIN)}>LinkedIn</a>${cvBtns()}</div>
     <p class="win pix" id="win" hidden>${t(GUI.win)}</p>
   </div></div>`;
-  $('foot').innerHTML = `<div class="wrap">© Bassam Zakaria · ${t(UI.footer)}</div>`;
+  $('foot').innerHTML = footHtml();
   $('attack').onclick = () => {
     $('boss-hp').style.width = '0%'; document.querySelector('.enemy').classList.add('hit');
     setTimeout(() => { $('win').hidden = false; confetti(); }, reduceMotion.matches ? 0 : 700);

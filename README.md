@@ -17,6 +17,10 @@ Static files, no framework and no build step. English and Arabic (`?lang=ar`), a
 - `assets/game.js`: the game view.
 - `assets/style.css`: styles for all three views, in light and dark themes.
 
+## Skill pages
+
+`react-nextjs-developer/`, `nodejs-nestjs-developer/`, `react-native-mobile-developer/`, `media-entertainment-software-engineer/`, `erp-business-software-developer/` and `real-estate-software-engineer/` are plain HTML pages for search engines, styled by `assets/page.css`. They're generated: edit `tools/pages.py`, run `python3 tools/pages.py`, and add any new page to `sitemap.xml` and `HIRE_LINKS` in `assets/data.js`.
+
 ## Edit content
 
 Everything lives in `assets/data.js`. Every text field has `en` and `ar`.

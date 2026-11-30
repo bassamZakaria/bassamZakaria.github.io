@@ -10,7 +10,7 @@ const UI = {
   name: { en: 'Bassam Zakaria', ar: 'بسام زكريا' },
   role: { en: 'Senior Software Engineer & Squad Lead', ar: 'مهندس برمجيات أول وقائد فريق' },
   seekingK: { en: 'Looking for', ar: 'أبحث عن' },
-  seeking: { en: 'Senior, Staff or Lead engineering roles, including Product and Forward Deployed Engineer.', ar: 'أدوار هندسية بمستوى Senior أو Staff أو قيادية، ومنها Product Engineer وForward Deployed Engineer.' },
+  seeking: { en: 'Senior, Staff or Lead engineering roles, including Product Engineer and Forward Deployed Engineer.', ar: 'أدوار هندسية بمستوى Senior أو Staff أو قيادية، ومنها Product Engineer وForward Deployed Engineer.' },
   pitch: { en: 'I build web and mobile products and lead the teams that ship them. 9+ years, from the systems behind Hollywood’s localization to a real-estate platform that runs three developer brands from one codebase. Today I lead a squad at Minly.', ar: 'أبني منتجات الويب والموبايل وأقود الفرق التي تطلقها. أكثر من 9 سنوات، من الأنظمة التي تدير ترجمة أعمال هوليوود إلى منصة عقارية تخدم ثلاث علامات من قاعدة كود واحدة. أقود اليوم فريقاً في Minly.' },
   langBtn: { en: 'عربي', ar: 'English' },
   views: { [View.RECRUITER]: { en: 'Recruiter', ar: 'التوظيف' }, [View.ENGINEER]: { en: 'Engineer', ar: 'المهندسون' }, [View.GAME]: { en: 'Game', ar: 'اللعبة' } },
@@ -83,6 +83,7 @@ const UI = {
   mergeP: { en: 'Merging is blocked: waiting for a review from you. Approving opens an email to me.', ar: 'الدمج متوقف: بانتظار مراجعتك. الموافقة تفتح رسالة بريد إليّ.' },
   mergeBtn: { en: 'Approve & merge', ar: 'موافقة ودمج' },
   footer: { en: 'Plain HTML, CSS and JS on GitHub Pages. No frameworks were harmed.', ar: 'HTML وCSS وJS على GitHub Pages، بلا أطر عمل.' },
+  hireFor: { en: 'Hire me for', ar: 'وظّفني في' },
   ask: { en: 'Ask me about my work', ar: 'اسألني عن عملي' },
   askShort: { en: 'Ask me', ar: 'اسألني' },
   askHint: { en: 'Pick a question; the page jumps to where it happened.', ar: 'اختر سؤالاً وستنتقل الصفحة إلى مكانه.' },
@@ -152,6 +153,8 @@ function renderBar() {
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && bar.querySelector('.pop-menu:not([hidden])')) { close(); bar.querySelector('.view-btn')?.focus(); } });
   }
 }
+
+const footHtml = () => `<div class="wrap"><nav class="hire" aria-label="${t(UI.hireFor)}"><b>${t(UI.hireFor)}:</b> ${HIRE_LINKS.map(l => `<a href="${l.href}">${t(l.label)}</a>`).join('')}</nav><p>© Bassam Zakaria · ${t(UI.footer)}</p></div>`;
 
 /* ---------- why gamification (all views) ---------- */
 function renderFun() {
@@ -581,7 +584,7 @@ function renderContact() {
         <div class="ctas">${contactBtns()}</div></div>
         <div class="ctas" style="flex-direction:column;align-items:stretch">${cvBtns()}<a class="btn" href="mailto:${EMAIL}">${EMAIL}</a></div></div>`;
   $('contact').innerHTML = `<div class="wrap">${inner}</div>`;
-  $('foot').innerHTML = `<div class="wrap">© Bassam Zakaria · ${t(UI.footer)}</div>`;
+  $('foot').innerHTML = footHtml();
   const m = $('merge'); if (m) m.onclick = () => { confetti(); setTimeout(() => { location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Approved: let’s talk')}`; }, reduceMotion.matches ? 0 : 900); };
 }
 
@@ -670,7 +673,7 @@ function render() {
   observe();
 }
 const HEAD = {
-  en: { url: 'https://bassamzakaria.github.io/', title: 'Bassam Zakaria · Senior Software Engineer & Squad Lead', desc: 'Bassam Zakaria, senior software engineer and squad lead in Cairo. 9+ years building web and mobile products with React, Next.js, React Native and NestJS.' },
+  en: { url: 'https://bassamzakaria.github.io/', title: 'Bassam Zakaria · Senior React & Node.js Engineer, Squad Lead', desc: 'Bassam Zakaria, senior React, Next.js and Node.js engineer and squad lead in Cairo. 9+ years in web, mobile, media software and ERP. Open to remote roles.' },
   ar: { url: 'https://bassamzakaria.github.io/?lang=ar', title: 'بسام زكريا · مهندس برمجيات أول وقائد فريق', desc: 'بسام زكريا، مهندس برمجيات أول وقائد فريق في القاهرة، بخبرة تزيد على 9 سنوات في بناء منتجات الويب والموبايل باستخدام React وNext.js وReact Native وNestJS.' },
 };
 function syncHead() {

@@ -10,6 +10,14 @@
 - [GitHub](https://github.com/bassamZakaria)
 - Email: bassam.s.zakaria@gmail.com
 
+## Skill pages
+- [React & Next.js](https://bassamzakaria.github.io/react-nextjs-developer/)
+- [Node.js & NestJS](https://bassamzakaria.github.io/nodejs-nestjs-developer/)
+- [React Native & mobile](https://bassamzakaria.github.io/react-native-mobile-developer/)
+- [Media software](https://bassamzakaria.github.io/media-entertainment-software-engineer/)
+- [ERP & business software](https://bassamzakaria.github.io/erp-business-software-developer/)
+- [Real-estate software](https://bassamzakaria.github.io/real-estate-software-engineer/)
+
 ## Experience
 - Minly (2021 – present): squad lead on Olympus, a white-label real-estate platform for Grova, Noor Khuzam and ORA Developers; Minly Live (~60,000 fans); AI chat moderation; native iOS and Android apps (100K+ installs); Video Shoutouts; Minly Learn; Flow.
 - Crossworkers (2020 – 2021): React front-end for MyAmesto, a Norwegian client.
