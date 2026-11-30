@@ -653,13 +653,21 @@ function observe() {
   }), { threshold: .15 });
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
 }
+// The real number always stays in the page text (agents and screen readers read it);
+// the count-up is drawn by CSS on top, so nobody ever reads a half-counted value.
+let countOk = null;
+function canCount() {
+  if (countOk !== null) return countOk;
+  try { CSS.registerProperty({ name: '--cv', syntax: '<integer>', inherits: false, initialValue: '0' }); countOk = true; }
+  catch (e) { countOk = e && e.name === 'InvalidModificationError'; }
+  return countOk;
+}
 function countUp(el) {
   if (el.dataset.done) return; el.dataset.done = '1';
-  const n = +el.dataset.count, pre = el.dataset.prefix, suf = el.dataset.suffix;
-  if (reduceMotion.matches) return;
-  const t0 = performance.now();
-  const step = now => { const k = Math.min(1, (now - t0) / 1200); el.textContent = `${pre}${Math.round(n * (1 - Math.pow(1 - k, 3)))}${suf}`; if (k < 1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
+  if (reduceMotion.matches || !canCount()) return;
+  el.style.setProperty('--target', el.dataset.count);
+  el.classList.add('counting');
+  el.addEventListener('animationend', () => el.classList.remove('counting'), { once: true });
 }
 
 /* ---------- state ---------- */

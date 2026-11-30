@@ -562,3 +562,9 @@ footer p { margin: 0; }
 .js .static-hero { display: none; }
 .bar { min-height: 65px; }
 .ask:empty { visibility: hidden; }
+
+/* stat count-up: the text stays the final value; ::after draws the animation */
+.stat b[data-count] { position: relative; }
+.stat b.counting { color: transparent; }
+.stat b.counting::after { content: attr(data-prefix) counter(cv) attr(data-suffix); counter-reset: cv var(--cv); position: absolute; top: 0; left: 0; right: 0; text-align: inherit; color: var(--ink); animation: cv 1.2s cubic-bezier(.2,.7,.2,1) forwards; }
+@keyframes cv { from { --cv: 0; } to { --cv: var(--target); } }
