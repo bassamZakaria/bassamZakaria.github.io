@@ -1,6 +1,6 @@
 # Bassam Zakaria
 
-> Senior Software Engineer & Squad Lead at Minly (Cairo, Egypt). 9+ years building web and mobile products with React, Next.js, React Native, native iOS/Android (Java, Kotlin), NestJS, TypeScript and AWS.
+> Senior Software Engineer & Squad Lead at Minly (Cairo, Egypt). 9+ years building web and mobile products with React, Next.js, React Native, native iOS/Android (Java, Kotlin), NestJS, TypeScript and AWS. Headless CMS and Salesforce CRM integration on a white-label real-estate platform.
 
 ## Links
 - [Portfolio](https://bassamzakaria.github.io/): companies, projects and infrastructure designs

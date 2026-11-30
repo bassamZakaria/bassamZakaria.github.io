@@ -74,6 +74,7 @@ const COMPANIES = [
           { en: 'Lead a 3-person cross-functional squad (front-end, back-end, DevOps, testing): sprint planning, 1:1s, mentoring and delivery with the platform’s other squads.', ar: 'أقود فريقاً متعدد التخصصات من 3 أشخاص (واجهات، خلفية، DevOps، اختبار): تخطيط السبرنت، والاجتماعات الفردية، والإرشاد، والتنسيق مع بقية فرق المنصة.' },
           { en: 'Work directly with each client’s team: gather their business needs, scope them into clear requirements and ship tailored features.', ar: 'أعمل مباشرة مع فريق كل عميل: أجمع احتياجاته وأحوّلها إلى متطلبات واضحة وأطلق ميزات مصممة له.' },
           { en: 'Designed most of the white-label architecture: an Nx monorepo of branded Next.js front-ends over a shared NestJS back-end, with Salesforce as the CRM. Each brand has its own theme and full Arabic/RTL support.', ar: 'صممت معظم البنية: مستودع Nx يضم واجهات Next.js لكل علامة فوق خلفية NestJS مشتركة، مع Salesforce كنظام لإدارة العملاء. لكل علامة هويتها ودعم كامل للعربية.' },
+          { en: 'Led an audit of Olympus caching (Redis, Next.js revalidation), including how Salesforce changes reach the back-end.', ar: 'قدت مراجعة للتخزين المؤقت في Olympus (Redis وإعادة التحقق في Next.js)، ومنها كيف تصل تغييرات Salesforce إلى الخلفية.' },
           { en: 'Introduced Pact contract testing and Storybook to the company; the component library is hosted on AWS S3 and CloudFront.', ar: 'أدخلت اختبارات العقود Pact وStorybook إلى الشركة، ومكتبة المكوّنات مستضافة على AWS S3 وCloudFront.' },
           { en: 'Own the squad’s quality bar with story-readiness reviews, code reviews and Lighthouse checks.', ar: 'أضمن جودة عمل الفريق بمراجعة جاهزية المهام ومراجعة الكود وفحوص Lighthouse.' },
         ],
@@ -468,9 +469,9 @@ const SIDE = [
 const SKILLS = [
   { group: { en: 'Front-end', ar: 'الواجهات' }, items: ['React', 'Next.js (App Router)', 'TypeScript', 'Material UI', 'Redux', 'React Query', 'Storybook', 'Arabic / RTL', 'SEO', 'AngularJS'] },
   { group: { en: 'Mobile', ar: 'الموبايل' }, items: ['React Native', 'Expo', 'Native iOS', 'Native Android', 'Kotlin', 'Java', 'Firebase'] },
-  { group: { en: 'Back-end', ar: 'الخلفية' }, items: ['Node.js', 'NestJS', 'Spring Boot', 'REST', 'WebSockets', 'PostgreSQL', 'DynamoDB', 'MongoDB', 'Redis', 'RabbitMQ'] },
+  { group: { en: 'Back-end', ar: 'الخلفية' }, items: ['Node.js', 'NestJS', 'Spring Boot', 'REST', 'WebSockets', 'PostgreSQL', 'DynamoDB', 'MongoDB', 'Redis', 'RabbitMQ', 'Salesforce CRM integration'] },
   { group: { en: 'Cloud & DevOps', ar: 'السحابة وDevOps' }, items: ['AWS Lambda', 'ECS', 'SQS', 'Cognito', 'S3', 'CloudFront', 'Docker', 'Terraform', 'GitHub Actions'] },
-  { group: { en: 'Architecture & testing', ar: 'البنية والاختبار' }, items: ['System design', 'White-label / multi-tenant', 'Nx monorepo', 'Server-driven UI', 'Pact', 'Jest', 'Cypress', 'Playwright'] },
+  { group: { en: 'Architecture & testing', ar: 'البنية والاختبار' }, items: ['System design', 'White-label / multi-tenant', 'Nx monorepo', 'Headless CMS', 'Server-driven UI', 'Pact', 'Jest', 'Cypress', 'Playwright'] },
   { group: { en: 'AI', ar: 'الذكاء الاصطناعي' }, items: ['OpenAI API', 'Arabic/English LLMs', 'Human in the loop', 'Claude Code', 'MCP', 'AI agents'] },
   { group: { en: 'Leadership', ar: 'القيادة' }, items: [{ en: 'Squad leadership', ar: 'قيادة الفريق' }, { en: 'Client requirements', ar: 'متطلبات العملاء' }, { en: 'Sprint planning', ar: 'تخطيط السبرنت' }, { en: '1:1s & mentoring', ar: 'الاجتماعات الفردية والإرشاد' }, { en: 'Hiring interviews', ar: 'مقابلات التوظيف' }] },
 ];
