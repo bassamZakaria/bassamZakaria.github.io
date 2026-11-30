@@ -184,11 +184,11 @@ function gameRoute() {
 }
 
 /* quests */
-function questCard(p, mainQuest) {
+function questCard(p, mainQuest, hTag = 'h4') {
   const done = claimed.has(p.id);
   return `<article class="quest rv ${done ? 'done' : ''}" id="p-${p.id}" data-cats="${(p.cats || []).join(' ')}">
     <div class="q-head"><span class="q-badge pix">${mainQuest ? t(GUI.main) : (p.impact ? t(p.impact) : '')}</span><span class="q-xp pix">+${questXp(p)} XP</span></div>
-    <h4>${t(p.name)}</h4>
+    <${hTag} class="q-h">${t(p.name)}</${hTag}>
     <p class="tag">${t(p.tagline)}</p>
     <details data-quest="${p.id}" ${done ? 'open' : ''}><summary class="pixbtn">${done ? `✓ ${t(GUI.done)}` : `⚔ ${t(GUI.accept)}`}</summary><div class="body">
       ${p.role ? `<p class="myrole">${t(p.role)}</p>` : ''}
@@ -231,7 +231,7 @@ function gameWork() {
 }
 function gameSide() {
   $('side').innerHTML = `<div class="wrap"><h2 class="pix">${t(GUI.sideH)}</h2><p class="intro">${t(GUI.sideIntro)}</p>
-    <div class="quests">${SIDE.map(p => questCard(p, false)).join('')}</div></div>`;
+    <div class="quests">${SIDE.map(p => questCard(p, false, 'h3')).join('')}</div></div>`;
   bindQuests($('side'));
 }
 

@@ -121,7 +121,7 @@ function renderBar() {
   const views = Object.values(View).map(v => `<button type="button" role="menuitemradio" aria-checked="${v === view}" data-view-btn="${v}">
       <b>${t(UI.views[v])}</b><small>${t(UI.viewNotes[v])}</small></button>`).join('');
   $('bar').innerHTML = `<div class="wrap">
-    <a class="brand" href="#top">${LOGO}<span>${t(UI.name)}</span></a>
+    <a class="brand" href="#top" aria-label="${t(UI.name)}">${LOGO}<span>${t(UI.name)}</span></a>
     <nav class="nav" aria-label="${t(UI.menu)}">${links}</nav>
     <div class="pop" data-pop="view">
       <button class="pill view-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="${t(UI.viewLabel)}">
@@ -509,7 +509,7 @@ function renderInfra() {
     <p class="intro">${t(isGame() ? GUI.infraIntro : isEng() ? UI.infraIntroEng : UI.infraIntro)}</p>
     ${note}
     <div class="itabs" role="tablist" aria-label="${t(UI.infraH)}">${tabs}</div>
-    <article class="ipanel" id="infra-panel" role="tabpanel" aria-labelledby="tab-${sys.id}">
+    <div class="ipanel" id="infra-panel" role="tabpanel" aria-labelledby="tab-${sys.id}">
       <div class="chips"><span class="chip ${sys.mine ? 'now' : 'done'}">${t(sys.mine ? UI.mineChip : UI.teamChip)}</span></div>
       <h3>${t(sys.title)}</h3>
       <p class="isum">${t(sys.summary)}</p>
@@ -521,7 +521,7 @@ function renderInfra() {
         <div><div class="mypart"><b>${t(UI.myPart)}</b><p>${t(sys.part)}</p></div>
           <p class="stack">${sys.stack}</p><div class="links">${linkList(sys.links)}</div></div>
       </div>
-    </article>
+    </div>
   </div>`;
   const btns = [...$('infra').querySelectorAll('[data-infra]')];
   btns.forEach((b, i) => {
@@ -542,7 +542,7 @@ function renderSide() {
   const body = isEng()
     ? `<div class="commits rv">${SIDE.map(p => commitRow({ ...p, impact: { en: p.stack, ar: p.stack }, private: false }, live(p) + codeLink(p))).join('')}</div>`
     : `<div class="grid">${SIDE.map(p => `<article class="card rv" id="p-${p.id}">
-        <div class="top"><h4>${t(p.name)}</h4><p class="tag">${t(p.tagline)}</p></div>
+        <div class="top"><h3 class="card-h">${t(p.name)}</h3><p class="tag">${t(p.tagline)}</p></div>
         <details><summary>${t(UI.details)}</summary><div class="body">
           ${p.points.length ? `<ul>${p.points.map(x => `<li>${t(x)}</li>`).join('')}</ul>` : ''}
           <p class="stack">${p.stack}</p><div class="links">${live(p)}${codeLink(p)}</div>
