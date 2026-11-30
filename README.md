@@ -2,17 +2,26 @@
 
 Personal portfolio of Bassam Zakaria, served by GitHub Pages at https://bassamzakaria.github.io.
 
-One static `index.html`: no framework, no build step. English and Arabic (`?lang=ar`).
+Static files, no framework and no build step. English and Arabic (`?lang=ar`), and two views of the same content:
+
+- **Recruiter** (default): the career as a shipment route, company intros and project cards.
+- **Engineer** (`?view=engineer`): the career as pull requests, commits, CI checks and a `package.json`.
+
+## Files
+
+- `index.html`: page shell, meta tags and a no-JavaScript fallback.
+- `assets/data.js`: all content. Edit here.
+- `assets/app.js`: rendering, the two views, animations and the "Ask me about my work" panel.
+- `assets/style.css`: styles for both views.
 
 ## Edit content
 
-All content lives in the `<script>` block of `index.html`:
+Everything lives in `assets/data.js`. Every text field has `en` and `ar`.
 
-- `STOPS`: the career journey, newest first. To add a job, insert an item right after the `Kind.NEXT` stop and change the previous `Kind.NOW` stop to `Kind.DONE`. Optional `video: 'assets/clip.mp4'` shows a clip on a stop.
-- `PROJECTS`: project rows. `repo` links to `github.com/bassamZakaria/<repo>`; `private: true` shows a write-up only.
-- `SKILLS`, `QA` (the "Ask me about my work" answers; `group` is a `Group` member, `target` is the element id the page scrolls to), `UI` (all labels).
-
-Every text field has `en` and `ar`.
+- `COMPANIES`: newest first. Each has an `about` intro, `links`, the engineer-view `checks` and `comments`, and `projects`. Each project has `cats` (filter chips), `tagline`, `impact`, `role`, `points`, `stack`, optional `links`, and a `commit` message and `sha` for the engineer view. `flow: true` adds the moderation flow diagram.
+- `SIDE`: side projects. `repo` links to `github.com/bassamZakaria/<repo>`; `private: true` shows a note instead of a code link.
+- `STATS`, `SKILLS`, `QA` (the "Ask me" answers; `target` is the element id to scroll to: `co-<company>` or `p-<project>`).
+- To add a job: add it at the top of `COMPANIES` with `kind: Kind.NOW`, and change the previous one to `Kind.DONE`.
 
 ## Run locally
 
@@ -20,11 +29,11 @@ Every text field has `en` and `ar`.
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000.
+Then open http://localhost:8000 (or `?view=engineer`, `?lang=ar`).
 
 ## CVs
 
-`cv/short.html` (1 page) and `cv/long.html` (2 pages) are the CV sources; both use `cv/cv.css`. After editing, re-export the PDFs:
+`cv/short.html` (1 page) and `cv/long.html` (2 pages) are the CV sources; both use `cv/cv.css`. After editing, re-export the PDFs and check the short one is still one page:
 
 ```sh
 cd cv

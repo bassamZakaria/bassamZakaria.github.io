@@ -1,0 +1,456 @@
+// All page content. Every text field has `en` and `ar`.
+// Cat: what a project is about (drives the filter chips).
+const Cat = Object.freeze({ WEB: 'web', MOBILE: 'mobile', BACK: 'back', AI: 'ai', LEAD: 'lead' });
+const Kind = Object.freeze({ NOW: 'now', DONE: 'done', SCHOOL: 'school' });
+
+const EMAIL = 'bassam.s.zakaria@gmail.com';
+const LINKEDIN = 'https://www.linkedin.com/in/bassam-zakaria/';
+const GITHUB = 'https://github.com/bassamZakaria';
+const CV_SHORT = 'cv/Bassam_Zakaria_Senior_Software_Engineer_CV.pdf';
+const CV_LONG = 'cv/Bassam_Zakaria_Senior_Software_Engineer_CV_Detailed.pdf';
+
+const CATS = [
+  { id: 'all', label: { en: 'All', ar: 'الكل' } },
+  { id: Cat.WEB, label: { en: 'Web', ar: 'الويب' } },
+  { id: Cat.MOBILE, label: { en: 'Mobile', ar: 'الموبايل' } },
+  { id: Cat.BACK, label: { en: 'Back-end & cloud', ar: 'الخلفية والسحابة' } },
+  { id: Cat.AI, label: { en: 'AI', ar: 'الذكاء الاصطناعي' } },
+  { id: Cat.LEAD, label: { en: 'Leadership', ar: 'القيادة' } },
+];
+
+const STATS = [
+  { n: 9, suffix: '+', label: { en: 'years shipping products', ar: 'سنوات من إطلاق المنتجات' } },
+  { n: 3, suffix: '', label: { en: 'developer brands on one codebase', ar: 'علامات عقارية على قاعدة كود واحدة' } },
+  { n: 60, suffix: 'K', prefix: '~', label: { en: 'fans at Minly Live', ar: 'معجب في Minly Live' } },
+  { n: 100, suffix: 'K+', label: { en: 'Android installs', ar: 'تثبيت على أندرويد' } },
+  { n: 5, suffix: '', label: { en: 'studios & streamers served', ar: 'استوديوهات ومنصات بث' } },
+];
+
+const COMPANIES = [
+  {
+    id: 'minly', kind: Kind.NOW, pr: 2021,
+    org: { en: 'Minly', ar: 'Minly' },
+    role: { en: 'Senior Software Engineer & Squad Lead', ar: 'مهندس برمجيات أول وقائد فريق' },
+    when: { en: 'Jun 2021 – present', ar: 'يونيو 2021 – الآن' },
+    place: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
+    stop: { en: 'Current hub', ar: 'المحطة الحالية' },
+    about: {
+      en: 'Minly is an Egypt-based creator-economy platform, often described as the Middle East’s Cameo. Fans book a personalized video message from their favourite actor, singer or athlete, the star records it in a companion app, and the fan gets a video to keep and share. Minly raised a $3.6M seed round in 2021 and also builds products for its sister companies, including a white-label real-estate platform.',
+      ar: 'Minly منصة مصرية في اقتصاد صنّاع المحتوى، وتُوصف غالباً بأنها Cameo الشرق الأوسط. يطلب المعجب رسالة فيديو مخصصة من ممثله أو مطربه أو لاعبه المفضل، فيسجلها النجم من تطبيق خاص به، ويحصل المعجب على فيديو يحتفظ به ويشاركه. جمعت Minly تمويلاً تأسيسياً بقيمة 3.6 مليون دولار في 2021، وتبني أيضاً منتجات لشركاتها الشقيقة، منها منصة عقارية متعددة العلامات.',
+    },
+    links: [
+      { label: { en: 'minlyapp.com', ar: 'minlyapp.com' }, href: 'https://minlyapp.com/' },
+      { label: { en: 'What Cameo does', ar: 'ما الذي تقدمه Cameo' }, href: 'https://www.cameo.com/' },
+      { label: { en: 'TechCrunch on Minly', ar: 'TechCrunch عن Minly' }, href: 'https://techcrunch.com/2021/06/27/egypts-minly-raises-3-6m-to-connect-celebrities-and-fans-through-personalized-experiences' },
+      { label: { en: 'LinkedIn', ar: 'LinkedIn' }, href: 'https://www.linkedin.com/company/minly/' },
+    ],
+    checks: [
+      { en: 'Minly Live: ~60K fans', ar: 'Minly Live: نحو 60 ألف معجب' },
+      { en: 'Olympus × 3 brands', ar: 'Olympus × 3 علامات' },
+      { en: 'Arabic / RTL', ar: 'العربية / من اليمين لليسار' },
+      { en: '100K+ Android installs', ar: 'أكثر من 100 ألف تثبيت' },
+      { en: 'AI moderation', ar: 'إشراف بالذكاء الاصطناعي' },
+      { en: 'Next stage: your team', ar: 'المرحلة التالية: فريقك' },
+    ],
+    comments: [
+      { who: 'rtl-linter', en: 'Scanned 3 brands in Arabic and English. No left-to-right regressions found. ←✓', ar: 'فحصت 3 علامات بالعربية والإنجليزية. لا أخطاء في الاتجاه. ←✓' },
+      { who: 'pact-bot', en: 'Front-end and back-end still agree on every contract. Nobody had to “just check prod”.', ar: 'الواجهة والخلفية ما زالتا متفقتين على كل العقود. لم يضطر أحد إلى “تجربة الإنتاج”.' },
+    ],
+    projects: [
+      {
+        id: 'olympus', cats: [Cat.WEB, Cat.BACK, Cat.LEAD], sha: 'a3f9c21',
+        commit: 'feat(olympus): one codebase, three real-estate brands',
+        name: { en: 'Olympus: white-label real-estate platform', ar: 'Olympus: منصة عقارية متعددة العلامات' },
+        tagline: { en: 'One platform for property developers in Egypt and Saudi Arabia: Grova, Noor Khuzam and ORA Developers each get their own branded website and app.', ar: 'منصة واحدة لشركات التطوير العقاري في مصر والسعودية: لكلٍّ من Grova ونور خزام وORA Developers موقعها وتطبيقها بعلامتها الخاصة.' },
+        impact: { en: '3 brands · 1 codebase', ar: '3 علامات · كود واحد' },
+        role: { en: 'Squad lead · designed most of the architecture', ar: 'قائد الفريق · صممت معظم البنية' },
+        points: [
+          { en: 'Lead a 3-person cross-functional squad (front-end, back-end, DevOps, testing): sprint planning, 1:1s, mentoring and delivery with the platform’s other squads.', ar: 'أقود فريقاً متعدد التخصصات من 3 أشخاص (واجهات، خلفية، DevOps، اختبار): تخطيط السبرنت، والاجتماعات الفردية، والإرشاد، والتنسيق مع بقية فرق المنصة.' },
+          { en: 'Work directly with each client’s team: gather their business needs, scope them into clear requirements and ship tailored features.', ar: 'أعمل مباشرة مع فريق كل عميل: أجمع احتياجاته وأحوّلها إلى متطلبات واضحة وأطلق ميزات مصممة له.' },
+          { en: 'Designed most of the white-label architecture: an Nx monorepo of branded Next.js front-ends over a shared NestJS back-end, with Salesforce as the CRM. Each brand has its own theme and full Arabic/RTL support.', ar: 'صممت معظم البنية: مستودع Nx يضم واجهات Next.js لكل علامة فوق خلفية NestJS مشتركة، مع Salesforce كنظام لإدارة العملاء. لكل علامة هويتها ودعم كامل للعربية.' },
+          { en: 'Introduced Pact contract testing and Storybook to the company; the component library is hosted on AWS S3 and CloudFront.', ar: 'أدخلت اختبارات العقود Pact وStorybook إلى الشركة، ومكتبة المكوّنات مستضافة على AWS S3 وCloudFront.' },
+          { en: 'Own the squad’s quality bar with story-readiness reviews, code reviews and Lighthouse checks.', ar: 'أضمن جودة عمل الفريق بمراجعة جاهزية المهام ومراجعة الكود وفحوص Lighthouse.' },
+        ],
+        stack: 'Next.js · NestJS · Nx · TypeScript · MUI · Salesforce · Pact · Storybook · AWS',
+        links: [
+          { label: { en: 'Grova website', ar: 'موقع Grova' }, href: 'https://grovadevelopments.com/' },
+          { label: { en: 'ORA app (App Store)', ar: 'تطبيق ORA (App Store)' }, href: 'https://apps.apple.com/app/id6756376478' },
+        ],
+      },
+      {
+        id: 'sdui', cats: [Cat.WEB, Cat.BACK], sha: '7c0d4e8',
+        commit: 'feat(cms): admins build pages, devs go home on time',
+        name: { en: 'Backend-driven website', ar: 'موقع تقوده الخلفية' },
+        tagline: { en: 'The Olympus websites render from reusable sections that admins arrange in the admin panel, so a client can redesign a page without a release.', ar: 'مواقع Olympus تُبنى من أقسام قابلة لإعادة الاستخدام يرتبها المشرفون من لوحة التحكم، فيعيد العميل تصميم الصفحة دون إصدار جديد.' },
+        impact: { en: '0 releases per page change', ar: 'بلا إصدار لتعديل الصفحة' },
+        role: { en: 'Built the front-end', ar: 'بنيت الواجهة' },
+        points: [
+          { en: 'Pages are a list of sections configured in the admin panel and served by the back-end; the front-end renders whatever it receives.', ar: 'الصفحة قائمة أقسام تُضبط في لوحة التحكم وتُرسلها الخلفية، والواجهة تعرض ما يصلها.' },
+          { en: 'Client admins compose and fully customize pages with no code change, on a section-based headless CMS.', ar: 'يركّب مشرفو العميل صفحاتهم ويخصصونها بالكامل دون تعديل في الكود، عبر نظام إدارة محتوى قائم على الأقسام.' },
+        ],
+        stack: 'Next.js · NestJS · headless CMS · server-driven UI',
+      },
+      {
+        id: 'notify', cats: [Cat.BACK, Cat.MOBILE], sha: '19be7aa',
+        commit: 'feat(notify): push, SMS and email (but only the useful ones)',
+        name: { en: 'Notifications module', ar: 'وحدة الإشعارات' },
+        tagline: { en: 'Every push, SMS and email on the platform, automated or sent by an admin, targeted by the user’s role and relationship.', ar: 'كل إشعار وكل رسالة SMS وبريد على المنصة، تلقائياً أو من المشرف، موجّهاً حسب دور المستخدم وعلاقته.' },
+        impact: { en: 'Owned end to end', ar: 'مسؤول عنها بالكامل' },
+        role: { en: 'Owner, end to end', ar: 'المسؤول عنها من البداية للنهاية' },
+        points: [
+          { en: 'Automated notifications plus admin-triggered push, SMS and email.', ar: 'إشعارات تلقائية، وإشعارات ورسائل SMS وبريد يرسلها المشرف.' },
+          { en: 'Delivery targeted by user role and relationship, built on Firebase and AWS.', ar: 'الإرسال موجّه حسب دور المستخدم وعلاقته، مبني على Firebase وAWS.' },
+        ],
+        stack: 'Firebase · AWS · NestJS',
+      },
+      {
+        id: 'ora', cats: [Cat.MOBILE, Cat.LEAD], sha: 'e41a0f3',
+        commit: 'perf(ora-app): startup 10 s → <1 s (coffee no longer required)',
+        name: { en: 'ORA Developers residents app', ar: 'تطبيق سكان ORA Developers' },
+        tagline: { en: 'The React Native app residents use for gate entry, guests and payments.', ar: 'تطبيق React Native يستخدمه السكان للدخول من البوابة واستقبال الضيوف والدفع.' },
+        impact: { en: 'Startup 10 s → under 1 s', ar: 'التشغيل من 10 ثوانٍ إلى أقل من ثانية' },
+        role: { en: 'Mobile-squad member · mentor', ar: 'عضو فريق الموبايل · مرشد' },
+        points: [
+          { en: 'Member of the mobile squad that builds the app (gate entry, guests, payments).', ar: 'عضو في فريق الموبايل الذي يبني التطبيق (البوابة، الضيوف، المدفوعات).' },
+          { en: 'Mentored the engineer who cut its startup time from 10 seconds to under 1 second.', ar: 'أرشدت المهندس الذي خفّض زمن تشغيله من 10 ثوانٍ إلى أقل من ثانية.' },
+        ],
+        stack: 'React Native · TypeScript',
+        links: [{ label: { en: 'App Store', ar: 'App Store' }, href: 'https://apps.apple.com/app/id6756376478' }],
+      },
+      {
+        id: 'apps', cats: [Cat.MOBILE], sha: '5d2c9b1',
+        commit: 'feat(apps): native iOS + Android, Java and Kotlin welcome',
+        name: { en: 'Minly apps: native iOS & Android', ar: 'تطبيقات Minly: iOS وأندرويد' },
+        tagline: { en: 'The app fans use to find stars and book personalized videos, in Arabic and English.', ar: 'التطبيق الذي يستخدمه المعجبون للعثور على النجوم وطلب الفيديوهات المخصصة، بالعربية والإنجليزية.' },
+        impact: { en: '100K+ Android installs', ar: 'أكثر من 100 ألف تثبيت' },
+        role: { en: 'Native iOS and Android', ar: 'تطوير iOS وأندرويد' },
+        points: [
+          { en: 'Work on Minly’s native iOS and Android apps, with the Android app in Java and Kotlin.', ar: 'أعمل على تطبيقات Minly لـ iOS وأندرويد، وتطبيق أندرويد مكتوب بـ Java وKotlin.' },
+          { en: 'Fans browse stars, request a video for themselves or a loved one, and get it back to keep and share.', ar: 'يتصفح المعجب النجوم ويطلب فيديو له أو لمن يحب، ثم يستلمه ليحتفظ به ويشاركه.' },
+        ],
+        stack: 'iOS · Android · Java · Kotlin',
+        links: [{ label: { en: 'Minly on the App Store', ar: 'Minly على App Store' }, href: 'https://apps.apple.com/app/id1528802350' }],
+      },
+      {
+        id: 'shoutouts', cats: [Cat.WEB, Cat.BACK], sha: '0b7e3d6',
+        commit: 'feat(shoutouts): your favourite star says your name',
+        name: { en: 'Video Shoutouts', ar: 'Video Shoutouts' },
+        tagline: { en: 'Minly’s core product, like Cameo: personalized celebrity videos for birthdays, holidays and other special occasions.', ar: 'المنتج الأساسي لـ Minly، مثل Cameo: فيديوهات مخصصة من النجوم لأعياد الميلاد والأعياد والمناسبات الخاصة.' },
+        impact: { en: 'Minly’s core product', ar: 'المنتج الأساسي' },
+        role: { en: 'Built it', ar: 'بنيته' },
+        points: [
+          { en: 'A fan picks a star and the occasion, the star receives the request and records the video, and the fan gets it to download and share.', ar: 'يختار المعجب النجم والمناسبة، ويتلقى النجم الطلب ويسجل الفيديو، ثم يستلمه المعجب ليحمّله ويشاركه.' },
+        ],
+        stack: 'Web · back-end · mobile',
+        links: [{ label: { en: 'Compare: Cameo', ar: 'للمقارنة: Cameo' }, href: 'https://www.cameo.com/' }],
+      },
+      {
+        id: 'live', cats: [Cat.WEB], sha: 'c9f00d2',
+        commit: 'feat(live): one stage, ~60K fans, no pressure',
+        name: { en: 'Minly Live', ar: 'Minly Live' },
+        tagline: { en: 'MENA’s first interactive online concert platform: fans join live shows and interact in real time.', ar: 'أول منصة حفلات تفاعلية عبر الإنترنت في المنطقة: يحضر المعجبون العروض مباشرة ويتفاعلون لحظياً.' },
+        impact: { en: '~60,000 fans live', ar: 'نحو 60 ألف معجب مباشرة' },
+        role: { en: 'Delivered the web front-end', ar: 'سلّمت واجهة الويب' },
+        points: [
+          { en: 'Delivered the web front-end that about 60,000 fans used to watch live.', ar: 'سلّمت واجهة الويب التي تابع من خلالها نحو 60 ألف معجب العرض مباشرة.' },
+        ],
+        stack: 'Web front-end · real-time',
+      },
+      {
+        id: 'moderation', cats: [Cat.AI, Cat.BACK], sha: 'f3e8a77', flow: true,
+        commit: 'feat(chat): AI that learns what “not nice” means in two languages',
+        name: { en: 'AI chat moderation', ar: 'إشراف على المحادثات بالذكاء الاصطناعي' },
+        tagline: { en: 'Real-time moderation for Minly’s live chat in Arabic and English, with admins in the loop.', ar: 'إشراف فوري على محادثات Minly المباشرة بالعربية والإنجليزية، والقرار النهائي للمشرفين.' },
+        impact: { en: 'Human in the loop', ar: 'الإنسان جزء من القرار' },
+        role: { en: 'Part of the team that built it', ar: 'ضمن الفريق الذي بناه' },
+        points: [
+          { en: 'Runs on AWS Lambda with OpenAI GPT and a bilingual Arabic/English model.', ar: 'يعمل على AWS Lambda مع OpenAI GPT ونموذج ثنائي اللغة.' },
+          { en: 'Flags harmful messages and words and blocks abusive users; admins approve the flags or blocks.', ar: 'يرصد الرسائل والكلمات المسيئة ويحظر المستخدمين المسيئين، ويوافق المشرفون على ذلك.' },
+          { en: 'The model learns from admin decisions over time.', ar: 'ويتعلم النموذج من قرارات المشرفين مع الوقت.' },
+        ],
+        stack: 'AWS Lambda · API Gateway WebSocket · SQS · Redis · DynamoDB · OpenAI',
+      },
+      {
+        id: 'learn', cats: [Cat.WEB], sha: '2a6b8c4',
+        commit: 'feat(learn): MasterClass, but make it MENA',
+        name: { en: 'Minly Learn', ar: 'Minly Learn' },
+        tagline: { en: 'A MasterClass-style learning platform for MENA: courses made for the region.', ar: 'منصة تعليمية على طريقة MasterClass للمنطقة: دورات مصممة لجمهورها.' },
+        impact: { en: 'New product line', ar: 'خط منتجات جديد' },
+        role: { en: 'Built it', ar: 'بنيته' },
+        points: [{ en: 'Built the platform as part of Minly’s move beyond shout-outs.', ar: 'بنيت المنصة ضمن توسع Minly خارج الفيديوهات المخصصة.' }],
+        stack: 'Web',
+      },
+      {
+        id: 'business', cats: [Cat.WEB, Cat.BACK], sha: '8e1f5a0',
+        commit: 'feat(business): Minly for brands, on Terraform-managed AWS',
+        name: { en: 'Minly Business website', ar: 'موقع Minly Business' },
+        tagline: { en: 'Minly’s website for business customers, running on Terraform-managed AWS.', ar: 'موقع Minly لعملاء الأعمال، على بنية AWS تُدار بـ Terraform.' },
+        impact: { en: 'Shipped', ar: 'أُطلق' },
+        role: { en: 'Shipped it', ar: 'أطلقته' },
+        points: [{ en: 'Shipped the site on AWS infrastructure managed with Terraform.', ar: 'أطلقت الموقع على بنية AWS تُدار بـ Terraform.' }],
+        stack: 'Web · AWS · Terraform',
+      },
+      {
+        id: 'flow', cats: [Cat.AI, Cat.LEAD], sha: 'd00dfee',
+        commit: 'feat(flow): replace Jira and ClickUp (they took it well)',
+        name: { en: 'Flow: the base of Minly’s SDLC platform', ar: 'Flow: أساس منصة إدارة التطوير في Minly' },
+        tagline: { en: 'A configurable tool for running software projects, where each team defines its own lifecycle and AI agents connect directly.', ar: 'أداة قابلة للتخصيص لإدارة مشاريع البرمجيات، يحدد فيها كل فريق دورة عمله، ويتصل بها وكلاء الذكاء الاصطناعي مباشرة.' },
+        impact: { en: 'Replaced Jira and ClickUp', ar: 'حلّت محل Jira وClickUp' },
+        role: { en: 'Started it and built it alone', ar: 'بدأتها وبنيتها وحدي' },
+        points: [
+          { en: 'Started and single-handedly built it as a proof that AI could help build much bigger products, with an MCP server for AI agents.', ar: 'بدأتها وبنيتها وحدي لأثبت أن الذكاء الاصطناعي يساعد في بناء منتجات أكبر بكثير، مع خادم MCP لوكلاء الذكاء الاصطناعي.' },
+          { en: 'The whole team adopted it as the base of Minly’s SDLC platform, which replaced Jira and ClickUp.', ar: 'تبناها الفريق كله أساساً لمنصة إدارة التطوير في Minly، التي حلّت محل Jira وClickUp.' },
+        ],
+        stack: 'TypeScript · MCP · AI agents',
+        private: true,
+      },
+      {
+        id: 'agents', cats: [Cat.AI, Cat.LEAD], sha: '4b1d2e9',
+        commit: 'chore(squad): hire some agents (they review code at 3 am)',
+        name: { en: 'AI agents in daily delivery', ar: 'وكلاء الذكاء الاصطناعي في العمل اليومي' },
+        tagline: { en: 'Claude Code skills my squad uses every day.', ar: 'مهارات Claude Code يستخدمها فريقي يومياً.' },
+        impact: { en: 'Used every day', ar: 'استخدام يومي' },
+        role: { en: 'Introduced and built them', ar: 'أدخلتها وبنيتها' },
+        points: [
+          { en: 'Custom skills for code review, security review, story-readiness checks and Figma-to-React scaffolding, plus multi-agent reviews.', ar: 'مهارات مخصصة لمراجعة الكود ومراجعة الأمان وفحص جاهزية المهام وتحويل تصاميم Figma إلى React، إلى جانب مراجعات بعدة وكلاء.' },
+        ],
+        stack: 'Claude Code · MCP · skills',
+      },
+      {
+        id: 'nawy', cats: [Cat.BACK], sha: '6f3a1c5',
+        commit: 'feat(nawy-shares): own a slice of real estate',
+        name: { en: 'Nawy Shares (sister company)', ar: 'Nawy Shares (شركة شقيقة)' },
+        tagline: { en: 'Egypt’s first fractional real-estate investment app.', ar: 'أول تطبيق في مصر للاستثمار العقاري بالحصص.' },
+        impact: { en: 'Egypt’s first', ar: 'الأول في مصر' },
+        role: { en: 'Helped build it, mainly the CMS and back-end', ar: 'شاركت في بنائه، خاصة نظام المحتوى والخلفية' },
+        points: [{ en: 'Helped build the app, mainly the CMS and the back-end.', ar: 'شاركت في بناء التطبيق، وخاصة نظام إدارة المحتوى والخلفية.' }],
+        stack: 'CMS · back-end',
+      },
+      {
+        id: 'kenzz', cats: [Cat.WEB], sha: '9c7d0b2',
+        commit: 'feat(kenzz-tv): shop while you watch',
+        name: { en: 'Kenzz TV admin panel (sister company)', ar: 'لوحة تحكم Kenzz TV (شركة شقيقة)' },
+        tagline: { en: 'The admin panel used to launch Kenzz TV, the video-shopping feature inside the Kenzz e-commerce app.', ar: 'لوحة التحكم التي أُطلقت بها Kenzz TV، ميزة التسوق بالفيديو داخل تطبيق Kenzz للتجارة الإلكترونية.' },
+        impact: { en: 'Launch-ready', ar: 'جاهزة للإطلاق' },
+        role: { en: 'Helped build it', ar: 'شاركت في بنائها' },
+        points: [{ en: 'Helped build the admin panel the Kenzz team launched the feature with.', ar: 'شاركت في بناء لوحة التحكم التي أطلق بها فريق Kenzz الميزة.' }],
+        stack: 'Admin panel · web',
+      },
+      {
+        id: 'mentoring', cats: [Cat.LEAD], sha: '1ead3r5',
+        commit: 'docs(team): interns in, engineers out',
+        name: { en: 'Internships & mentoring', ar: 'برامج التدريب والإرشاد' },
+        tagline: { en: 'Minly ran several internship programs; I helped in most of them and led one.', ar: 'نظّمت Minly عدة برامج تدريب؛ شاركت في معظمها وقدت أحدها.' },
+        impact: { en: 'Led to a hire', ar: 'انتهى بتوظيف' },
+        role: { en: 'Led one program', ar: 'قدت أحد البرامج' },
+        points: [{ en: 'The program I led ended with an intern being hired, who then worked closely with me.', ar: 'انتهى البرنامج الذي قدته بتوظيف متدرب عمل بعدها معي عن قرب.' }],
+        stack: '1:1s · code reviews · pairing',
+      },
+    ],
+  },
+  {
+    id: 'crossworkers', kind: Kind.DONE, pr: 2020,
+    org: { en: 'Crossworkers', ar: 'Crossworkers' },
+    role: { en: 'Senior Front-End Engineer', ar: 'مهندس واجهات أمامية أول' },
+    when: { en: 'Mar 2020 – Jun 2021', ar: 'مارس 2020 – يونيو 2021' },
+    place: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
+    stop: { en: 'In transit', ar: 'في الطريق' },
+    about: {
+      en: 'Crossworkers is a Danish IT outsourcing company with a software delivery center in Cairo. It builds dedicated development teams for companies in Europe and the Gulf, so I worked as part of a client’s own team, across Egypt and Norway.',
+      ar: 'Crossworkers شركة دنماركية للتعهيد التقني لديها مركز تطوير في القاهرة. تبني فرق تطوير مخصصة لشركات في أوروبا والخليج، فعملت ضمن فريق العميل نفسه بين مصر والنرويج.',
+    },
+    links: [
+      { label: { en: 'crossworkers.com', ar: 'crossworkers.com' }, href: 'https://crossworkers.com/' },
+      { label: { en: 'LinkedIn', ar: 'LinkedIn' }, href: 'https://www.linkedin.com/company/crossworkers/' },
+    ],
+    checks: [
+      { en: 'Jest', ar: 'Jest' }, { en: 'React Testing Library', ar: 'React Testing Library' }, { en: 'Cypress', ar: 'Cypress' },
+      { en: 'Time zones: Cairo ⇄ Oslo', ar: 'المناطق الزمنية: القاهرة ⇄ أوسلو' },
+    ],
+    comments: [{ who: 'scrum-bot', en: 'Stand-up attended in two countries. “Hei” and “Ahlan” both accepted as greetings.', ar: 'اجتماع يومي في بلدين. قبلنا “Hei” و“أهلاً” كتحية.' }],
+    projects: [
+      {
+        id: 'myamesto', cats: [Cat.WEB, Cat.BACK], sha: '3e9a6f1',
+        commit: 'feat(myamesto): employees and customers, finally talking',
+        name: { en: 'MyAmesto (Norwegian client)', ar: 'MyAmesto (عميل نرويجي)' },
+        tagline: { en: 'A microservices platform that streamlines communication and data sharing between employees and customers, with automated workflows that create tasks.', ar: 'منصة خدمات مصغرة تسهّل التواصل وتبادل البيانات بين الموظفين والعملاء، بسير عمل تلقائي ينشئ المهام.' },
+        impact: { en: 'Owned the front-end', ar: 'مسؤول عن الواجهة' },
+        role: { en: 'Owned the React front-end', ar: 'مسؤول عن واجهة React' },
+        points: [
+          { en: 'Owned the React and Material UI front-end, tested with Jest, React Testing Library and Cypress.', ar: 'توليت واجهة React وMaterial UI، واختبرتها بـ Jest وReact Testing Library وCypress.' },
+          { en: 'Worked across Java/Spring Boot services backed by SQL, RethinkDB, Redis and Microsoft Service Bus.', ar: 'عملت أيضاً على خدمات Java/Spring Boot مع SQL وRethinkDB وRedis وMicrosoft Service Bus.' },
+          { en: 'Part of a Scrum team split between Egypt and Norway.', ar: 'ضمن فريق Scrum موزّع بين مصر والنرويج.' },
+        ],
+        stack: 'React · Material UI · Spring Boot · RethinkDB · Redis · Service Bus · Cypress',
+      },
+    ],
+  },
+  {
+    id: 'pixelogic', kind: Kind.DONE, pr: 2017,
+    org: { en: 'Pixelogic Media', ar: 'Pixelogic Media' },
+    role: { en: 'Software Engineer', ar: 'مهندس برمجيات' },
+    when: { en: 'Jan 2017 – Mar 2020', ar: 'يناير 2017 – مارس 2020' },
+    place: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
+    stop: { en: 'Picked up', ar: 'تم الاستلام' },
+    about: {
+      en: 'Pixelogic is a global localization and distribution company for the media and entertainment industry: subtitles, dubbing, digital cinema, Blu-ray and digital delivery. It is based in Culver City, California, with offices in London, Berlin, Cairo and Cape Town, and its clients include major Hollywood studios and streaming platforms. I was on the engineering team in Cairo that built the systems behind it.',
+      ar: 'Pixelogic شركة عالمية للترجمة والتوزيع في صناعة الإعلام والترفيه: الترجمة النصية والدبلجة والسينما الرقمية وأقراص Blu-ray والتسليم الرقمي. مقرها كلفر سيتي في كاليفورنيا، ولها مكاتب في لندن وبرلين والقاهرة وكيب تاون، ومن عملائها كبرى استوديوهات هوليوود ومنصات البث. كنت ضمن فريق الهندسة في القاهرة الذي بنى الأنظمة التي تعمل بها.',
+    },
+    links: [
+      { label: { en: 'pixelogicmedia.com', ar: 'pixelogicmedia.com' }, href: 'https://pixelogicmedia.com/' },
+      { label: { en: 'LinkedIn', ar: 'LinkedIn' }, href: 'https://www.linkedin.com/company/pixelogic-media/' },
+    ],
+    checks: [
+      { en: 'Netflix', ar: 'Netflix' }, { en: 'Disney', ar: 'Disney' }, { en: 'Sony Pictures', ar: 'Sony Pictures' },
+      { en: 'Amazon', ar: 'Amazon' }, { en: 'Apple', ar: 'Apple' }, { en: 'Blu-ray menus render', ar: 'قوائم Blu-ray تعمل' },
+    ],
+    comments: [{ who: 'hollywood-qa', en: 'nit: could the Blu-ray menu sparkle a little more? ✨ Otherwise approved.', ar: 'ملاحظة صغيرة: هل يمكن أن تلمع قائمة Blu-ray أكثر؟ ✨ عدا ذلك موافق.' }],
+    projects: [
+      {
+        id: 'opman', cats: [Cat.WEB, Cat.BACK], sha: '0p3r4t0',
+        commit: 'feat(operation-manager): run localization for Hollywood',
+        name: { en: 'Operation Manager', ar: 'Operation Manager' },
+        tagline: { en: 'The task- and asset-distribution system that ran the company’s whole media lifecycle, used by project managers and translators.', ar: 'نظام توزيع المهام والملفات الذي أدار دورة حياة الوسائط في الشركة، ويستخدمه مديرو المشاريع والمترجمون.' },
+        impact: { en: 'Netflix · Disney · Sony · Amazon · Apple', ar: 'Netflix · Disney · Sony · Amazon · Apple' },
+        role: { en: 'Built it', ar: 'بنيته' },
+        points: [
+          { en: 'Covered the full journey: receiving studio assets, creating and tracking localization and dubbing tasks, and delivery.', ar: 'غطّى الرحلة كاملة: استلام ملفات الاستوديو، وإنشاء مهام الترجمة والدبلجة ومتابعتها، ثم التسليم.' },
+          { en: 'Project managers and translators worked in it every day, and partners such as Netflix, Sony Pictures, Amazon, Disney and Apple could follow delivery progress.', ar: 'عمل فيه مديرو المشاريع والمترجمون يومياً، وتابع الشركاء مثل Netflix وSony Pictures وAmazon وDisney وApple تقدّم التسليم.' },
+        ],
+        stack: 'React · Java/Spring Boot · RabbitMQ · PostgreSQL',
+      },
+      {
+        id: 'dcp', cats: [Cat.WEB, Cat.BACK], sha: 'f11m5ed',
+        commit: 'feat(cinema): films travel to cinemas as files, not reels',
+        name: { en: 'Digital Cinema & DCKM', ar: 'السينما الرقمية وDCKM' },
+        tagline: { en: 'Tools that create Digital Cinema Packages (DCPs), the standard files cinemas use to screen a film, for studios such as Sony Pictures and Disney.', ar: 'أدوات تنشئ حزم السينما الرقمية (DCP)، وهي الملفات القياسية التي تعرض بها دور السينما الأفلام، لاستوديوهات مثل Sony Pictures وDisney.' },
+        impact: { en: 'Sony Pictures · Disney', ar: 'Sony Pictures · Disney' },
+        role: { en: 'Built the tools', ar: 'بنيت الأدوات' },
+        points: [
+          { en: 'Digitized the delivery of movie packages from studios to cinemas.', ar: 'حوّلت تسليم حزم الأفلام من الاستوديوهات إلى دور السينما إلى عملية رقمية.' },
+        ],
+        stack: 'React · AngularJS · Java/Spring Boot · RabbitMQ · PostgreSQL',
+      },
+      {
+        id: 'itv', cats: [Cat.BACK], sha: 'a1b2c3d',
+        commit: 'feat(itv): new episodes arrive, nobody copies files by hand',
+        name: { en: 'ITV integration', ar: 'التكامل مع ITV' },
+        tagline: { en: 'Streamlined the onboarding of content packages and their updates from ITV, the UK broadcaster.', ar: 'سهّلت استقبال حزم المحتوى وتحديثاتها من ITV، القناة البريطانية.' },
+        impact: { en: 'UK broadcaster', ar: 'قناة بريطانية' },
+        role: { en: 'Built the integration', ar: 'بنيت التكامل' },
+        points: [{ en: 'Automated intake of ITV packages and their updates into the company’s pipeline.', ar: 'أتمتة استقبال حزم ITV وتحديثاتها داخل منظومة الشركة.' }],
+        stack: 'Java/Spring Boot · RabbitMQ',
+      },
+      {
+        id: 'bluray', cats: [Cat.BACK], sha: 'c0ffee1',
+        commit: 'fix(blu-ray): menus that work on every player (we tried)',
+        name: { en: 'Blu-ray authoring tools', ar: 'أدوات إعداد أقراص Blu-ray' },
+        tagline: { en: 'Optimized the tools that author Blu-ray disc menus and manage each disc’s lifecycle.', ar: 'حسّنت الأدوات التي تُعدّ قوائم أقراص Blu-ray وتدير دورة حياة كل قرص.' },
+        impact: { en: 'FOX · Disney · Sony · Warner Bros.', ar: 'FOX · Disney · Sony · Warner Bros.' },
+        role: { en: 'Blu-ray team', ar: 'فريق Blu-ray' },
+        points: [{ en: 'Discs for FOX, Disney, Sony Pictures and Warner Bros.', ar: 'أقراص لـ FOX وDisney وSony Pictures وWarner Bros.' }],
+        stack: 'Java · C#',
+      },
+    ],
+  },
+  {
+    id: 'aast', kind: Kind.SCHOOL, pr: 2011,
+    org: { en: 'AAST', ar: 'الأكاديمية العربية' },
+    role: { en: 'B.Sc. Computer Engineering', ar: 'بكالوريوس هندسة الحاسبات' },
+    when: { en: '2011 – 2016', ar: '2011 – 2016' },
+    place: { en: 'Alexandria, Egypt', ar: 'الإسكندرية، مصر' },
+    stop: { en: 'Packed', ar: 'تم التغليف' },
+    about: {
+      en: 'Arab Academy for Science, Technology & Maritime Transport. Alongside the degree I competed in programming contests and mentored newer students.',
+      ar: 'الأكاديمية العربية للعلوم والتكنولوجيا والنقل البحري. إلى جانب الدراسة شاركت في مسابقات البرمجة وأرشدت الطلاب الجدد.',
+    },
+    links: [{ label: { en: 'aast.edu', ar: 'aast.edu' }, href: 'https://aast.edu/' }],
+    checks: [{ en: 'ACM ECPC 2012', ar: 'ACM ECPC 2012' }, { en: 'ACM Alexandria CPC 2012–2013', ar: 'ACM الإسكندرية 2012–2013' }],
+    comments: [],
+    projects: [
+      {
+        id: 'acm', cats: [Cat.LEAD], sha: 'acm2012',
+        commit: 'test(algorithms): accepted on the first try (eventually)',
+        name: { en: 'ACM contests & student chapter', ar: 'مسابقات ACM وفرعها الطلابي' },
+        tagline: { en: 'Competed in ACM ECPC 2012 and the ACM Alexandria contest 2012–2013; member and mentor in the AAST ACM student chapter.', ar: 'شاركت في ACM ECPC 2012 ومسابقة ACM الإسكندرية 2012–2013، وكنت عضواً ومرشداً في فرع ACM الطلابي بالأكاديمية.' },
+        impact: { en: 'Member & mentor', ar: 'عضو ومرشد' },
+        role: { en: 'Contestant · mentor', ar: 'متسابق · مرشد' },
+        points: [],
+        stack: 'Algorithms · C++',
+      },
+    ],
+  },
+];
+
+const SIDE = [
+  {
+    id: 'mezan', repo: 'mezan-erp', sha: 'm3z4n01', cats: [Cat.WEB, Cat.BACK, Cat.AI],
+    commit: 'feat(mezan): Arabic-first ERP, sold (yes, real money)',
+    name: { en: 'Mezan ERP', ar: 'ميزان ERP' },
+    tagline: { en: 'Arabic-first accounting and ERP for small Egyptian trading, retail and light-manufacturing businesses. Built with Claude Code agents for planning, coding, review and testing. Sold to CYAG, which uses it with its clients.', ar: 'نظام محاسبة وERP يضع العربية أولاً لشركات التجارة والتجزئة والتصنيع الخفيف الصغيرة في مصر. بُني بوكلاء Claude Code للتخطيط والبرمجة والمراجعة والاختبار، وبيع لشركة CYAG التي تستخدمه مع عملائها.' },
+    points: [
+      { en: 'One TypeScript codebase runs as a cloud web app and a fully offline Electron desktop app, with several tills on one shop network.', ar: 'قاعدة كود TypeScript واحدة تعمل كتطبيق ويب سحابي وتطبيق سطح مكتب يعمل دون إنترنت، مع عدة نقاط بيع على شبكة المتجر نفسها.' },
+      { en: 'A pure domain core (accounting, costing, workflows, permissions) behind a Hono API, with Drizzle ORM over SQLite.', ar: 'نواة منطق مستقلة (المحاسبة والتكاليف وسير العمل والصلاحيات) خلف واجهة Hono، مع Drizzle ORM فوق SQLite.' },
+    ],
+    stack: 'TypeScript · Electron · Hono · Drizzle · SQLite',
+    live: 'https://mezan.cyag.net/',
+  },
+  {
+    id: 'wayfin', repo: 'wayfin', sha: 'w4yf1n0', cats: [Cat.WEB, Cat.MOBILE],
+    commit: 'feat(wayfin): book hotels in Arabic, on web and phone',
+    name: { en: 'Wayfin', ar: 'Wayfin' },
+    tagline: { en: 'A member-price hotel booking demo: Next.js web app, Expo mobile app (iOS and Android) and a back office in one Turborepo, Arabic-first with English.', ar: 'تطبيق تجريبي لحجز الفنادق بأسعار الأعضاء: موقع Next.js وتطبيق Expo لـ iOS وأندرويد ولوحة إدارة في مستودع Turborepo واحد، بالعربية أولاً ثم الإنجليزية.' },
+    points: [
+      { en: 'Shared packages for types (zod), pure pricing and search logic, RTK Query API and auth adapters (Firebase or mock), used by both web and mobile.', ar: 'حزم مشتركة للأنواع (zod) ومنطق التسعير والبحث وواجهة RTK Query ومحوّلات المصادقة (Firebase أو تجريبية)، يستخدمها الويب والموبايل معاً.' },
+      { en: 'Tested with Vitest and Playwright; runs on mock data with no keys needed.', ar: 'مختبر بـ Vitest وPlaywright، ويعمل ببيانات تجريبية دون أي مفاتيح.' },
+    ],
+    stack: 'Next.js 16 · MUI 9 · Expo · RTK Query · Turborepo · Playwright',
+  },
+  {
+    id: 'zero', repo: 'zero-presence', sha: 'z3r0000', cats: [Cat.WEB],
+    commit: 'feat(zero-presence): un-like the internet, politely',
+    name: { en: 'Zero Presence', ar: 'Zero Presence' },
+    tagline: { en: 'A Chrome extension that removes your likes, reposts and comments on Instagram, TikTok, Facebook and X, while keeping anything on your own or your friends’ posts.', ar: 'إضافة لـ Chrome تحذف إعجاباتك ومشاركاتك وتعليقاتك على Instagram وTikTok وFacebook وX، مع الإبقاء على ما يخص منشوراتك ومنشورات أصدقائك.' },
+    points: [{ en: 'Scan first, review every item with its reason, then remove only what you ticked.', ar: 'يفحص أولاً، ثم تراجع كل عنصر وسببه، ثم يحذف ما اخترته فقط.' }],
+    stack: 'JavaScript · Chrome extension',
+  },
+  {
+    id: 'auth', repo: 'nestjs-nextjs-auth', sha: 'a0th123', cats: [Cat.WEB, Cat.BACK],
+    commit: 'feat(auth): HttpOnly cookies, because localStorage trusts everyone',
+    name: { en: 'NestJS + Next.js auth', ar: 'مصادقة NestJS + Next.js' },
+    tagline: { en: 'A sign-up and sign-in module: NestJS API, MongoDB and a Next.js front-end, with tokens in HttpOnly cookies.', ar: 'وحدة تسجيل ودخول: واجهة NestJS وMongoDB وواجهة Next.js، والرموز محفوظة في ملفات تعريف HttpOnly.' },
+    points: [],
+    stack: 'NestJS · MongoDB · Next.js',
+  },
+  {
+    id: 'cyag', repo: 'cyag-devops', private: true, sha: 'cy4gops', cats: [Cat.BACK],
+    commit: 'chore(infra): terraform apply, then breathe',
+    name: { en: 'CYAG infrastructure', ar: 'البنية التحتية لـ CYAG' },
+    tagline: { en: 'Cloud setup and release automation for CYAG’s apps, starting with Mezan.', ar: 'إعداد السحابة وأتمتة الإصدارات لتطبيقات CYAG، بدءاً بميزان.' },
+    points: [],
+    stack: 'Terraform · CI/CD',
+  },
+];
+
+const SKILLS = [
+  { group: { en: 'Front-end', ar: 'الواجهات' }, items: ['React', 'Next.js (App Router)', 'TypeScript', 'Material UI', 'Redux', 'React Query', 'Storybook', 'Arabic / RTL', 'SEO', 'AngularJS'] },
+  { group: { en: 'Mobile', ar: 'الموبايل' }, items: ['React Native', 'Expo', 'Native iOS', 'Native Android', 'Kotlin', 'Java', 'Firebase'] },
+  { group: { en: 'Back-end', ar: 'الخلفية' }, items: ['Node.js', 'NestJS', 'Spring Boot', 'REST', 'WebSockets', 'PostgreSQL', 'DynamoDB', 'MongoDB', 'Redis', 'RabbitMQ'] },
+  { group: { en: 'Cloud & DevOps', ar: 'السحابة وDevOps' }, items: ['AWS Lambda', 'ECS', 'SQS', 'Cognito', 'S3', 'CloudFront', 'Docker', 'Terraform', 'GitHub Actions'] },
+  { group: { en: 'Architecture & testing', ar: 'البنية والاختبار' }, items: ['System design', 'White-label / multi-tenant', 'Nx monorepo', 'Server-driven UI', 'Pact', 'Jest', 'Cypress', 'Playwright'] },
+  { group: { en: 'AI', ar: 'الذكاء الاصطناعي' }, items: ['OpenAI API', 'Arabic/English LLMs', 'Human in the loop', 'Claude Code', 'MCP', 'AI agents'] },
+  { group: { en: 'Leadership', ar: 'القيادة' }, items: [{ en: 'Squad leadership', ar: 'قيادة الفريق' }, { en: 'Client requirements', ar: 'متطلبات العملاء' }, { en: 'Sprint planning', ar: 'تخطيط السبرنت' }, { en: '1:1s & mentoring', ar: 'الاجتماعات الفردية والإرشاد' }, { en: 'Hiring interviews', ar: 'مقابلات التوظيف' }] },
+];
+
+// "Ask me about my work": target is the element id the page scrolls to.
+const QA = [
+  { target: 'co-minly', q: { en: 'What do you do now?', ar: 'ماذا تعمل حالياً؟' }, a: { en: 'I’m a senior engineer and squad lead at Minly. My squad builds Olympus, a white-label real-estate platform for three property developers in Egypt and Saudi Arabia, and I work directly with the clients.', ar: 'أعمل مهندساً أول وقائد فريق في Minly. يبني فريقي Olympus، منصة عقارية متعددة العلامات لثلاث شركات تطوير في مصر والسعودية، وأعمل مباشرة مع العملاء.' } },
+  { target: 'co-minly', q: { en: 'What is Minly?', ar: 'ما هي Minly؟' }, a: { en: 'Think Cameo for the Middle East: fans book personalized video messages from their favourite stars. Minly also builds products for its sister companies, like the real-estate platform I lead.', ar: 'تخيّل Cameo للشرق الأوسط: يطلب المعجبون رسائل فيديو مخصصة من نجومهم المفضلين. وتبني Minly أيضاً منتجات لشركاتها الشقيقة، مثل المنصة العقارية التي أقودها.' } },
+  { target: 'contact', q: { en: 'What role are you looking for?', ar: 'ما الدور الذي تبحث عنه؟' }, a: { en: 'A senior, staff or lead role where I own architecture and delivery. Remote, full-time, part-time or freelance, and I’m happy to relocate anywhere (EU Blue Card eligible).', ar: 'دور أول أو Staff أو قيادي أتولى فيه البنية والتسليم. عن بُعد أو بدوام كامل أو جزئي أو مستقل، ومستعد للانتقال إلى أي مكان (مؤهل للبطاقة الزرقاء الأوروبية).' } },
+  { target: 'p-olympus', q: { en: 'Have you led a team?', ar: 'هل قدت فريقاً؟' }, a: { en: 'Yes. I lead a 3-person cross-functional squad: sprint planning, 1:1s, mentoring and coordinating with the platform’s other squads.', ar: 'نعم، أقود فريقاً متعدد التخصصات من 3 أشخاص: تخطيط السبرنت والاجتماعات الفردية والإرشاد والتنسيق مع بقية الفرق.' } },
+  { target: 'p-apps', q: { en: 'Do you build mobile apps?', ar: 'هل تبني تطبيقات موبايل؟' }, a: { en: 'Yes, both kinds. I work on Minly’s native iOS and Android apps (Android in Java and Kotlin, 100K+ installs), and I’m on the React Native squad for the ORA residents app.', ar: 'نعم، بالنوعين. أعمل على تطبيقات Minly لـ iOS وأندرويد (أندرويد بـ Java وKotlin، أكثر من 100 ألف تثبيت)، وأنا ضمن فريق React Native لتطبيق سكان ORA.' } },
+  { target: 'co-pixelogic', q: { en: 'Have you worked with big clients?', ar: 'هل عملت مع عملاء كبار؟' }, a: { en: 'Yes. At Pixelogic I built Operation Manager, which ran localization and dubbing for Netflix, Disney, Sony Pictures, Amazon and Apple, plus digital-cinema tools for Sony and Disney and Blu-ray tools for FOX, Disney, Sony and Warner Bros.', ar: 'نعم. في Pixelogic بنيت Operation Manager الذي أدار الترجمة والدبلجة لـ Netflix وDisney وSony Pictures وAmazon وApple، إلى جانب أدوات السينما الرقمية لـ Sony وDisney وأدوات Blu-ray لـ FOX وDisney وSony وWarner Bros.' } },
+  { target: 'p-moderation', q: { en: 'Have you shipped AI features?', ar: 'هل أطلقت ميزات ذكاء اصطناعي؟' }, a: { en: 'Yes. I was part of the team that built real-time chat moderation with OpenAI GPT and an Arabic/English model, with admins in the loop. I also built Flow, a project tool AI agents connect to.', ar: 'نعم، كنت ضمن الفريق الذي بنى الإشراف الفوري على المحادثات بـ OpenAI GPT ونموذج عربي/إنجليزي، والقرار للمشرفين. وبنيت أيضاً Flow، أداة إدارة مشاريع يتصل بها وكلاء الذكاء الاصطناعي.' } },
+  { target: 'skills', q: { en: 'Front-end or back-end?', ar: 'واجهات أم خلفية؟' }, a: { en: 'Both, deepest on the front-end: React, Next.js and React Native. On the back-end, NestJS and Spring Boot with PostgreSQL, DynamoDB, Redis and RabbitMQ, on AWS.', ar: 'الاثنان، والأعمق في الواجهات: React وNext.js وReact Native. وفي الخلفية NestJS وSpring Boot مع PostgreSQL وDynamoDB وRedis وRabbitMQ على AWS.' } },
+  { target: 'contact', q: { en: 'How do I reach you?', ar: 'كيف أتواصل معك؟' }, a: { en: `Email is fastest: ${EMAIL}. I’m on LinkedIn too, and both CVs are in the contact section.`, ar: `البريد الإلكتروني هو الأسرع: ${EMAIL}. وأنا على LinkedIn أيضاً، والسيرتان الذاتيتان في قسم التواصل.` } },
+];
