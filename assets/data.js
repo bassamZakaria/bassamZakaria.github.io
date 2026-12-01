@@ -432,6 +432,18 @@ const SIDE = [
     live: 'https://mezan.cyag.net/',
   },
   {
+    id: 'masareef', repo: 'masareef', sha: 'm4s4r3f', cats: [Cat.MOBILE],
+    commit: 'feat(masareef): your bank SMS, turned into a budget',
+    name: { en: 'Masareef (مصاريف)', ar: 'مصاريف (Masareef)' },
+    tagline: { en: 'An expense tracker for Egypt that reads your bank SMS alerts and turns them into a ledger, with budgets and spending insights. Arabic and English, fully offline: the app never sends your data anywhere.', ar: 'تطبيق لتتبّع المصاريف في مصر يقرأ رسائل البنك النصية ويحوّلها إلى دفتر حسابات مع ميزانيات وتحليلات للإنفاق. بالعربية والإنجليزية، ويعمل دون إنترنت بالكامل: لا يرسل بياناتك إلى أي مكان.' },
+    points: [
+      { en: 'Understands Egyptian bank SMS formats in English and Arabic (HSBC and National Bank of Egypt), matches each message to the right card by its last 4 digits, and never stores the same SMS twice.', ar: 'يفهم صيغ رسائل البنوك المصرية بالعربية والإنجليزية (HSBC والبنك الأهلي المصري)، ويربط كل رسالة بالبطاقة الصحيحة من آخر 4 أرقام، ولا يحفظ الرسالة نفسها مرتين.' },
+      { en: 'Android reads bank messages directly through a local Kotlin module; on iPhone a Swift App Intent adds an “Add bank SMS” action to Shortcuts.', ar: 'على أندرويد يقرأ رسائل البنك مباشرة عبر وحدة Kotlin محلية، وعلى iPhone تضيف App Intent بلغة Swift إجراء «أضف رسالة البنك» إلى Shortcuts.' },
+      { en: 'No account, no server, no analytics: everything stays in SQLite on the phone. Full right-to-left layout, with Arabic-Indic digits accepted everywhere.', ar: 'بلا حساب ولا خادم ولا تحليلات: كل شيء يبقى في SQLite على الهاتف. واجهة كاملة من اليمين لليسار، وتُقبل الأرقام العربية في كل مكان.' },
+    ],
+    stack: 'Expo · React Native · TypeScript · Kotlin · Swift · SQLite · Vitest · Maestro',
+  },
+  {
     id: 'skills', repo: 'agent-skills', sha: '5k1ll50', cats: [Cat.AI, Cat.WEB],
     commit: 'feat(skills): teach the agents to open the browser',
     name: { en: 'Agent Skills', ar: 'Agent Skills' },
