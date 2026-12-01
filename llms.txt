@@ -20,6 +20,6 @@
 
 ## Experience
 - Minly (2021 – present): squad lead on Olympus, a white-label real-estate platform for Grova, Noor Khuzam and ORA Developers; Minly Live (~60,000 fans); AI chat moderation; native iOS and Android apps (100K+ installs); Video Shoutouts; Minly Learn; Flow.
-- Crossworkers (2020 – 2021): React front-end for MyAmesto, a Norwegian client.
+- Crossworkers (2020 – 2021): Senior Software Engineer on MyAmesto, a Norwegian client. Owned the React front-end as the team’s only front-end engineer, and built Spring Boot back-end features.
 - Pixelogic Media (2017 – 2020): Operation Manager, Digital Cinema, DCKM, ITV integration and Blu-ray authoring tools for major Hollywood studios.
 - AAST (2011 – 2016): graduation project with Valeo Egypt (Unity 3D, C#).

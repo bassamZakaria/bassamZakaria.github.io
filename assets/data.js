@@ -260,7 +260,7 @@ const COMPANIES = [
   {
     id: 'crossworkers', kind: Kind.DONE, pr: 2020,
     org: { en: 'Crossworkers', ar: 'Crossworkers' },
-    role: { en: 'Senior Front-End Engineer', ar: 'مهندس واجهات أمامية أول' },
+    role: { en: 'Senior Software Engineer', ar: 'مهندس برمجيات أول' },
     when: { en: 'Mar 2020 – Jun 2021', ar: 'مارس 2020 – يونيو 2021' },
     place: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
     stop: { en: 'In transit', ar: 'في الطريق' },
@@ -284,10 +284,10 @@ const COMPANIES = [
         name: { en: 'MyAmesto (Norwegian client)', ar: 'MyAmesto (عميل نرويجي)' },
         tagline: { en: 'A microservices platform that streamlines communication and data sharing between employees and customers, with automated workflows that create tasks.', ar: 'منصة خدمات مصغرة تسهّل التواصل وتبادل البيانات بين الموظفين والعملاء، بسير عمل تلقائي ينشئ المهام.' },
         impact: { en: 'Owned the front-end', ar: 'مسؤول عن الواجهة' },
-        role: { en: 'Owned the React front-end', ar: 'مسؤول عن واجهة React' },
+        role: { en: 'The team’s only front-end engineer: owned the React front-end and worked on the back-end too', ar: 'مهندس الواجهات الوحيد في الفريق: مسؤول عن واجهة React وعملت على الخلفية أيضاً' },
         points: [
-          { en: 'Owned the React and Material UI front-end, tested with Jest, React Testing Library and Cypress.', ar: 'توليت واجهة React وMaterial UI، واختبرتها بـ Jest وReact Testing Library وCypress.' },
-          { en: 'Worked across Java/Spring Boot services backed by SQL, RethinkDB, Redis and Microsoft Service Bus.', ar: 'عملت أيضاً على خدمات Java/Spring Boot مع SQL وRethinkDB وRedis وMicrosoft Service Bus.' },
+          { en: 'As the only engineer on the team with front-end skills, owned the React and Material UI front-end, tested with Jest, React Testing Library and Cypress.', ar: 'بصفتي المهندس الوحيد في الفريق الذي يتقن الواجهات، توليت واجهة React وMaterial UI، واختبرتها بـ Jest وReact Testing Library وCypress.' },
+          { en: 'Also built back-end features in the Java/Spring Boot services, backed by SQL, RethinkDB, Redis and Microsoft Service Bus.', ar: 'بنيت أيضاً ميزات في الخلفية على خدمات Java/Spring Boot مع SQL وRethinkDB وRedis وMicrosoft Service Bus.' },
           { en: 'Part of a Scrum team split between Egypt and Norway.', ar: 'ضمن فريق Scrum موزّع بين مصر والنرويج.' },
         ],
         stack: 'React · Material UI · Spring Boot · RethinkDB · Redis · Service Bus · Cypress',
