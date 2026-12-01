@@ -6,8 +6,8 @@ const Kind = Object.freeze({ NOW: 'now', DONE: 'done', SCHOOL: 'school' });
 const EMAIL = 'bassam.s.zakaria@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/bassam-zakaria/';
 const GITHUB = 'https://github.com/bassamZakaria';
-const CV_SHORT = 'cv/Bassam_Zakaria_Senior_Software_Engineer_CV.pdf';
-const CV_LONG = 'cv/Bassam_Zakaria_Senior_Software_Engineer_CV_Detailed.pdf';
+const CV_SHORT = 'cv/Bassam_Zakaria.pdf';
+const CV_LONG = 'cv/Bassam_Zakaria_Detailed.pdf';
 
 const CATS = [
   { id: 'all', label: { en: 'All', ar: 'الكل' } },

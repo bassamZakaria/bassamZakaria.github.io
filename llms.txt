@@ -4,8 +4,8 @@
 
 ## Links
 - [Portfolio](https://bassamzakaria.github.io/): companies, projects and infrastructure designs
-- [CV (1 page)](https://bassamzakaria.github.io/cv/Bassam_Zakaria_Senior_Software_Engineer_CV.pdf)
-- [CV (detailed)](https://bassamzakaria.github.io/cv/Bassam_Zakaria_Senior_Software_Engineer_CV_Detailed.pdf)
+- [CV (1 page)](https://bassamzakaria.github.io/cv/Bassam_Zakaria.pdf)
+- [CV (detailed)](https://bassamzakaria.github.io/cv/Bassam_Zakaria_Detailed.pdf)
 - [LinkedIn](https://www.linkedin.com/in/bassam-zakaria/)
 - [GitHub](https://github.com/bassamZakaria)
 - Email: bassam.s.zakaria@gmail.com

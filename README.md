@@ -49,6 +49,6 @@ Then open http://localhost:8000 (or `?view=engineer`, `?lang=ar`).
 ```sh
 cd cv
 C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-"$C" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$PWD/Bassam_Zakaria_Senior_Software_Engineer_CV.pdf" "file://$PWD/short.html"
-"$C" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$PWD/Bassam_Zakaria_Senior_Software_Engineer_CV_Detailed.pdf" "file://$PWD/long.html"
+"$C" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$PWD/Bassam_Zakaria.pdf" "file://$PWD/short.html"
+"$C" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$PWD/Bassam_Zakaria_Detailed.pdf" "file://$PWD/long.html"
 ```
