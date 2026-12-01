@@ -36,7 +36,7 @@ PAGES = [
             "Quality: code reviews, Lighthouse checks, Jest, React Testing Library, Cypress and Pact contract tests.",
         ],
         "work": [
-            ("Olympus: white-label real-estate platform (Minly)", "One Nx monorepo of branded Next.js front-ends over a shared NestJS back-end, serving Grova, Noor Khuzam and ORA Developers. I lead the website squad and designed most of the white-label architecture: per-brand themes and full Arabic/RTL.", "Next.js · React · TypeScript · Nx · Material UI · Storybook"),
+            ("Olympus: white-label real-estate platform (Minly)", "One Nx monorepo of branded Next.js front-ends over a shared NestJS back-end, serving Grova, Noor Khuzam and ORA Developers. Built as a team; I lead the website squad: per-brand themes and full Arabic/RTL.", "Next.js · React · TypeScript · Nx · Material UI · Storybook"),
             ("Backend-driven website (Minly)", "The Olympus websites render from reusable sections that admins arrange in the admin panel, on a section-based headless CMS. Client admins customize any page with no code change or release.", "Next.js · headless CMS · server-driven UI"),
             ("Minly Live", "Delivered the web front-end of MENA’s first interactive online concert platform, which about 60,000 fans used to watch live, and set up the live broadcast of its first concert in multiple cinemas across Saudi Arabia.", "React · real-time web"),
             ("Pact and Storybook at Minly", "Introduced Pact contract testing and Storybook to the company; the component library is hosted on AWS S3 and CloudFront.", "Pact · Storybook · AWS"),
@@ -158,7 +158,7 @@ PAGES = [
             "Arabic and English, with right-to-left support.",
         ],
         "work": [
-            ("Olympus (Minly)", "One platform for Grova, Noor Khuzam and ORA Developers: an Nx monorepo of branded Next.js front-ends over a shared NestJS back-end, with Salesforce as the CRM. I lead the website squad, designed most of the white-label architecture and gather each client’s needs directly.", "Next.js · NestJS · Nx · Salesforce · AWS"),
+            ("Olympus (Minly)", "One platform for Grova, Noor Khuzam and ORA Developers: an Nx monorepo of branded Next.js front-ends over a shared NestJS back-end, with Salesforce as the CRM. I lead the website squad and work directly with each client to understand their real problems and improve their workflow.", "Next.js · NestJS · Nx · Salesforce · AWS"),
             ("Backend-driven website (Minly)", "Pages are built from sections configured in the admin panel, so a client can redesign a page without a release.", "Next.js · headless CMS"),
             ("ORA Developers residents app (Minly)", "Mobile-squad member on the React Native app for gate entry, guests and payments; mentored the engineer who cut its startup from 10 seconds to under 1 second.", "React Native"),
             ("Nawy Shares (Minly, sister company)", "Helped build Egypt’s first fractional real-estate investment app, mainly the CMS and back-end.", "CMS · back-end"),

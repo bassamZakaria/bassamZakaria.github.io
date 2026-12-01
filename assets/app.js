@@ -302,6 +302,7 @@ function renderRoute() {
 }
 function stopCenter(i) {
   const track = $('track'), stop = track.querySelectorAll('.stop')[i];
+  if (!stop) return 0;
   const tr = track.getBoundingClientRect(), r = stop.getBoundingClientRect();
   const x = (r.left + r.width / 2) - tr.left;
   return lang === Lang.AR ? tr.width - x : x;
@@ -309,6 +310,7 @@ function stopCenter(i) {
 function moveTruck(i) {
   const track = $('track'); if (!track) return;
   const stops = track.querySelectorAll('.stop');
+  if (!stops[i]) return;
   stops.forEach((s, k) => s.classList.toggle('on', k === i));
   const fill = $('fill'), truck = $('truck');
   const vertical = matchMedia('(max-width: 760px)').matches;
