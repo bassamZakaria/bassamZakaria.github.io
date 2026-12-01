@@ -22,8 +22,8 @@ const UI = {
   menu: { en: 'Sections', ar: 'الأقسام' },
   modesH: { en: 'Three ways to read this page', ar: 'ثلاث طرق لقراءة هذه الصفحة' },
   viewIcons: { recruiter: '📦', engineer: '⌨️', game: '🎮' },
-  nav: { route: { en: 'Career', ar: 'المسيرة' }, work: { en: 'Work', ar: 'الخبرة' }, infra: { en: 'Infra', ar: 'البنية التحتية' }, side: { en: 'Side projects', ar: 'مشاريع جانبية' }, skills: { en: 'Skills', ar: 'المهارات' }, contact: { en: 'Contact', ar: 'تواصل' } },
-  navEng: { route: { en: 'Pipeline', ar: 'خط الإنتاج' }, work: { en: 'Pull requests', ar: 'طلبات الدمج' }, infra: { en: 'infra/', ar: 'infra/' }, side: { en: 'Repos', ar: 'المستودعات' }, skills: { en: 'package.json', ar: 'package.json' }, contact: { en: 'Merge', ar: 'الدمج' } },
+  nav: { about: { en: 'About', ar: 'عنّي' }, route: { en: 'Career', ar: 'المسيرة' }, work: { en: 'Work', ar: 'الخبرة' }, infra: { en: 'Infra', ar: 'البنية التحتية' }, side: { en: 'Side projects', ar: 'مشاريع جانبية' }, skills: { en: 'Skills', ar: 'المهارات' }, contact: { en: 'Contact', ar: 'تواصل' } },
+  navEng: { about: { en: 'README', ar: 'README' }, route: { en: 'Pipeline', ar: 'خط الإنتاج' }, work: { en: 'Pull requests', ar: 'طلبات الدمج' }, infra: { en: 'infra/', ar: 'infra/' }, side: { en: 'Repos', ar: 'المستودعات' }, skills: { en: 'package.json', ar: 'package.json' }, contact: { en: 'Merge', ar: 'الدمج' } },
   email: { en: 'Email me', ar: 'راسلني' },
   cv: { en: 'Download CV', ar: 'تحميل السيرة الذاتية' },
   cvShort: { en: 'CV (1 page)', ar: 'السيرة الذاتية (صفحة)' },
@@ -113,7 +113,7 @@ const LOGO = '<svg class="logo" viewBox="0 0 30 30" aria-hidden="true"><rect x="
 const TRUCK = '<svg viewBox="0 0 46 40" aria-hidden="true"><rect x="2" y="8" width="26" height="20" rx="3" fill="#F2B705" stroke="#13203A" stroke-width="2"/><path d="M28 14h8l7 7v7H28z" fill="#E8ECF2" stroke="#13203A" stroke-width="2" stroke-linejoin="round"/><circle cx="11" cy="31" r="4" fill="#13203A"/><circle cx="35" cy="31" r="4" fill="#13203A"/><path d="M8 14h10" stroke="#13203A" stroke-width="2"/></svg>';
 
 /* ---------- bar ---------- */
-const NAV_KEYS = ['route', 'work', 'infra', 'side', 'contact'];
+const NAV_KEYS = ['about', 'route', 'work', 'infra', 'side', 'contact'];
 function renderBar() {
   const n = isGame() ? GUI.nav : isEng() ? UI.navEng : UI.nav;
   const themeLabel = t(theme() === Theme.DARK ? UI.themeToLight : UI.themeToDark);
@@ -175,6 +175,31 @@ function renderFun() {
   </div>`;
   $('fun').querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { setView(b.dataset.mode); scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' }); });
   $('fun').querySelectorAll('[data-jump]').forEach(a => a.onclick = e => { e.preventDefault(); jump(a.dataset.jump); });
+}
+
+/* ---------- about me + off the clock (all views) ---------- */
+const sectionH = o => `<h2${isGame() ? ' class="pix"' : ''}>${t(isGame() ? o.hGame : isEng() ? o.hEng : o.h)}</h2>`;
+const cardsHtml = list => `<div class="fun-ideas">${list.map(x => `<div class="fun-idea rv"><span class="fi" aria-hidden="true">${x.icon}</span><h3>${t(x.h)}</h3><p>${t(x.p)}</p></div>`).join('')}</div>`;
+function renderAbout() {
+  $('about').innerHTML = `<div class="wrap">
+    ${sectionH(ABOUT)}
+    <div class="about-grid">
+      <div class="about-text rv">${ABOUT.paras.map(p => `<p>${t(p)}</p>`).join('')}</div>
+      <aside class="about-facts rv" aria-labelledby="facts-h"><h3 id="facts-h">${t(ABOUT.factsH)}</h3>
+        <dl>${ABOUT.facts.map(f => `<div><dt><span aria-hidden="true">${f.icon}</span> ${t(f.k)}</dt><dd>${t(f.v)}</dd></div>`).join('')}</dl>
+        <div class="ctas">${cvBtns()}</div>
+      </aside>
+    </div>
+    <h3 class="fun-sub">${t(ABOUT.howH)}</h3>
+    ${cardsHtml(ABOUT.how)}
+  </div>`;
+}
+function renderLife() {
+  $('life').innerHTML = `<div class="wrap">
+    ${sectionH(LIFE)}
+    <p class="intro">${t(LIFE.intro)}</p>
+    ${cardsHtml(LIFE.items)}
+  </div>`;
 }
 
 /* ---------- view switcher (top of page) ---------- */
@@ -677,7 +702,7 @@ function render() {
   syncHead();
   document.documentElement.dataset.view = view;
   document.querySelector('.skip').textContent = t(UI.skip);
-  renderBar(); renderModes(); renderHero(); renderRoute(); renderWork(); renderInfra(); renderSide(); renderArcade(); renderFun(); renderSkills(); renderContact(); renderAsk();
+  renderBar(); renderModes(); renderHero(); renderAbout(); renderRoute(); renderWork(); renderInfra(); renderSide(); renderArcade(); renderFun(); renderSkills(); renderLife(); renderContact(); renderAsk();
   observe();
 }
 const HEAD = {

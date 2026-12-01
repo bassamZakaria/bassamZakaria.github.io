@@ -548,6 +548,20 @@ footer { padding: 36px 0 110px; color: var(--muted); font-size: 14px; }
 .fun-now { font-weight: 700; color: var(--ok); font-size: 14px; margin-top: 4px; }
 .fun-outro { margin: 22px 0 0; color: var(--muted); max-width: 72ch; }
 [data-view="game"] .fun-idea, [data-view="game"] .fun-used { border-width: 2px; border-radius: 6px; }
+/* about me */
+#about { padding-top: 40px; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 18px; }
+.about-text p { margin: 0 0 14px; font-size: 18px; line-height: 1.65; max-width: 66ch; }
+.about-text p:first-child { font-size: 20px; }
+.about-facts { background: var(--surface); border: 1px solid var(--line); border-inline-start: 4px solid var(--signal); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+.about-facts h3 { margin: 0 0 10px; font-size: 16px; }
+.about-facts dl { margin: 0 0 14px; display: grid; gap: 10px; }
+.about-facts dt { font-size: 12.5px; font-family: var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.about-facts dd { margin: 2px 0 0; font-size: 15px; }
+.about-facts .ctas { display: flex; flex-wrap: wrap; gap: 8px; }
+[data-view="game"] .about-facts { border-width: 2px; border-radius: 6px; }
+[data-view="engineer"] .about-text p:first-child::before { content: "> "; color: var(--muted); font-family: var(--mono); }
+@media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } .about-text p { font-size: 16.5px; } .about-text p:first-child { font-size: 18px; } }
 [data-view="engineer"] .fun-idea h3::before { content: "## "; color: var(--muted); font-family: var(--mono); font-size: 13px; }
 @media (max-width: 560px) { .fun-ideas { grid-template-columns: 1fr 1fr; gap: 10px; } .fun-idea { padding: 14px; } .fun-idea p { font-size: 13.5px; } .fun-intro { font-size: 16.5px; } }
 

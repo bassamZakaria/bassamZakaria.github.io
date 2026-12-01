@@ -499,6 +499,46 @@ const HIRE_LINKS = [
   { href: '/real-estate-software-engineer/', label: { en: 'Real-estate software', ar: 'برمجيات العقارات' } },
 ];
 
+// "About me": the personal intro under the hero (every view).
+const ABOUT = {
+  h: { en: 'Hi, I’m Bassam 👋', ar: 'أهلاً، أنا بسام 👋' },
+  hEng: { en: 'README.md', ar: 'README.md' },
+  hGame: { en: 'Player profile', ar: 'ملف اللاعب' },
+  paras: [
+    { en: 'I’m a senior software engineer from Alexandria, living in Cairo. For 9+ years I’ve turned real-world problems into products people use every day: the systems that moved Hollywood films and series to cinemas and streamers, a concert platform that ~60,000 fans joined live, and a real-estate platform that runs three developer brands from one codebase.', ar: 'أنا مهندس برمجيات أول من الإسكندرية، وأعيش في القاهرة. منذ أكثر من 9 سنوات أحوّل مشكلات حقيقية إلى منتجات يستخدمها الناس كل يوم: أنظمة نقلت أفلام ومسلسلات هوليوود إلى دور السينما ومنصات البث، ومنصة حفلات انضم إليها نحو 60 ألف معجب مباشرة، ومنصة عقارية تخدم ثلاث علامات من قاعدة كود واحدة.' },
+    { en: 'I’m happiest where people and code meet. I like sitting with a client to understand what they actually need, shaping it into work a squad can build, and then building the hard parts myself. My deepest roots are in the front-end (React, Next.js, React Native), and I’m just as at home in NestJS, Spring Boot and AWS.', ar: 'أكون في أفضل حالاتي حيث يلتقي الناس بالكود. أحب أن أجلس مع العميل لأفهم ما يحتاجه فعلاً، ثم أحوّله إلى عمل يستطيع الفريق بناءه، ثم أبني الأجزاء الصعبة بنفسي. جذوري الأعمق في الواجهات (React وNext.js وReact Native)، وأعمل بالراحة نفسها في NestJS وSpring Boot وAWS.' },
+    { en: 'Lately I’ve been rethinking how teams ship with AI agents: I built Flow, which became the base of Minly’s internal SDLC platform, and Mezan, an ERP built with Claude Code agents. And I’m a big believer in gamification. That’s why this page has a game mode.', ar: 'مؤخراً أعيد التفكير في طريقة إطلاق الفرق للمنتجات مع وكلاء الذكاء الاصطناعي: بنيت Flow الذي أصبح أساس منصة إدارة دورة التطوير الداخلية في Minly، وميزان، نظام ERP بُني بوكلاء Claude Code. وأنا مؤمن كبير بالتلعيب، ولهذا في هذه الصفحة وضع للعبة.' },
+  ],
+  factsH: { en: 'Quick facts', ar: 'معلومات سريعة' },
+  facts: [
+    { icon: '📍', k: { en: 'Based in', ar: 'أقيم في' }, v: { en: 'Cairo, Egypt (from Alexandria)', ar: 'القاهرة، مصر (من الإسكندرية)' } },
+    { icon: '🧭', k: { en: 'Experience', ar: 'الخبرة' }, v: { en: '9+ years, since 2017', ar: 'أكثر من 9 سنوات، منذ 2017' } },
+    { icon: '🗣️', k: { en: 'Languages', ar: 'اللغات' }, v: { en: 'Arabic (native), English (fluent)', ar: 'العربية (الأم)، الإنجليزية (بطلاقة)' } },
+    { icon: '✈️', k: { en: 'Open to', ar: 'متاح لـ' }, v: { en: 'Remote or relocation · EU Blue Card eligible · part-time & freelance too', ar: 'العمل عن بُعد أو الانتقال · مؤهل للبطاقة الزرقاء الأوروبية · ودوام جزئي وعمل مستقل أيضاً' } },
+  ],
+  howH: { en: 'How I work', ar: 'كيف أعمل' },
+  how: [
+    { icon: '🗣️', h: { en: 'Start with the people', ar: 'أبدأ بالناس' }, p: { en: 'I talk to the client and the people who’ll use it before I write code, so we build the right thing first.', ar: 'أتحدث مع العميل ومع من سيستخدم المنتج قبل أن أكتب الكود، حتى نبني الشيء الصحيح من البداية.' } },
+    { icon: '🧱', h: { en: 'Build for the next one', ar: 'أبني لما سيأتي' }, p: { en: 'Architecture that lets the next brand, client or feature land without a rewrite. Olympus serves 3 brands from one codebase.', ar: 'بنية تسمح للعلامة أو العميل أو الميزة التالية بالانضمام دون إعادة كتابة. Olympus يخدم 3 علامات من قاعدة كود واحدة.' } },
+    { icon: '✅', h: { en: 'Quality is a team habit', ar: 'الجودة عادة الفريق' }, p: { en: 'Contract tests, Storybook and honest code reviews, owned by the whole squad, not one gatekeeper.', ar: 'اختبارات العقود وStorybook ومراجعات كود صادقة، يملكها الفريق كله لا شخص واحد.' } },
+    { icon: '🌱', h: { en: 'Grow the people around me', ar: 'أساعد من حولي على النمو' }, p: { en: '1:1s, mentoring and internships. I led one of Minly’s internship programs, and it ended in a hire.', ar: 'اجتماعات فردية وإرشاد وبرامج تدريب. قدت أحد برامج التدريب في Minly، وانتهى بتوظيف أحد المتدربين.' } },
+  ],
+};
+
+// "Off the clock": hobbies (every view).
+const LIFE = {
+  h: { en: 'Off the clock', ar: 'بعيداً عن العمل' },
+  hEng: { en: '~/.hobbies', ar: '~/.hobbies' },
+  hGame: { en: 'Side stats', ar: 'إحصاءات جانبية' },
+  intro: { en: 'When the laptop closes, this is where you’ll find me.', ar: 'حين يُغلق اللابتوب، هنا ستجدني.' },
+  items: [
+    { icon: '⚽', h: { en: 'Football', ar: 'كرة القدم' }, p: { en: 'My favourite way to switch off. Happy to talk about last night’s match.', ar: 'طريقتي المفضلة للابتعاد عن العمل. يسعدني الحديث عن مباراة الأمس.' } },
+    { icon: '🎮', h: { en: 'PlayStation', ar: 'بلايستيشن' }, p: { en: 'Simple, old-school fun: quick online matches and story games with a clear path. Grind-heavy games? I’ll pass.', ar: 'متعة بسيطة على الطريقة القديمة: مباريات سريعة أونلاين وألعاب قصصية بمسار واضح. ألعاب الطحن الطويل؟ لا، شكراً.' } },
+    { icon: '📺', h: { en: 'Shows & anime', ar: 'المسلسلات والأنمي' }, p: { en: 'Detective stories are my weak spot: Detective Conan (I keep my own watch guide) and Sherlock, plus Hunter x Hunter and Sakamoto Days.', ar: 'القصص البوليسية نقطة ضعفي: المحقق كونان (ولدي دليل مشاهدة خاص بي) وشيرلوك، إلى جانب Hunter x Hunter وSakamoto Days.' } },
+    { icon: '🎯', h: { en: 'Turning things into games', ar: 'تحويل الأشياء إلى ألعاب' }, p: { en: 'Habits, learning, even this website. If it can have levels, I’ll probably add them.', ar: 'العادات والتعلّم، وحتى هذا الموقع. إذا كان يمكن أن تكون له مستويات، فغالباً سأضيفها.' } },
+  ],
+};
+
 // "Why I love gamification": shown in every view.
 const GAMIFY = {
   h: { en: 'Why I love gamification', ar: 'لماذا أحب التلعيب' },
@@ -534,6 +574,8 @@ const QA = [
   { target: 'p-moderation', q: { en: 'Have you shipped AI features?', ar: 'هل أطلقت ميزات ذكاء اصطناعي؟' }, a: { en: 'Yes. I was part of the team that built real-time chat moderation with OpenAI GPT and an Arabic/English model, with admins in the loop. I also built Flow, a project tool AI agents connect to.', ar: 'نعم، كنت ضمن الفريق الذي بنى الإشراف الفوري على المحادثات بـ OpenAI GPT ونموذج عربي/إنجليزي، والقرار للمشرفين. وبنيت أيضاً Flow، أداة إدارة مشاريع يتصل بها وكلاء الذكاء الاصطناعي.' } },
   { target: 'infra', q: { en: 'Do you do DevOps?', ar: 'هل تعمل في DevOps؟' }, a: { en: 'Yes. I built Mezan’s AWS setup end to end in Terraform, with OIDC deploys from GitHub Actions, and I work inside the Olympus delivery pipeline every day. The Infrastructure section has the diagrams and says which parts are mine.', ar: 'نعم. بنيت بنية ميزان على AWS بالكامل بـ Terraform مع نشر عبر OIDC من GitHub Actions، وأعمل يومياً داخل خط نشر Olympus. قسم البنية التحتية فيه المخططات ويوضح ما هو من عملي.' } },
   { target: 'skills', q: { en: 'Front-end or back-end?', ar: 'واجهات أم خلفية؟' }, a: { en: 'Both, deepest on the front-end: React, Next.js and React Native. On the back-end, NestJS and Spring Boot with PostgreSQL, DynamoDB, Redis and RabbitMQ, on AWS.', ar: 'الاثنان، والأعمق في الواجهات: React وNext.js وReact Native. وفي الخلفية NestJS وSpring Boot مع PostgreSQL وDynamoDB وRedis وRabbitMQ على AWS.' } },
+  { target: 'about', q: { en: 'Who are you, in a nutshell?', ar: 'من أنت باختصار؟' }, a: { en: 'A senior engineer from Alexandria, living in Cairo, who likes sitting with clients, shaping the work and then building the hard parts. Deepest on the front-end, comfortable across the stack.', ar: 'مهندس أول من الإسكندرية يعيش في القاهرة، يحب الجلوس مع العملاء وتشكيل العمل ثم بناء الأجزاء الصعبة بنفسه. الأعمق في الواجهات، ومرتاح في كل طبقات النظام.' } },
+  { target: 'life', q: { en: 'What do you do outside work?', ar: 'ماذا تفعل خارج العمل؟' }, a: { en: 'Football, PlayStation and detective shows or anime: Detective Conan is a favourite. And I turn almost anything into a game.', ar: 'كرة القدم والبلايستيشن والمسلسلات البوليسية والأنمي، والمحقق كونان من المفضلين. وأحوّل كل شيء تقريباً إلى لعبة.' } },
   { target: 'contact', q: { en: 'How do I reach you?', ar: 'كيف أتواصل معك؟' }, a: { en: `Email is fastest: ${EMAIL}. I’m on LinkedIn too, and both CVs are in the contact section.`, ar: `البريد الإلكتروني هو الأسرع: ${EMAIL}. وأنا على LinkedIn أيضاً، والسيرتان الذاتيتان في قسم التواصل.` } },
 ];
 

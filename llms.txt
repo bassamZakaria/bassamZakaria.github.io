@@ -10,6 +10,10 @@
 - [GitHub](https://github.com/bassamZakaria)
 - Email: bassam.s.zakaria@gmail.com
 
+## About
+- From Alexandria, lives in Cairo. Arabic (native), English (fluent). Likes working directly with clients, shaping the work, then building the hard parts. Big believer in gamification, especially for learning.
+- Off the clock: football, PlayStation, detective shows and anime.
+
 ## Skill pages
 - [React & Next.js](https://bassamzakaria.github.io/react-nextjs-developer/)
 - [Node.js & NestJS](https://bassamzakaria.github.io/nodejs-nestjs-developer/)
