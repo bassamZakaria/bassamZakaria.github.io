@@ -160,6 +160,7 @@ const COMPANIES = [
         role: { en: 'Delivered the web front-end', ar: 'سلّمت واجهة الويب' },
         points: [
           { en: 'Delivered the web front-end that about 60,000 fans used to watch live.', ar: 'سلّمت واجهة الويب التي تابع من خلالها نحو 60 ألف معجب العرض مباشرة.' },
+          { en: 'Set up the live broadcast of our first online concert in multiple cinemas across Saudi Arabia, so fans could watch it on the big screen.', ar: 'جهّزت البث المباشر لأول حفلة أونلاين لنا في عدة دور سينما في السعودية، ليشاهدها الجمهور على الشاشة الكبيرة.' },
         ],
         stack: 'Web front-end · real-time',
         videos: [{ id: 'dzO1g6EixRA', title: { en: 'Minly Live: bringing the front row to you', ar: 'Minly Live: الصف الأول يأتي إليك' } }],
