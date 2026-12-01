@@ -8,7 +8,7 @@ const UI = {
   photoAlt: { en: 'Photo of Bassam Zakaria', ar: 'صورة بسام زكريا' },
   playVideo: { en: 'Play video', ar: 'تشغيل الفيديو' },
   name: { en: 'Bassam Zakaria', ar: 'بسام زكريا' },
-  role: { en: 'Senior Software Engineer & Squad Lead', ar: 'مهندس برمجيات أول وقائد فريق' },
+  role: { en: 'Senior Software Engineer & Squad Lead · Full-Stack Developer (Frontend & Backend)', ar: 'مهندس برمجيات أول وقائد فريق · مطوّر Full-Stack (واجهات وخلفية)' },
   seekingK: { en: 'Looking for', ar: 'أبحث عن' },
   seeking: { en: 'Senior, Staff or Lead engineering roles, including Product Engineer and Forward Deployed Engineer.', ar: 'أدوار هندسية بمستوى Senior أو Staff أو قيادية، ومنها Product Engineer وForward Deployed Engineer.' },
   pitch: { en: 'I build web and mobile products and lead the teams that ship them. 9+ years, from the systems behind Hollywood’s localization to a real-estate platform that runs three developer brands from one codebase. Today I lead a squad at Minly.', ar: 'أبني منتجات الويب والموبايل وأقود الفرق التي تطلقها. أكثر من 9 سنوات، من الأنظمة التي تدير ترجمة أعمال هوليوود إلى منصة عقارية تخدم ثلاث علامات من قاعدة كود واحدة. أقود اليوم فريقاً في Minly.' },

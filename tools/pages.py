@@ -43,7 +43,7 @@ PAGES = [
             ("MyAmesto (Crossworkers, Norwegian client)", "As the team’s only front-end engineer, owned the React and Material UI front-end of a microservices platform for employee–customer communication, tested with Jest, React Testing Library and Cypress, and also built Spring Boot back-end features, in a Scrum team across Egypt and Norway.", "React · Material UI · Jest · Cypress"),
             ("Operation Manager (Pixelogic Media)", "Built the React front-end of the system that ran the whole media lifecycle for a Hollywood localization company, used every day by project managers and translators.", "React · Ant Design · Jest"),
         ],
-        "stack": ["React", "Next.js (App Router)", "TypeScript", "JavaScript", "Redux", "React Query", "Material UI", "Ant Design", "Storybook", "Jest", "React Testing Library", "Cypress", "Playwright", "SEO", "Lighthouse", "Arabic / RTL", "Nx monorepo"],
+        "stack": ["React", "Next.js (App Router)", "TypeScript", "JavaScript", "Redux", "React Query", "Material UI", "Ant Design", "Storybook", "Jest", "React Testing Library", "Cypress", "Playwright", "SEO", "Lighthouse", "Arabic/RTL", "Nx monorepo"],
         "related": ["nodejs-nestjs-developer", "react-native-mobile-developer", "real-estate-software-engineer"],
     },
     {
@@ -91,7 +91,7 @@ PAGES = [
             ("Notifications module (Minly)", "Push, SMS and email for the platform’s apps, automated or sent by an admin, targeted by role and relationship.", "Firebase · AWS · NestJS"),
             ("Wayfin (side project)", "A hotel booking demo: Next.js web app, Expo mobile app for iOS and Android and a back office in one Turborepo, Arabic-first with English.", "Expo · React Native · Next.js · Turborepo"),
         ],
-        "stack": ["React Native", "Expo", "Native iOS", "Native Android", "Kotlin", "Java", "TypeScript", "Firebase", "Push notifications", "Arabic / RTL"],
+        "stack": ["React Native", "Expo", "Native iOS", "Native Android", "Kotlin", "Java", "TypeScript", "Firebase", "Push notifications", "Arabic/RTL"],
         "related": ["react-nextjs-developer", "nodejs-nestjs-developer", "real-estate-software-engineer"],
     },
     {
@@ -123,8 +123,8 @@ PAGES = [
         "nav": "ERP & business software",
         "title": "ERP & Business Software Developer",
         "h1": "ERP & business software developer",
-        "desc": "Bassam Zakaria builds business software: Mezan, an Arabic-first accounting ERP sold to CYAG; Flow, which replaced Jira; admin panels, CMS and Salesforce CRM.",
-        "lead": "I’m Bassam Zakaria, a senior engineer who likes building the software businesses run on. I built Mezan, an Arabic-first accounting and ERP system that was sold to CYAG, and Flow, the tool that became the base of Minly’s SDLC platform and replaced Jira and ClickUp.",
+        "desc": "Bassam Zakaria builds business software: Mezan, an Arabic-first accounting ERP sold to CYAG; Flow, the base of the SDLC platform that replaced Jira; admin panels, CMS and Salesforce CRM.",
+        "lead": "I’m Bassam Zakaria, a senior engineer who likes building the software businesses run on. I built Mezan, an Arabic-first accounting and ERP system that was sold to CYAG, and Flow, the tool that became the base of Minly’s SDLC platform, which replaced Jira and ClickUp.",
         "what": [
             "ERP and accounting systems for small businesses, online and offline.",
             "Internal tools: project and delivery tracking, operations systems, admin panels.",
@@ -163,7 +163,7 @@ PAGES = [
             ("ORA Developers residents app (Minly)", "Mobile-squad member on the React Native app for gate entry, guests and payments; mentored the engineer who cut its startup from 10 seconds to under 1 second.", "React Native"),
             ("Nawy Shares (Minly, sister company)", "Helped build Egypt’s first fractional real-estate investment app, mainly the CMS and back-end.", "CMS · back-end"),
         ],
-        "stack": ["Proptech", "White-label / multi-tenant", "Next.js", "NestJS", "Nx monorepo", "Salesforce CRM", "React Native", "Headless CMS", "AWS", "Arabic / RTL"],
+        "stack": ["Proptech", "White-label / multi-tenant", "Next.js", "NestJS", "Nx monorepo", "Salesforce CRM", "React Native", "Headless CMS", "AWS", "Arabic/RTL"],
         "related": ["react-nextjs-developer", "erp-business-software-developer", "react-native-mobile-developer"],
     },
 ]
