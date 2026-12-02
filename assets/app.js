@@ -4,7 +4,7 @@ const Theme = Object.freeze({ LIGHT: 'light', DARK: 'dark' });
 
 const UI = {
   skip: { en: 'Skip to work', ar: 'انتقل إلى الخبرة' },
-  kicker: { en: 'Cairo · Remote · Anywhere', ar: 'القاهرة · عن بُعد · أي مكان' },
+  kicker: { en: 'Cairo · On-site · Remote · Relocation', ar: 'القاهرة · حضوري · عن بُعد · انتقال' },
   photoAlt: { en: 'Photo of Bassam Zakaria', ar: 'صورة بسام زكريا' },
   playVideo: { en: 'Play video', ar: 'تشغيل الفيديو' },
   name: { en: 'Bassam Zakaria', ar: 'بسام زكريا' },
@@ -25,6 +25,7 @@ const UI = {
   nav: { about: { en: 'About', ar: 'عنّي' }, route: { en: 'Career', ar: 'المسيرة' }, work: { en: 'Work', ar: 'الخبرة' }, infra: { en: 'Infra', ar: 'البنية التحتية' }, side: { en: 'Side projects', ar: 'مشاريع جانبية' }, skills: { en: 'Skills', ar: 'المهارات' }, contact: { en: 'Contact', ar: 'تواصل' } },
   navEng: { about: { en: 'README', ar: 'README' }, route: { en: 'Pipeline', ar: 'خط الإنتاج' }, work: { en: 'Pull requests', ar: 'طلبات الدمج' }, infra: { en: 'infra/', ar: 'infra/' }, side: { en: 'Repos', ar: 'المستودعات' }, skills: { en: 'package.json', ar: 'package.json' }, contact: { en: 'Merge', ar: 'الدمج' } },
   email: { en: 'Email me', ar: 'راسلني' },
+  book: { en: 'Book a call', ar: 'احجز مكالمة' },
   cv: { en: 'Download CV', ar: 'تحميل السيرة الذاتية' },
   cvShort: { en: 'CV (1 page)', ar: 'السيرة الذاتية (صفحة)' },
   cvLong: { en: 'Detailed CV (2 pages)', ar: 'السيرة المفصّلة (صفحتان)' },
@@ -32,7 +33,7 @@ const UI = {
   tracking: { en: 'Tracking no.', ar: 'رقم التتبع' },
   from: { en: 'From', ar: 'من' }, fromV: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
   now: { en: 'Currently at', ar: 'حالياً في' }, nowV: { en: 'Minly, leading a squad', ar: 'Minly، أقود فريقاً' },
-  to: { en: 'Can ship to', ar: 'يمكن الشحن إلى' }, toV: { en: 'Full-time, remote or with relocation (Gulf, EU, beyond). Part-time and freelance too. EU Blue Card eligible.', ar: 'دوام كامل، عن بُعد أو مع الانتقال (الخليج وأوروبا وغيرهما). ودوام جزئي وعمل مستقل أيضاً. مؤهل للبطاقة الزرقاء الأوروبية.' },
+  to: { en: 'Can ship to', ar: 'يمكن الشحن إلى' }, toV: { en: 'Full-time: on-site or hybrid in Cairo or Alexandria, remote, or with relocation (Gulf, EU, beyond). Part-time and freelance too. EU Blue Card eligible.', ar: 'دوام كامل: حضوري أو هجين في القاهرة أو الإسكندرية، أو عن بُعد، أو مع الانتقال (الخليج وأوروبا وغيرهما). ودوام جزئي وعمل مستقل أيضاً. مؤهل للبطاقة الزرقاء الأوروبية.' },
   status: { en: 'Status', ar: 'الحالة' }, statusV: { en: 'Open to the next stop', ar: 'متاح للمحطة التالية' },
   routeH: { en: 'Career, tracked', ar: 'المسار المهني' },
   routeIntro: { en: 'Every stop on the route so far. Tap one to jump to it.', ar: 'كل المحطات حتى الآن. اضغط على أي محطة للانتقال إليها.' },
@@ -215,7 +216,7 @@ function renderModes() {
 
 /* ---------- hero ---------- */
 const cvBtns = () => `<a class="btn" href="${CV_SHORT}" download>${t(UI.cvShort)}</a><a class="btn" href="${CV_LONG}" download>${t(UI.cvLong)}</a>`;
-const contactBtns = () => `<a class="btn primary" href="mailto:${EMAIL}">${t(UI.email)}</a><a class="btn" ${ext(LINKEDIN)}>LinkedIn</a><a class="btn" ${ext(GITHUB)}>GitHub</a>`;
+const contactBtns = () => `<a class="btn primary" href="mailto:${EMAIL}">${t(UI.email)}</a><a class="btn" ${ext(BOOK)}>📅 ${t(UI.book)}</a><a class="btn" ${ext(LINKEDIN)}>LinkedIn</a><a class="btn" ${ext(GITHUB)}>GitHub</a>`;
 
 function renderHero() {
   if (isGame()) return gameHero();
@@ -262,7 +263,7 @@ function typeTerminal() {
     ...top,
     '<span class="p">$</span> cat status.json',
     '{ <span class="k">"at"</span>: <span class="s">"Minly"</span>, <span class="k">"based"</span>: <span class="s">"Cairo"</span>,',
-    '  <span class="k">"open_to"</span>: [<span class="s">"full-time"</span>, <span class="s">"remote"</span>, <span class="s">"relocation"</span>, <span class="s">"freelance"</span>] }',
+    '  <span class="k">"open_to"</span>: [<span class="s">"full-time"</span>, <span class="s">"on-site"</span>, <span class="s">"hybrid"</span>, <span class="s">"remote"</span>, <span class="s">"relocation"</span>, <span class="s">"freelance"</span>] }',
     '<span class="p">$</span> npm run hire',
     '<span class="m">&gt; waiting for a reviewer…</span> <span class="c">(that’s you)</span>',
   ];
@@ -592,7 +593,7 @@ function renderSkills() {
 ${groups}
   },
   <span class="k">"devDependencies"</span>: { <span class="k">"coffee"</span>: <span class="s">"*"</span>, <span class="k">"code-review"</span>: <span class="s">"^always"</span> },
-  <span class="k">"scripts"</span>: { <span class="k">"hire"</span>: <span class="s">"mailto:${EMAIL}"</span> }  <span class="c">// npm run hire</span>
+  <span class="k">"scripts"</span>: { <span class="k">"hire"</span>: <span class="s">"mailto:${EMAIL}"</span>, <span class="k">"call"</span>: <span class="s">"<a ${ext(BOOK)}>book-a-call</a>"</span> }  <span class="c">// npm run hire</span>
 }</pre></div>`;
     return;
   }
@@ -708,7 +709,7 @@ function render() {
   observe();
 }
 const HEAD = {
-  en: { url: 'https://bassamzakaria.github.io/', title: 'Bassam Zakaria · Senior React & Node.js Engineer, Squad Lead', desc: 'Bassam Zakaria, senior React, Next.js and Node.js engineer and squad lead in Cairo. 9+ years in web, mobile, media software and ERP. Open to remote roles.' },
+  en: { url: 'https://bassamzakaria.github.io/', title: 'Bassam Zakaria · Senior React & Node.js Engineer, Squad Lead', desc: 'Bassam Zakaria, senior React, Next.js and Node.js engineer and squad lead in Cairo. 9+ years in web, mobile, media software and ERP. Open to on-site, hybrid and remote roles.' },
   ar: { url: 'https://bassamzakaria.github.io/?lang=ar', title: 'بسام زكريا · مهندس برمجيات أول وقائد فريق', desc: 'بسام زكريا، مهندس برمجيات أول وقائد فريق في القاهرة، بخبرة تزيد على 9 سنوات في بناء منتجات الويب والموبايل باستخدام React وNext.js وReact Native وNestJS.' },
 };
 function syncHead() {

@@ -7,7 +7,7 @@ const GUI = {
   lvNote: { en: 'one level per year shipping', ar: 'مستوى لكل سنة من الإطلاق' },
   guild: { en: 'Guild', ar: 'النقابة' }, guildV: { en: 'Minly', ar: 'Minly' },
   base: { en: 'Home base', ar: 'المقر' }, baseV: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
-  party: { en: 'Can join', ar: 'يمكنه الانضمام' }, partyV: { en: 'Full-time parties, remote or with relocation anywhere; part-time and freelance too', ar: 'فرق بدوام كامل، عن بُعد أو مع الانتقال إلى أي مكان؛ ودوام جزئي وعمل مستقل أيضاً' },
+  party: { en: 'Can join', ar: 'يمكنه الانضمام' }, partyV: { en: 'Full-time parties: on-site or hybrid in Cairo or Alexandria, remote, or with relocation anywhere; part-time and freelance too', ar: 'فرق بدوام كامل: حضوري أو هجين في القاهرة أو الإسكندرية، أو عن بُعد، أو مع الانتقال إلى أي مكان؛ ودوام جزئي وعمل مستقل أيضاً' },
   start: { en: 'Press start', ar: 'ابدأ اللعب' },
   howH: { en: 'How to play', ar: 'طريقة اللعب' },
   how: [
@@ -638,9 +638,9 @@ function gameContact() {
     <div class="dialog" id="dialog" role="status"></div>
     <div class="moves" id="moves"></div>
     <div class="reward" id="reward" hidden><p class="win pix">${t(GUI.win)}</p><p class="pix small-t">${t(GUI.reward)}</p>
-      <div class="ctas"><a class="btn primary" href="mailto:${EMAIL}?subject=${encodeURIComponent('You joined our party')}">${t(UI.email)}</a><a class="btn" ${ext(LINKEDIN)}>LinkedIn</a>${cvBtns()}</div>
+      <div class="ctas"><a class="btn primary" href="mailto:${EMAIL}?subject=${encodeURIComponent('You joined our party')}">${t(UI.email)}</a><a class="btn" ${ext(BOOK)}>📅 ${t(UI.book)}</a><a class="btn" ${ext(LINKEDIN)}>LinkedIn</a>${cvBtns()}</div>
       <button type="button" class="linkbtn" id="rematch">${t(GUI.rematch)}</button></div>
-    <div class="ctas boss-ctas" id="boss-ctas"><a class="btn" ${ext(LINKEDIN)}>LinkedIn</a>${cvBtns()}</div>
+    <div class="ctas boss-ctas" id="boss-ctas"><a class="btn" ${ext(BOOK)}>📅 ${t(UI.book)}</a><a class="btn" ${ext(LINKEDIN)}>LinkedIn</a>${cvBtns()}</div>
   </div></div>`;
   $('foot').innerHTML = footHtml();
   $('rematch').onclick = startBoss;

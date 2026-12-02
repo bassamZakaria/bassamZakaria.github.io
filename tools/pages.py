@@ -13,10 +13,11 @@ NAME = "Bassam Zakaria"
 EMAIL = "bassam.s.zakaria@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/bassam-zakaria/"
 GITHUB = "https://github.com/bassamZakaria"
+BOOK = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0KbgCmhS23nVbWoXCxjUWutqM0_YLkzr9qhXyjVs4w3CFemJfVA07TCEot_Qf8X48JgtIyS05R"
 CV = "/cv/Bassam_Zakaria.pdf"
 UPDATED = "2026-11-30"
 OPEN_TO = ("Open to full-time Senior, Staff and Lead roles, including Product Engineer and "
-           "Forward Deployed Engineer roles, remote or with relocation "
+           "Forward Deployed Engineer roles: on-site or hybrid in Cairo or Alexandria, remote, or with relocation "
            "(Gulf, EU and beyond), plus part-time and freelance work. Based in Cairo, Egypt. "
            "EU Blue Card eligible.")
 
@@ -26,7 +27,7 @@ PAGES = [
         "nav": "React & Next.js",
         "title": "Senior React & Next.js Developer",
         "h1": "Senior React & Next.js developer",
-        "desc": "Bassam Zakaria, senior React and Next.js developer and squad lead: a white-label Next.js platform for 3 brands, Arabic/RTL, SEO. Cairo, open to remote.",
+        "desc": "Bassam Zakaria, senior React and Next.js developer and squad lead: a white-label Next.js platform for 3 brands, Arabic/RTL, SEO. Cairo, open to on-site and remote.",
         "lead": "I’m Bassam Zakaria, a senior front-end and full-stack engineer with 9+ years of building web and mobile products, and React since 2017. Today I lead a squad building a white-label Next.js platform that serves three real-estate brands from one codebase, in Arabic and English.",
         "what": [
             "Next.js (App Router) and React front-ends that are fast, accessible to search engines and easy to theme per brand.",
@@ -51,7 +52,7 @@ PAGES = [
         "nav": "Node.js & NestJS",
         "title": "Senior Node.js & NestJS Developer",
         "h1": "Senior Node.js & NestJS developer",
-        "desc": "Bassam Zakaria, senior Node.js, NestJS and TypeScript developer: shared back-ends, Salesforce CRM integration, AWS Lambda, Redis, notifications. Open to remote.",
+        "desc": "Bassam Zakaria, senior Node.js, NestJS and TypeScript developer: shared back-ends, Salesforce CRM integration, AWS Lambda, Redis, notifications. Open to on-site and remote.",
         "lead": "I’m Bassam Zakaria, a senior full-stack engineer who builds back-ends in Node.js, NestJS and TypeScript on AWS. I work on a shared NestJS back-end that serves three client brands, own its notifications module end to end, and earlier built Java/Spring Boot systems for the media industry.",
         "what": [
             "NestJS and Node.js APIs in TypeScript, designed for several clients on one shared back-end.",
@@ -76,7 +77,7 @@ PAGES = [
         "nav": "React Native & mobile",
         "title": "React Native & Mobile Developer",
         "h1": "React Native & mobile developer",
-        "desc": "Bassam Zakaria, mobile developer: React Native, native iOS and Android (Java, Kotlin), Expo, Firebase. Minly’s apps have 100K+ Android installs. Open to remote.",
+        "desc": "Bassam Zakaria, mobile developer: React Native, native iOS and Android (Java, Kotlin), Expo, Firebase. Minly’s apps have 100K+ Android installs. Open to on-site and remote.",
         "lead": "I’m Bassam Zakaria, a senior engineer who works across web and mobile. I work on Minly’s native iOS and Android apps (100K+ Android installs), am part of the mobile squad behind a React Native residents app, and build Expo apps in my side projects.",
         "what": [
             "React Native and Expo apps for iOS and Android, sharing logic with the web.",
@@ -258,6 +259,7 @@ def render(page):
   <p class="open"><b>Available:</b> {e(OPEN_TO)}</p>
   <div class="ctas">
     <a class="btn primary" href="mailto:{EMAIL}">Email me</a>
+    <a class="btn" href="{BOOK}" rel="noopener">Book a call</a>
     <a class="btn" href="{CV}">Download CV (PDF)</a>
     <a class="btn" href="{LINKEDIN}" rel="noopener">LinkedIn</a>
     <a class="btn" href="{GITHUB}" rel="noopener">GitHub</a>
