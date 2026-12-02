@@ -1,4 +1,5 @@
-// Google Analytics 4: counts visits and when they happen. No ads, no ad signals.
+// Google Analytics 4: counts visits, when they happen, where they came from and whether they look human.
+// No ads, no ad signals, nothing that identifies a person.
 // Visitors in the EU, EEA, UK and Switzerland are asked first (a small bar); nobody else sees a bar.
 // Open the site once with ?me=1 in a browser to stop counting your own visits there (?me=0 undoes it).
 (function () {
@@ -22,8 +23,47 @@
   gtag('consent', 'default', Object.assign({ analytics_storage: 'granted' }, NO_ADS));
   if (choice) gtag('consent', 'update', { analytics_storage: choice === 'yes' ? 'granted' : 'denied' });
   gtag('set', 'allow_google_signals', false);
+
+  // Where the visit came from, in plain words: cv, linkedin, github, google, ai, email, other site or direct.
+  // CV and profile links carry ?utm_source=...; otherwise the referring site decides. (Browsers never
+  // expose a visitor's other tabs or history; the referring page is all a site can see.)
+  var src = (/[?&]utm_source=([^&#]+)/.exec(q) || [])[1];
+  var ref = '';
+  try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) { /* ignore */ }
+  if (ref === location.hostname) ref = '';
+  var cameFrom = src ? decodeURIComponent(src).toLowerCase()
+    : /(^|\.)(linkedin\.com|lnkd\.in)$/.test(ref) ? 'linkedin'
+    : /(^|\.)github\.(com|io)$/.test(ref) ? 'github'
+    : /(^|\.)(google|bing|duckduckgo|yahoo|yandex|ecosia)\./.test(ref) ? 'search'
+    : /(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google|copilot\.microsoft|you\.com|deepseek|grok)/.test(ref) ? 'ai'
+    : /(mail\.google|outlook\.|mail\.yahoo|proton\.me)/.test(ref) ? 'email'
+    : ref ? ref : 'direct';
+
+  // Who it looks like. Known crawlers and AI fetchers name themselves; automated browsers often set
+  // navigator.webdriver. Everyone else starts as "unverified" and becomes "human" on a real interaction.
+  // An AI agent driving a normal browser can still look human: this is a best guess, not proof.
+  var ua = navigator.userAgent || '';
+  var visitor = /ChatGPT|GPTBot|OAI-SearchBot|Claude|anthropic|Perplexity|Google-Extended|Gemini|Bytespider|CCBot|Amazonbot|Applebot|cohere|YouBot|Diffbot|meta-externalagent/i.test(ua) ? 'ai_agent'
+    : /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|lighthouse|pagespeed|gtmetrix|python|curl|wget|httpclient|axios|node-fetch|go-http|java\//i.test(ua) ? 'bot'
+    : (navigator.webdriver || /HeadlessChrome|PhantomJS|Puppeteer|Playwright/i.test(ua) || (navigator.languages && navigator.languages.length === 0)) ? 'automated'
+    : 'unverified';
+
+  gtag('set', { came_from: cameFrom, visitor_type: visitor });
   gtag('js', new Date());
-  gtag('config', ID);
+  gtag('config', ID, { page_location: location.href });
+
+  if (visitor === 'unverified') {
+    var t0 = Date.now(), done = false;
+    var onUse = function (e) {
+      // Browsers fire a still pointermove when the page changes under a resting cursor; real moves have movement.
+      if (done || !e.isTrusted || (e.type === 'pointermove' && !e.movementX && !e.movementY)) return;
+      done = true;
+      ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (k) { removeEventListener(k, onUse, true); });
+      gtag('set', { visitor_type: 'human' });
+      gtag('event', 'human_check', { visitor_type: 'human', via: e.type, seconds_to_act: Math.round((Date.now() - t0) / 1000) });
+    };
+    ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (k) { addEventListener(k, onUse, { capture: true, passive: true }); });
+  }
 
   var s = document.createElement('script');
   s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;

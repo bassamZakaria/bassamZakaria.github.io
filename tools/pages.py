@@ -239,7 +239,7 @@ def render(page):
 <script type="application/ld+json">
 {json.dumps(ld(page), ensure_ascii=False, indent=1)}
 </script>
-<script src="../assets/analytics.js?v=1" defer></script>
+<script src="../assets/analytics.js?v=2" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap">

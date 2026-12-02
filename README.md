@@ -55,4 +55,4 @@ C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 ## Analytics
 
-Google Analytics 4 (`assets/analytics.js`, ID `G-HV3TK151Q0`, reports in Egypt time) counts visits, CV downloads, outbound and email clicks, and arcade plays. No ads or Google signals. Visitors in the EU, EEA, UK and Switzerland see a small Accept/Decline bar and are only counted if they accept. Open any page once with `?me=1` to stop counting your own visits in that browser (`?me=0` undoes it).
+Google Analytics 4 (`assets/analytics.js`, ID `G-HV3TK151Q0`, reports in Egypt time) counts visits, CV downloads, outbound and email clicks, and arcade plays. No ads or Google signals. Visitors in the EU, EEA, UK and Switzerland see a small Accept/Decline bar and are only counted if they accept. Each visit also records `came_from` (cv, linkedin, github, search, ai, email, another site or direct; CV PDFs and the GitHub profile tag their links with `utm_source`) and `visitor_type` (ai_agent, bot, automated, unverified, or human after a real mouse, touch or key interaction). Open any page once with `?me=1` to stop counting your own visits in that browser (`?me=0` undoes it).
