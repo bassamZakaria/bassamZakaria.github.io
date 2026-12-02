@@ -468,6 +468,7 @@ function startMini(m) {
   const cab = $('cab-' + m.id);
   sfx('level');
   active = m.run(cab, (score, won) => finishMini(m, cab, score, won));
+  window.gtag?.('event', 'arcade_play', { game: m.id });
   cab.classList.add('running');
   cab.querySelector('[data-pad] button')?.focus({ preventScroll: true });
 }
@@ -701,5 +702,6 @@ function bossWin() {
   $('dialog').innerHTML = `<b class="pix good">${t(GUI.bossDown)}</b>`;
   $('moves').hidden = true; $('boss-ctas').hidden = true; $('reward').hidden = false;
   sfx('win'); confetti();
+  window.gtag?.('event', 'boss_beaten');
   grantBonus('x:boss');
 }

@@ -52,3 +52,7 @@ C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 "$C" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$PWD/Bassam_Zakaria.pdf" "file://$PWD/short.html"
 "$C" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$PWD/Bassam_Zakaria_Detailed.pdf" "file://$PWD/long.html"
 ```
+
+## Analytics
+
+Google Analytics 4 (`assets/analytics.js`, ID `G-HV3TK151Q0`, reports in Egypt time) counts visits, CV downloads, outbound and email clicks, and arcade plays. No ads or Google signals. Visitors in the EU, EEA, UK and Switzerland see a small Accept/Decline bar and are only counted if they accept. Open any page once with `?me=1` to stop counting your own visits in that browser (`?me=0` undoes it).

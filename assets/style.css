@@ -690,3 +690,10 @@ kbd { font-family: var(--mono); font-size: 11px; border: 1px solid currentColor;
 .moves[hidden], .reward[hidden], .boss-ctas[hidden] { display: none !important; }
 @media (max-width: 560px) { .pad { display: grid; grid-template-columns: 1fr 1fr; } .pad .move { padding: 10px 8px; font-size: 14px; } .pad kbd { display: none; } .screen { height: 320px; } }
 @media (hover: none) { kbd { display: none; } }
+
+/* analytics consent bar (European visitors only) */
+.consent-bar { position: fixed; inset-inline: 12px; bottom: 12px; z-index: 100; max-width: 640px; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 10px 14px; border-radius: 10px; background: var(--surface, #fff); color: var(--ink, #111); border: 1px solid var(--line, #ccc); box-shadow: 0 6px 24px rgba(0,0,0,.18); font-size: 13.5px; }
+.consent-bar p { margin: 0; flex: 1 1 240px; }
+.consent-bar div { display: flex; gap: 8px; }
+.consent-bar button { font: inherit; cursor: pointer; white-space: nowrap; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line, #ccc); background: transparent; color: inherit; }
+.consent-bar button[data-c="yes"] { background: var(--ink, #111); color: var(--paper, #fff); border-color: var(--ink, #111); }
