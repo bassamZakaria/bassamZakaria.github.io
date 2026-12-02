@@ -15,6 +15,7 @@ Static files, no framework and no build step. English and Arabic (`?lang=ar`), a
 - `assets/data.js`: all content. Edit here.
 - `assets/app.js`: rendering, the recruiter and engineer views, animations and the "Ask me about my work" panel.
 - `assets/game.js`: the game view.
+- `assets/analytics.js`: visit analytics (see [Analytics](#analytics-how-i-measure-this-site)).
 - `assets/style.css`: styles for all three views, in light and dark themes.
 
 ## Skill pages
@@ -53,6 +54,39 @@ C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 "$C" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$PWD/Bassam_Zakaria_Detailed.pdf" "file://$PWD/long.html"
 ```
 
-## Analytics
+## Analytics: how I measure this site
 
-Google Analytics 4 (`assets/analytics.js`, ID `G-HV3TK151Q0`, reports in Egypt time) counts visits, CV downloads, outbound and email clicks, and arcade plays. No ads or Google signals. Visitors in the EU, EEA, UK and Switzerland see a small Accept/Decline bar and are only counted if they accept. Each visit also records `came_from` (cv, linkedin, github, search, ai, email, another site or direct; CV PDFs and the GitHub profile tag their links with `utm_source`) and `visitor_type` (ai_agent, bot, automated, unverified, or human after a real mouse, touch or key interaction). Open any page once with `?me=1` to stop counting your own visits in that browser (`?me=0` undoes it).
+I treat this portfolio like any product I ship: if I can't see how people use it, I can't make it better. So it's measured, with the same care I'd want from a site I visit.
+
+**What I want to know**
+
+- **Is anyone visiting, and when?** Visits per day and hour, reported in Cairo time.
+- **Where did they come from?** Every visit gets a `came_from` value: `cv`, `linkedin`, `github`, `search`, `ai` (ChatGPT, Perplexity, Claude, Gemini and similar), `email`, another site's name, or `direct`.
+- **Which source leads to real interest?** Page views alone don't tell me much, so I also track the actions that matter: CV downloads, email clicks, LinkedIn and GitHub clicks, arcade plays and beating the final boss. That shows which source sends people who actually engage.
+- **Was it a person, a bot or an AI agent?** Every visit gets a `visitor_type` value (below).
+
+**How sources are attributed**
+
+Links I control carry a `utm_source` tag, so their visits are labelled even when the browser hides where they came from: the portfolio link in both CV PDFs (`utm_source=cv`, campaign `cv-short` or `cv-detailed`) and every link on my GitHub profile (`utm_source=github`). For a job application I can send a link of its own, like `?utm_source=company-name`, and see when someone from that application opens it. Everything else falls back to the referring site.
+
+**How human, bot or AI agent is decided**
+
+1. Crawlers and AI tools that name themselves (GPTBot, ChatGPT, Claude, Perplexity and others) become `ai_agent`; other bots and scripts become `bot`.
+2. Browsers that show signs of remote control (`navigator.webdriver`, headless browsers) become `automated`.
+3. Everyone else starts as `unverified` and becomes `human` on their first real interaction: an actual pointer movement, a tap, a key press or a mouse-wheel scroll. A `human_check` event records how many seconds that took. Browsers also fire a pointer event when the page changes under a resting cursor; it has no movement, so it doesn't count.
+
+**Privacy by design**
+
+- No ads, no Google signals, no advertising storage: ad consent is denied for everyone.
+- Visitors in the EU, EEA, UK and Switzerland aren't counted by default. A small Accept/Decline bar (in Arabic on the Arabic page) asks first, and the choice is remembered.
+- Nothing identifies a person: no names, emails, fingerprinting or IP-to-company lookups. A website can't see a visitor's other tabs or history, and I don't try to work around that.
+- My own visits don't count: opening any page once with `?me=1` turns tracking off in that browser (`?me=0` turns it back on).
+
+**Known limits**
+
+- An AI agent driving a normal browser can look like a person, so `human` means "behaved like a person", not proof.
+- Crawlers that don't run JavaScript (Googlebot, GPTBot) never reach Analytics. Google's crawling shows up in Search Console instead. GitHub Pages keeps no server logs; a custom domain behind a CDN would add those.
+
+**Setup**
+
+`assets/analytics.js` loads Google Analytics 4 (ID `G-HV3TK151Q0`, reporting in Egypt time) on the home page and the skill pages. Events: `page_view`, `file_download` (CV PDFs), `click` (outbound links), `email_click`, `human_check`, `arcade_play` and `boss_beaten`. `came_from` and `visitor_type` are registered as custom dimensions, so any report can be split by them.
