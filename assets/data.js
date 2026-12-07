@@ -445,6 +445,18 @@ const SIDE = [
     stack: 'Expo · React Native · TypeScript · Kotlin · Swift · SQLite · Vitest · Maestro',
   },
   {
+    id: 'unitfinder', repo: 'unitfinder', sha: 'f4st4p1', cats: [Cat.WEB, Cat.BACK],
+    commit: 'feat(unitfinder): Python API, React UI, one contract',
+    name: { en: 'UnitFinder', ar: 'UnitFinder' },
+    tagline: { en: 'Real-estate unit search in one monorepo: a Python (FastAPI) API and a React + TypeScript web app, where buyers filter units and register interest. Arabic and English, with right-to-left layout.', ar: 'بحث عن الوحدات العقارية في مستودع واحد: واجهة برمجية بـ Python (FastAPI) وتطبيق ويب بـ React وTypeScript، يفلتر فيه المشترون الوحدات ويسجلون اهتمامهم. بالعربية والإنجليزية، مع واجهة من اليمين لليسار.' },
+    points: [
+      { en: 'The web app’s types are generated from the API’s OpenAPI schema, so a breaking API change fails the build instead of production; CI checks both stay in sync.', ar: 'أنواع البيانات في تطبيق الويب مولّدة من مخطط OpenAPI للواجهة البرمجية، فأي تغيير يكسر التوافق يوقف البناء بدل أن يصل للمستخدمين، ويتحقق CI من تطابقهما.' },
+      { en: 'Register-interest is idempotent: a double-submit returns the original lead instead of a duplicate, backed by a unique constraint so it holds under concurrent requests.', ar: 'تسجيل الاهتمام آمن من التكرار: الإرسال المزدوج يعيد الطلب الأصلي بدل إنشاء نسخة ثانية، مدعوماً بقيد تفرّد في قاعدة البيانات يصمد أمام الطلبات المتزامنة.' },
+      { en: 'Tested with pytest and Vitest + Testing Library; ruff, tsc and the build run in GitHub Actions on every push.', ar: 'مختبر بـ pytest وVitest مع Testing Library، ويُشغّل GitHub Actions أدوات ruff وtsc والبناء مع كل دفع.' },
+    ],
+    stack: 'Python · FastAPI · SQLAlchemy · Pydantic · React · TypeScript · Vite · TanStack Query · pytest · Vitest',
+  },
+  {
     id: 'skills', repo: 'agent-skills', sha: '5k1ll50', cats: [Cat.AI, Cat.WEB],
     commit: 'feat(skills): teach the agents to open the browser',
     name: { en: 'Agent Skills', ar: 'Agent Skills' },
@@ -496,7 +508,7 @@ const SIDE = [
 const SKILLS = [
   { group: { en: 'Front-end', ar: 'الواجهات' }, items: ['React', 'Next.js (App Router)', 'TypeScript', 'Material UI', 'Redux', 'React Query', 'Storybook', 'Arabic/RTL', 'SEO', 'AngularJS'] },
   { group: { en: 'Mobile', ar: 'الموبايل' }, items: ['React Native', 'Expo', 'Native iOS', 'Native Android', 'Swift', 'Kotlin', 'Java', 'Firebase'] },
-  { group: { en: 'Back-end', ar: 'الخلفية' }, items: ['Node.js', 'NestJS', 'Spring Boot', 'REST', 'WebSockets', 'PostgreSQL', 'DynamoDB', 'MongoDB', 'Redis', 'RabbitMQ', 'Salesforce CRM integration'] },
+  { group: { en: 'Back-end', ar: 'الخلفية' }, items: ['Node.js', 'NestJS', 'Python (FastAPI)', 'Spring Boot', 'REST', 'WebSockets', 'PostgreSQL', 'DynamoDB', 'MongoDB', 'Redis', 'RabbitMQ', 'Salesforce CRM integration'] },
   { group: { en: 'Cloud & DevOps', ar: 'السحابة وDevOps' }, items: ['AWS Lambda', 'ECS', 'SQS', 'Cognito', 'S3', 'CloudFront', 'Docker', 'Terraform', 'GitHub Actions'] },
   { group: { en: 'Architecture & testing', ar: 'البنية والاختبار' }, items: ['System design', 'White-label / multi-tenant', 'Nx monorepo', 'Headless CMS', 'Server-driven UI', 'Pact', 'Jest', 'Cypress', 'Playwright'] },
   { group: { en: 'AI', ar: 'الذكاء الاصطناعي' }, items: ['OpenAI API', 'Arabic/English LLMs', 'Human in the loop', 'Claude Code', 'MCP', 'AI agents'] },
@@ -586,7 +598,7 @@ const QA = [
   { target: 'co-pixelogic', q: { en: 'Have you worked with big clients?', ar: 'هل عملت مع عملاء كبار؟' }, a: { en: 'Yes. At Pixelogic I built Operation Manager, which ran localization and dubbing for Netflix, Disney, Sony Pictures, Amazon and Apple, plus digital-cinema tools for Sony and Disney and Blu-ray tools for FOX, Disney, Sony and Warner Bros.', ar: 'نعم. في Pixelogic بنيت Operation Manager الذي أدار الترجمة والدبلجة لـ Netflix وDisney وSony Pictures وAmazon وApple، إلى جانب أدوات السينما الرقمية لـ Sony وDisney وأدوات Blu-ray لـ FOX وDisney وSony وWarner Bros.' } },
   { target: 'p-moderation', q: { en: 'Have you shipped AI features?', ar: 'هل أطلقت ميزات ذكاء اصطناعي؟' }, a: { en: 'Yes. I was part of the team that built real-time chat moderation with OpenAI GPT and an Arabic/English model, with admins in the loop. I also built Flow, a project tool AI agents connect to.', ar: 'نعم، كنت ضمن الفريق الذي بنى الإشراف الفوري على المحادثات بـ OpenAI GPT ونموذج عربي/إنجليزي، والقرار للمشرفين. وبنيت أيضاً Flow، أداة إدارة مشاريع يتصل بها وكلاء الذكاء الاصطناعي.' } },
   { target: 'infra', q: { en: 'Do you do DevOps?', ar: 'هل تعمل في DevOps؟' }, a: { en: 'Yes. I built Mezan’s AWS setup end to end in Terraform, with OIDC deploys from GitHub Actions, and I work inside the Olympus delivery pipeline every day. The Infrastructure section has the diagrams and says which parts are mine.', ar: 'نعم. بنيت بنية ميزان على AWS بالكامل بـ Terraform مع نشر عبر OIDC من GitHub Actions، وأعمل يومياً داخل خط نشر Olympus. قسم البنية التحتية فيه المخططات ويوضح ما هو من عملي.' } },
-  { target: 'skills', q: { en: 'Front-end or back-end?', ar: 'واجهات أم خلفية؟' }, a: { en: 'Both, deepest on the front-end: React, Next.js and React Native. On the back-end, NestJS and Spring Boot with PostgreSQL, DynamoDB, Redis and RabbitMQ, on AWS.', ar: 'الاثنان، والأعمق في الواجهات: React وNext.js وReact Native. وفي الخلفية NestJS وSpring Boot مع PostgreSQL وDynamoDB وRedis وRabbitMQ على AWS.' } },
+  { target: 'skills', q: { en: 'Front-end or back-end?', ar: 'واجهات أم خلفية؟' }, a: { en: 'Both, deepest on the front-end: React, Next.js and React Native. On the back-end, NestJS, Python (FastAPI) and Spring Boot with PostgreSQL, DynamoDB, Redis and RabbitMQ, on AWS.', ar: 'الاثنان، والأعمق في الواجهات: React وNext.js وReact Native. وفي الخلفية NestJS وPython (FastAPI) وSpring Boot مع PostgreSQL وDynamoDB وRedis وRabbitMQ على AWS.' } },
   { target: 'about', q: { en: 'Who are you, in a nutshell?', ar: 'من أنت باختصار؟' }, a: { en: 'A senior engineer from Alexandria, living in Cairo. What I love most is getting to know a client’s or team’s real problem and fixing their workflow from the product side. Deepest on the front-end, comfortable across the stack.', ar: 'مهندس أول من الإسكندرية يعيش في القاهرة. أكثر ما أحبه أن أفهم المشكلة الحقيقية لعميل أو فريق وأحسّن سير عمله من منظور المنتج. الأعمق في الواجهات، ومرتاح في كل طبقات النظام.' } },
   { target: 'life', q: { en: 'What do you do outside work?', ar: 'ماذا تفعل خارج العمل؟' }, a: { en: 'Football, PlayStation and detective shows or anime: Detective Conan is a favorite. And I turn almost anything into a game.', ar: 'كرة القدم والبلايستيشن والمسلسلات البوليسية والأنمي، والمحقق كونان من المفضلين. وأحوّل كل شيء تقريباً إلى لعبة.' } },
   { target: 'contact', q: { en: 'How do I reach you?', ar: 'كيف أتواصل معك؟' }, a: { en: `Email is fastest: ${EMAIL}. You can also book a call straight into my calendar from the contact section, where both CVs are too. I’m on LinkedIn as well.`, ar: `البريد الإلكتروني هو الأسرع: ${EMAIL}. ويمكنك أيضاً حجز مكالمة مباشرة في تقويمي من قسم التواصل، وفيه السيرتان الذاتيتان. وأنا على LinkedIn أيضاً.` } },
