@@ -148,6 +148,9 @@ const footHtml = () => `<div class="wrap"><nav class="hire" aria-label="${t(UI.h
 
 /* ---------- why gamification (all views) ---------- */
 function renderFun() {
+  $('fun').hidden = !isGame();
+  if (!isGame()) { $('fun').innerHTML = ''; return; }
+  $('hero').after($('fun'));
   const h = isGame() ? GAMIFY.hGame : isEng() ? GAMIFY.hEng : GAMIFY.h;
   const used = GAMIFY.used.map(u => {
     const action = u.view
@@ -280,7 +283,7 @@ function typeTerminal() {
 
 /* ---------- route / pipeline ---------- */
 function routeStops() {
-  const past = [...COMPANIES].reverse().map(c => ({ id: c.id, kind: c.kind, name: c.org, when: c.when, label: isEng() ? UI.stage[c.id] : c.stop }));
+  const past = [...COMPANIES].reverse().map(c => ({ id: c.id, kind: c.kind, name: c.org, role: c.role, when: c.when, label: isEng() ? UI.stage[c.id] : c.stop }));
   return [...past, { id: 'next', kind: 'next', name: UI.nextName, when: UI.nextWhen, label: isEng() ? UI.stage.next : UI.nextStop }];
 }
 function nodeIcon(s) {
@@ -298,7 +301,7 @@ function renderRoute() {
       ${isEng() ? '' : `<span class="truck" id="truck">${TRUCK}</span>`}
       ${stops.map((s, i) => `<button type="button" class="stop ${s.kind === 'school' ? 'done' : s.kind}" data-i="${i}" data-go="${s.id === 'next' ? 'contact' : 'co-' + s.id}">
         <span class="node" aria-hidden="true">${nodeIcon(s)}</span>
-        <span class="st">${t(s.label)}</span><span class="sn">${t(s.name)}</span><span class="sw">${t(s.when)}</span>
+        <span class="st">${t(s.label)}</span><span class="sn">${t(s.name)}</span>${s.role ? `<span class="srole">${t(s.role)}</span>` : ''}<span class="sw">${t(s.when)}</span>
       </button>`).join('')}
     </div></div>`;
   $('track').querySelectorAll('.stop').forEach(b => b.onclick = () => { moveTruck(+b.dataset.i); jump(b.dataset.go); });
@@ -356,20 +359,19 @@ function flowDiagram() {
 function cardRecruiter(p, c) {
   const code = p.private ? `<span class="private">${t(UI.private)}</span>` : '';
   const extra = c && c.featured && !c.featured.includes(p.id) ? ' data-extra' : '';
-  const flat = !p.videos && !p.flow && p.points.length <= 1;
   const body = `${videoList(p.videos)}
       ${p.flow ? flowDiagram() : ''}
-      ${p.points.length ? (flat ? `<p class="point">${t(p.points[0])}</p>` : `<ul>${p.points.map(x => `<li>${t(x)}</li>`).join('')}</ul>`) : ''}
+      ${p.points.length ? `<ul>${p.points.map(x => `<li>${t(x)}</li>`).join('')}</ul>` : ''}
       <p class="stack">${p.stack}</p>
       <div class="links">${linkList(p.links)}${code}</div>`;
-  return `<div class="card rv${p.flow ? ' wide' : ''}" id="p-${p.id}" data-cats="${p.cats.join(' ')}"${extra}>
+  return `<div class="card rv${p.flow ? ' wide' : ''}${p.highlight ? ' hl' : ''}" id="p-${p.id}" data-cats="${p.cats.join(' ')}"${extra}>
     <div class="top">
       <span class="impact">${t(p.impact)}</span>
       <${c && c.groups ? 'h5' : 'h4'}>${t(p.name)}</${c && c.groups ? 'h5' : 'h4'}>
       <p class="tag">${t(p.tagline)}</p>
       <p class="myrole">${t(p.role)}</p>
     </div>
-    ${flat ? `<div class="body flat">${body}</div>` : `<details><summary>${t(UI.details)}</summary><div class="body">${body}</div></details>`}
+    <details><summary>${t(UI.details)}</summary><div class="body">${body}</div></details>
   </div>`;
 }
 
@@ -482,8 +484,17 @@ function renderWork() {
 }
 
 /* ---------- side projects ---------- */
-const groupedList = (groups, items, list, hTag) => groups.map(g => ({ g, items: items.filter(p => p.group === g.id) })).filter(x => x.items.length)
-  .map(({ g, items }) => `<div class="pgroup"><${hTag} class="pg-h${isGame() ? ' pix' : ''}">${t(g.title)}</${hTag}><p class="pg-intro">${t(g.intro)}</p>${list(items)}</div>`).join('');
+const groupedList = (groups, items, list, hTag) => {
+  const sub = hTag === 'h3' ? 'h4' : 'h5';
+  const block = (g, tag) => `<div class="pgroup"><${tag} class="pg-h${isGame() ? ' pix' : ''}">${t(g.title)}</${tag}><p class="pg-intro">${t(g.intro)}</p>${list(items.filter(p => p.group === g.id))}</div>`;
+  const used = groups.filter(g => items.some(p => p.group === g.id));
+  return used.map((g, i) => {
+    if (!g.part) return block(g, hTag);
+    if (used[i - 1]?.part === g.part) return '';
+    const kids = used.filter(x => x.part === g.part).map(x => block(x, sub)).join('');
+    return `<div class="pgroup ppart"><${hTag} class="pg-h${isGame() ? ' pix' : ''}">${t(g.part.title)}</${hTag}><p class="pg-intro">${t(g.part.intro)}</p>${kids}</div>`;
+  }).join('');
+};
 const sideGroups = list => groupedList(SIDE_GROUPS, SIDE, list, 'h3');
 const projectList = (c, list) => c.groups ? groupedList(c.groups, c.projects, list, 'h4') : list(c.projects);
 function renderSide() {

@@ -3,6 +3,7 @@
 const Cat = Object.freeze({ WEB: 'web', MOBILE: 'mobile', BACK: 'back', AI: 'ai', LEAD: 'lead' });
 const Kind = Object.freeze({ NOW: 'now', DONE: 'done', SCHOOL: 'school' });
 const WorkGroup = Object.freeze({ PRODUCTS: 'products', SAAS: 'saas', SISTER: 'sister', TEAM: 'team' });
+const SOFTWARE_HOUSE = { title: { en: 'Software house', ar: 'خدمات البرمجيات' }, intro: { en: 'Minly also builds and runs software for other businesses.', ar: 'تبني Minly أيضاً برمجيات لشركات أخرى وتديرها.' } };
 
 const EMAIL = 'bassam.s.zakaria@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/bassam-zakaria/';
@@ -31,17 +32,18 @@ const STATS = [
 const COMPANIES = [
   {
     id: 'minly', kind: Kind.NOW, pr: 2021,
+    featured: ['apps', 'live', 'olympus', 'ora', 'nawy', 'kenzz', 'flow', 'agents'],
     groups: [
       { id: WorkGroup.PRODUCTS, title: { en: 'Minly products', ar: 'منتجات Minly' }, intro: { en: 'The apps and features fans and stars use every day.', ar: 'التطبيقات والميزات التي يستخدمها المعجبون والنجوم يومياً.' } },
-      { id: WorkGroup.SAAS, title: { en: 'Software house: SaaS platform', ar: 'خدمات البرمجيات: منصة SaaS' }, intro: { en: 'Olympus, the white-label real-estate platform Minly builds and runs for property developers.', ar: 'Olympus، المنصة العقارية متعددة العلامات التي تبنيها Minly وتديرها لشركات التطوير العقاري.' } },
-      { id: WorkGroup.SISTER, title: { en: 'Software house: sister companies', ar: 'خدمات البرمجيات: الشركات الشقيقة' }, intro: { en: 'Work for companies in the same group.', ar: 'أعمال لشركات ضمن المجموعة نفسها.' } },
+      { id: WorkGroup.SAAS, part: SOFTWARE_HOUSE, title: { en: 'SaaS platform', ar: 'منصة SaaS' }, intro: { en: 'Olympus, the white-label real-estate platform Minly builds and runs for property developers.', ar: 'Olympus، المنصة العقارية متعددة العلامات التي تبنيها Minly وتديرها لشركات التطوير العقاري.' } },
+      { id: WorkGroup.SISTER, part: SOFTWARE_HOUSE, title: { en: 'Sister companies', ar: 'الشركات الشقيقة' }, intro: { en: 'Work for companies in the same group.', ar: 'أعمال لشركات ضمن المجموعة نفسها.' } },
       { id: WorkGroup.TEAM, title: { en: 'Engineering & leadership', ar: 'الهندسة والقيادة' }, intro: { en: 'How the team builds, and the people I help grow.', ar: 'كيف يبني الفريق، والأشخاص الذين أساعدهم على النمو.' } },
     ],
     org: { en: 'Minly', ar: 'Minly' },
     role: { en: 'Senior Software Engineer & Squad Lead', ar: 'مهندس برمجيات أول وقائد فريق' },
     when: { en: 'Jun 2021 – present', ar: 'يونيو 2021 – الآن' },
     place: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
-    stop: { en: 'Current hub', ar: 'المحطة الحالية' },
+    stop: { en: 'Current job', ar: 'الوظيفة الحالية' },
     about: {
       en: 'Minly is an Egypt-based creator-economy platform, often described as the Middle East’s Cameo. Fans book a personalized video message from their favorite actor, singer or athlete, the star records it in a companion app, and the fan gets a video to keep and share. Minly raised a $3.6M seed round in 2021 and also builds products for its sister companies, including a white-label real-estate platform.',
       ar: 'Minly منصة مصرية في اقتصاد صنّاع المحتوى، وتُوصف غالباً بأنها Cameo الشرق الأوسط. يطلب المعجب رسالة فيديو مخصصة من ممثله أو مطربه أو لاعبه المفضل، فيسجلها النجم من تطبيق خاص به، ويحصل المعجب على فيديو يحتفظ به ويشاركه. جمعت Minly تمويلاً تأسيسياً بقيمة 3.6 مليون دولار في 2021، وتبني أيضاً منتجات لشركاتها الشقيقة، منها منصة عقارية متعددة العلامات.',
@@ -272,7 +274,7 @@ const COMPANIES = [
     role: { en: 'Senior Software Engineer', ar: 'مهندس برمجيات أول' },
     when: { en: 'Mar 2020 – Jun 2021', ar: 'مارس 2020 – يونيو 2021' },
     place: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
-    stop: { en: 'Delivered', ar: 'تم التسليم' },
+    stop: { en: 'Job', ar: 'وظيفة' },
     about: {
       en: 'Crossworkers is a Danish IT outsourcing company with a software delivery center in Cairo. It builds dedicated development teams for companies in Europe and the Gulf, so I worked as part of a client’s own team, across Egypt and Norway.',
       ar: 'Crossworkers شركة دنماركية للتعهيد التقني لديها مركز تطوير في القاهرة. تبني فرق تطوير مخصصة لشركات في أوروبا والخليج، فعملت ضمن فريق العميل نفسه بين مصر والنرويج.',
@@ -309,7 +311,7 @@ const COMPANIES = [
     role: { en: 'Software Engineer', ar: 'مهندس برمجيات' },
     when: { en: 'Jan 2017 – Mar 2020', ar: 'يناير 2017 – مارس 2020' },
     place: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
-    stop: { en: 'Picked up', ar: 'تم الاستلام' },
+    stop: { en: 'First job', ar: 'أول وظيفة' },
     about: {
       en: 'Pixelogic is a global localization and distribution company for the media and entertainment industry: subtitles, dubbing, digital cinema, Blu-ray and digital delivery. It is based in Culver City, California, with offices in London, Berlin, Cairo and Cape Town, and its clients include major Hollywood studios and streaming platforms. I was on the engineering team in Cairo that built the systems behind it.',
       ar: 'Pixelogic شركة عالمية للترجمة والتوزيع في صناعة الإعلام والترفيه: الترجمة النصية والدبلجة والسينما الرقمية وأقراص Blu-ray والتسليم الرقمي. مقرها كلفر سيتي في كاليفورنيا، ولها مكاتب في لندن وبرلين والقاهرة وكيب تاون، ومن عملائها كبرى استوديوهات هوليوود ومنصات البث. كنت ضمن فريق الهندسة في القاهرة الذي بنى الأنظمة التي تعمل بها.',
@@ -389,7 +391,7 @@ const COMPANIES = [
     role: { en: 'B.Sc. Computer Engineering', ar: 'بكالوريوس هندسة الحاسبات' },
     when: { en: '2011 – 2016', ar: '2011 – 2016' },
     place: { en: 'Alexandria, Egypt', ar: 'الإسكندرية، مصر' },
-    stop: { en: 'Packed', ar: 'تم التغليف' },
+    stop: { en: 'Education', ar: 'الدراسة' },
     about: {
       en: 'Arab Academy for Science, Technology & Maritime Transport. Alongside the degree I competed in programming contests and mentored newer students.',
       ar: 'الأكاديمية العربية للعلوم والتكنولوجيا والنقل البحري. إلى جانب الدراسة شاركت في مسابقات البرمجة وأرشدت الطلاب الجدد.',
@@ -399,11 +401,11 @@ const COMPANIES = [
     comments: [],
     projects: [
       {
-        id: 'valeo', cats: [Cat.WEB], sha: 'v4le016',
+        id: 'valeo', highlight: true, cats: [Cat.WEB], sha: 'v4le016',
         commit: 'feat(grad): turn factory training into a game',
         name: { en: 'Graduation project with Valeo Egypt', ar: 'مشروع التخرج مع Valeo مصر' },
         tagline: { en: 'Gamification of Progress-Controlled Systems for Industry Application: a third-person Unity 3D game, supervised by Valeo Egypt, where employees level up their skills.', ar: 'تحويل أنظمة متابعة التقدم في الصناعة إلى لعبة: لعبة ثلاثية الأبعاد بمنظور الشخص الثالث على Unity 3D، بإشراف Valeo مصر، يرفع فيها الموظفون مستوى مهاراتهم.' },
-        impact: { en: 'Grade: Excellent', ar: 'التقدير: امتياز' },
+        impact: { en: 'Gamification · Grade: Excellent', ar: 'التلعيب · التقدير: امتياز' },
         role: { en: 'Graduation project · 2015–2016', ar: 'مشروع التخرج · 2015–2016' },
         points: [
           { en: 'Questions are drawn at random from a question bank, and levels are built around problem-solving algorithms.', ar: 'الأسئلة تُختار عشوائياً من بنك أسئلة، والمستويات مبنية على خوارزميات حل المشكلات.' },
@@ -444,6 +446,17 @@ const SIDE = [
     ],
     stack: 'TypeScript · Electron · Hono · Drizzle · SQLite',
     live: 'https://mezan.cyag.net/',
+  },
+  {
+    id: 'flow-tool', group: SideGroup.SIDE, repo: 'flow', sha: 'f10w001', cats: [Cat.AI, Cat.WEB, Cat.BACK],
+    commit: 'feat(flow): every team gets its own lifecycle',
+    name: { en: 'Flow', ar: 'Flow' },
+    tagline: { en: 'Workflow-driven project management where each team defines its own lifecycle, with an MCP server so AI coding agents can pick up and update work directly.', ar: 'إدارة مشاريع قائمة على سير العمل، يحدد فيها كل فريق دورة عمله، مع خادم MCP يتيح لوكلاء الذكاء الاصطناعي استلام المهام وتحديثها مباشرة.' },
+    points: [
+      { en: 'Built alone; it became the base of Minly’s SDLC platform, which replaced Jira and ClickUp.', ar: 'بنيتها وحدي، وأصبحت أساس منصة إدارة التطوير في Minly التي حلّت محل Jira وClickUp.' },
+      { en: 'NestJS and Postgres API, React web app and an MCP server in one repo.', ar: 'واجهة NestJS وPostgres وتطبيق ويب React وخادم MCP في مستودع واحد.' },
+    ],
+    stack: 'TypeScript · NestJS · PostgreSQL · React · MCP',
   },
   {
     id: 'masareef', group: SideGroup.SIDE, repo: 'masareef', sha: 'm4s4r3f', cats: [Cat.MOBILE],
@@ -614,7 +627,7 @@ const GAMIFY = {
 
 // "Ask me about my work": target is the element id the page scrolls to.
 const QA = [
-  { target: 'fun', q: { en: 'Why is there a game mode?', ar: 'لماذا يوجد وضع اللعبة؟' }, a: { en: 'Because I love gamification. Clear goals, quick feedback and visible progress help with almost everything, learning most of all. My graduation project with Valeo Egypt was a game that helps employees level up their skills.', ar: 'لأنني أحب التلعيب. الأهداف الواضحة والتغذية الراجعة السريعة والتقدّم المرئي تساعد في كل شيء تقريباً، والتعلّم قبل كل شيء. كان مشروع تخرجي مع Valeo مصر لعبة تساعد الموظفين على رفع مستوى مهاراتهم.' } },
+  { target: 'p-valeo', q: { en: 'Why is there a game mode?', ar: 'لماذا يوجد وضع اللعبة؟' }, a: { en: 'Because I love gamification. Clear goals, quick feedback and visible progress help with almost everything, learning most of all. My graduation project with Valeo Egypt was a game that helps employees level up their skills.', ar: 'لأنني أحب التلعيب. الأهداف الواضحة والتغذية الراجعة السريعة والتقدّم المرئي تساعد في كل شيء تقريباً، والتعلّم قبل كل شيء. كان مشروع تخرجي مع Valeo مصر لعبة تساعد الموظفين على رفع مستوى مهاراتهم.' } },
   { target: 'co-minly', q: { en: 'What do you do now?', ar: 'ماذا تعمل حالياً؟' }, a: { en: 'I’m a senior engineer and squad lead at Minly. My squad is part of the team building Olympus, a white-label real-estate platform for three property developers in Egypt and Saudi Arabia, and I work directly with the clients.', ar: 'أعمل مهندساً أول وقائد فريق في Minly. فريقي جزء من الفريق الذي يبني Olympus، منصة عقارية متعددة العلامات لثلاث شركات تطوير في مصر والسعودية، وأعمل مباشرة مع العملاء.' } },
   { target: 'co-minly', q: { en: 'What is Minly?', ar: 'ما هي Minly؟' }, a: { en: 'Think Cameo for the Middle East: fans book personalized video messages from their favorite stars. Minly also builds products for its sister companies, like the real-estate platform where I lead the website squad.', ar: 'تخيّل Cameo للشرق الأوسط: يطلب المعجبون رسائل فيديو مخصصة من نجومهم المفضلين. وتبني Minly أيضاً منتجات لشركاتها الشقيقة، مثل المنصة العقارية التي أقود فريق المواقع فيها.' } },
   { target: 'contact', q: { en: 'What role are you looking for?', ar: 'ما الدور الذي تبحث عنه؟' }, a: { en: 'A full-time Senior, Staff or Lead role where I own architecture and delivery, including Product Engineer and Forward Deployed Engineer roles. On-site or hybrid in Cairo or Alexandria, remote, or with relocation (Gulf, EU and beyond; EU Blue Card eligible); part-time and freelance work too.', ar: 'دور بدوام كامل بمستوى Senior أو Staff أو قيادي أتولى فيه البنية والتسليم، ومنها أدوار Product Engineer وForward Deployed Engineer. حضوري أو هجين في القاهرة أو الإسكندرية، أو عن بُعد، أو مع الانتقال (الخليج وأوروبا وغيرهما؛ مؤهل للبطاقة الزرقاء الأوروبية)، ودوام جزئي وعمل مستقل أيضاً.' } },
