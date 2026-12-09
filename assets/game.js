@@ -402,7 +402,7 @@ function gameWork() {
 }
 function gameSide() {
   $('side').innerHTML = `<div class="wrap"><h2 class="pix">${t(GUI.sideH)}</h2><p class="intro">${t(GUI.sideIntro)}</p>
-    <div class="quests">${SIDE.map(p => questCard(p, false, 'h3')).join('')}</div></div>`;
+    ${sideGroups(items => `<div class="quests">${items.map(p => questCard(p, false)).join('')}</div>`)}</div>`;
   bindQuests($('side'));
 }
 

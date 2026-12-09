@@ -90,7 +90,7 @@ PAGES = [
             ("Minly apps: native iOS & Android", "The app fans use to find stars and book personalized videos, in Arabic and English, with the Android app in Java and Kotlin. 100K+ Android installs.", "iOS · Android · Java · Kotlin"),
             ("ORA Developers residents app (Minly)", "Member of the mobile squad behind the React Native app residents use for gate entry, guests and payments. I mentored the engineer who cut its startup time from 10 seconds to under 1 second.", "React Native · TypeScript"),
             ("Notifications module (Minly)", "Push, SMS and email for the platform’s apps, automated or sent by an admin, targeted by role and relationship.", "Firebase · AWS · NestJS"),
-            ("Wayfin (side project)", "A hotel booking demo: Next.js web app, Expo mobile app for iOS and Android and a back office in one Turborepo, Arabic-first with English.", "Expo · React Native · Next.js · Turborepo"),
+            ("Wayfin (showcase project)", "A hotel booking demo: Next.js web app, Expo mobile app for iOS and Android and a back office in one Turborepo, Arabic-first with English.", "Expo · React Native · Next.js · Turborepo"),
         ],
         "stack": ["React Native", "Expo", "Native iOS", "Native Android", "Kotlin", "Java", "TypeScript", "Firebase", "Push notifications", "Arabic/RTL"],
         "related": ["react-nextjs-developer", "nodejs-nestjs-developer", "real-estate-software-engineer"],

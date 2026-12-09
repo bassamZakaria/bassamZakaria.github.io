@@ -287,6 +287,11 @@ h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin: 0 0 8px; font-
 .yt-wrap figcaption { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
 .co-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 380px)); gap: 12px; margin-top: 14px; }
 
+/* side project groups */
+.side-group + .side-group { margin-top: 40px; }
+.side-h { margin: 0 0 4px; font-size: clamp(20px, 2.6vw, 26px); font-weight: 800; }
+.side-intro { color: var(--muted); margin: 0 0 16px; max-width: 68ch; }
+
 /* skills (recruiter) */
 .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 16px; }
 .skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }

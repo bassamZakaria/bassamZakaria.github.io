@@ -419,9 +419,16 @@ const COMPANIES = [
   },
 ];
 
+const SideGroup = Object.freeze({ SIDE: 'side', SHOWCASE: 'showcase', FUN: 'fun' });
+const SIDE_GROUPS = [
+  { id: SideGroup.SIDE, title: { en: 'Side projects', ar: 'مشاريع جانبية' }, intro: { en: 'Products I built and run outside work.', ar: 'منتجات بنيتها وأديرها خارج العمل.' } },
+  { id: SideGroup.SHOWCASE, title: { en: 'Showcase projects', ar: 'مشاريع للعرض' }, intro: { en: 'Demos built to show how I put a stack together.', ar: 'نماذج بنيتها لأعرض كيف أجمع التقنيات في منتج متكامل.' } },
+  { id: SideGroup.FUN, title: { en: 'Fun projects', ar: 'مشاريع للمتعة' }, intro: { en: 'Things I built because I wanted them to exist.', ar: 'أشياء بنيتها لأنني أردت أن تكون موجودة.' } },
+];
+
 const SIDE = [
   {
-    id: 'mezan', repo: 'mezan-erp', sha: 'm3z4n01', cats: [Cat.WEB, Cat.BACK, Cat.AI],
+    id: 'mezan', group: SideGroup.SIDE, repo: 'mezan-erp', sha: 'm3z4n01', cats: [Cat.WEB, Cat.BACK, Cat.AI],
     commit: 'feat(mezan): Arabic-first ERP, sold (yes, real money)',
     name: { en: 'Mezan ERP', ar: 'ميزان ERP' },
     tagline: { en: 'Arabic-first accounting and ERP for small Egyptian trading, retail and light-manufacturing businesses. Built with Claude Code agents for planning, coding, review and testing. Sold to CYAG, which uses it with its clients.', ar: 'نظام محاسبة وERP يضع العربية أولاً لشركات التجارة والتجزئة والتصنيع الخفيف الصغيرة في مصر. بُني بوكلاء Claude Code للتخطيط والبرمجة والمراجعة والاختبار، وبيع لشركة CYAG التي تستخدمه مع عملائها.' },
@@ -433,7 +440,7 @@ const SIDE = [
     live: 'https://mezan.cyag.net/',
   },
   {
-    id: 'masareef', repo: 'masareef', sha: 'm4s4r3f', cats: [Cat.MOBILE],
+    id: 'masareef', group: SideGroup.SIDE, repo: 'masareef', sha: 'm4s4r3f', cats: [Cat.MOBILE],
     commit: 'feat(masareef): your bank SMS, turned into a budget',
     name: { en: 'Masareef (مصاريف)', ar: 'مصاريف (Masareef)' },
     tagline: { en: 'An expense tracker for Egypt that reads your bank SMS alerts and turns them into a ledger, with budgets and spending insights. Arabic and English, fully offline: the app never sends your data anywhere.', ar: 'تطبيق لتتبّع المصاريف في مصر يقرأ رسائل البنك النصية ويحوّلها إلى دفتر حسابات مع ميزانيات وتحليلات للإنفاق. بالعربية والإنجليزية، ويعمل دون إنترنت بالكامل: لا يرسل بياناتك إلى أي مكان.' },
@@ -445,7 +452,7 @@ const SIDE = [
     stack: 'Expo · React Native · TypeScript · Kotlin · Swift · SQLite · Vitest · Maestro',
   },
   {
-    id: 'unitfinder', repo: 'unitfinder', sha: 'f4st4p1', cats: [Cat.WEB, Cat.BACK],
+    id: 'unitfinder', group: SideGroup.SHOWCASE, repo: 'unitfinder', sha: 'f4st4p1', cats: [Cat.WEB, Cat.BACK],
     commit: 'feat(unitfinder): Python API, React UI, one contract',
     name: { en: 'UnitFinder', ar: 'UnitFinder' },
     tagline: { en: 'Real-estate unit search in one monorepo: a Python (FastAPI) API and a React + TypeScript web app, where buyers filter units and register interest. Arabic and English, with right-to-left layout.', ar: 'بحث عن الوحدات العقارية في مستودع واحد: واجهة برمجية بـ Python (FastAPI) وتطبيق ويب بـ React وTypeScript، يفلتر فيه المشترون الوحدات ويسجلون اهتمامهم. بالعربية والإنجليزية، مع واجهة من اليمين لليسار.' },
@@ -457,7 +464,7 @@ const SIDE = [
     stack: 'Python · FastAPI · SQLAlchemy · Pydantic · React · TypeScript · Vite · TanStack Query · pytest · Vitest',
   },
   {
-    id: 'skills', repo: 'agent-skills', sha: '5k1ll50', cats: [Cat.AI, Cat.WEB],
+    id: 'skills', group: SideGroup.SIDE, repo: 'agent-skills', sha: '5k1ll50', cats: [Cat.AI, Cat.WEB],
     commit: 'feat(skills): teach the agents to open the browser',
     name: { en: 'Agent Skills', ar: 'Agent Skills' },
     tagline: { en: 'The Claude Code skills I use every day, written so they work in any project.', ar: 'مهارات Claude Code التي أستخدمها يومياً، مكتوبة لتعمل في أي مشروع.' },
@@ -469,7 +476,7 @@ const SIDE = [
     stack: 'Claude Code · SKILL.md · Playwright',
   },
   {
-    id: 'wayfin', repo: 'wayfin', sha: 'w4yf1n0', cats: [Cat.WEB, Cat.MOBILE],
+    id: 'wayfin', group: SideGroup.SHOWCASE, repo: 'wayfin', sha: 'w4yf1n0', cats: [Cat.WEB, Cat.MOBILE],
     commit: 'feat(wayfin): book hotels in Arabic, on web and phone',
     name: { en: 'Wayfin', ar: 'Wayfin' },
     tagline: { en: 'A member-price hotel booking demo: Next.js web app, Expo mobile app (iOS and Android) and a back office in one Turborepo, Arabic-first with English.', ar: 'تطبيق تجريبي لحجز الفنادق بأسعار الأعضاء: موقع Next.js وتطبيق Expo لـ iOS وأندرويد ولوحة إدارة في مستودع Turborepo واحد، بالعربية أولاً ثم الإنجليزية.' },
@@ -480,12 +487,40 @@ const SIDE = [
     stack: 'Next.js 16 · MUI 9 · Expo · RTK Query · Turborepo · Playwright',
   },
   {
-    id: 'auth', repo: 'nestjs-nextjs-auth', sha: 'a0th123', cats: [Cat.WEB, Cat.BACK],
+    id: 'auth', group: SideGroup.SHOWCASE, repo: 'nestjs-nextjs-auth', sha: 'a0th123', cats: [Cat.WEB, Cat.BACK],
     commit: 'feat(auth): HttpOnly cookies, because localStorage trusts everyone',
     name: { en: 'NestJS + Next.js auth', ar: 'مصادقة NestJS + Next.js' },
     tagline: { en: 'A sign-up and sign-in module: NestJS API, MongoDB and a Next.js front-end, with tokens in HttpOnly cookies.', ar: 'وحدة تسجيل ودخول: واجهة NestJS وMongoDB وواجهة Next.js، والرموز محفوظة في ملفات تعريف HttpOnly.' },
     points: [],
     stack: 'NestJS · MongoDB · Next.js',
+  },
+  {
+    id: 'zero', group: SideGroup.FUN, repo: 'zero-presence', sha: 'z3r0000', cats: [Cat.WEB],
+    commit: 'feat(zero-presence): un-like the internet, politely',
+    name: { en: 'Zero Presence', ar: 'Zero Presence' },
+    tagline: { en: 'A Chrome extension that removes your likes, reposts and comments on Instagram, TikTok, Facebook and X, while keeping anything on your own or your friends’ posts.', ar: 'إضافة لـ Chrome تحذف إعجاباتك ومشاركاتك وتعليقاتك على Instagram وTikTok وFacebook وX، مع الإبقاء على ما يخص منشوراتك ومنشورات أصدقائك.' },
+    points: [{ en: 'Scan first, review every item with its reason, then remove only what you ticked.', ar: 'يفحص أولاً، ثم تراجع كل عنصر وسببه، ثم يحذف ما اخترته فقط.' }],
+    stack: 'JavaScript · Chrome extension',
+  },
+  {
+    id: 'dusk', group: SideGroup.FUN, repo: 'dark-theme-extension', sha: 'd05k0ff', cats: [Cat.WEB], private: true,
+    commit: 'feat(dusk): dark mode for every site, minus the ugly',
+    name: { en: 'Dusk: dark theme', ar: 'Dusk: الوضع الداكن' },
+    tagline: { en: 'A Chrome extension that turns bright websites dark by recoloring their own styles instead of inverting the page, so blue buttons stay blue and images are never touched.', ar: 'إضافة لـ Chrome تجعل المواقع الفاتحة داكنة بإعادة تلوين أنماطها نفسها بدل قلب ألوان الصفحة، فيبقى الزر الأزرق أزرق ولا تُمس الصور أبداً.' },
+    points: [
+      { en: 'Detects sites that are already dark and leaves them alone; handles CSS variables, CSS-in-JS, shadow DOM and iframes, with no white flash on load.', ar: 'يكتشف المواقع الداكنة أصلاً ويتركها، ويتعامل مع متغيرات CSS وCSS-in-JS وShadow DOM والإطارات، دون وميض أبيض عند التحميل.' },
+      { en: 'Brightness, contrast and warmth sliders, per-site on/off, and no analytics or network requests of its own.', ar: 'منزلقات للسطوع والتباين والدفء، وتشغيل وإيقاف لكل موقع، بلا تحليلات ولا طلبات شبكة خاصة به.' },
+    ],
+    stack: 'TypeScript · Chrome extension',
+  },
+  {
+    id: 'portfolio-game', group: SideGroup.FUN, repo: 'bassamZakaria.github.io', sha: 'g4m3m0d', cats: [Cat.WEB],
+    commit: 'feat(portfolio): a CV you can play',
+    name: { en: 'This portfolio: game mode', ar: 'هذا الموقع: وضع اللعبة' },
+    tagline: { en: 'My career as a playable quest: a world map, quests that earn XP, achievements, a skill tree, two arcade mini-games and a final boss.', ar: 'مسيرتي كمغامرة قابلة للعب: خريطة عالم ومهام تمنح نقاط خبرة وإنجازات وشجرة مهارات ولعبتان صغيرتان وزعيم أخير.' },
+    points: [{ en: 'Plain HTML, CSS and JavaScript, no framework and no build step, in English and Arabic.', ar: 'HTML وCSS وJavaScript فقط، بلا إطار عمل ولا خطوة بناء، بالعربية والإنجليزية.' }],
+    stack: 'JavaScript · HTML · CSS',
+    live: 'https://bassamzakaria.github.io/?view=game',
   },
 ];
 

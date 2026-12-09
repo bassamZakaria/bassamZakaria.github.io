@@ -22,7 +22,7 @@ const UI = {
   menu: { en: 'Sections', ar: 'الأقسام' },
   modesH: { en: 'Three ways to read this page', ar: 'ثلاث طرق لقراءة هذه الصفحة' },
   viewIcons: { recruiter: '📦', engineer: '⌨️', game: '🎮' },
-  nav: { about: { en: 'About', ar: 'عنّي' }, route: { en: 'Career', ar: 'المسيرة' }, work: { en: 'Work', ar: 'الخبرة' }, side: { en: 'Side projects', ar: 'مشاريع جانبية' }, skills: { en: 'Skills', ar: 'المهارات' }, contact: { en: 'Contact', ar: 'تواصل' } },
+  nav: { about: { en: 'About', ar: 'عنّي' }, route: { en: 'Career', ar: 'المسيرة' }, work: { en: 'Work', ar: 'الخبرة' }, side: { en: 'Projects', ar: 'المشاريع' }, skills: { en: 'Skills', ar: 'المهارات' }, contact: { en: 'Contact', ar: 'تواصل' } },
   navEng: { about: { en: 'README', ar: 'README' }, route: { en: 'Pipeline', ar: 'خط الإنتاج' }, work: { en: 'Pull requests', ar: 'طلبات الدمج' }, side: { en: 'Repos', ar: 'المستودعات' }, skills: { en: 'package.json', ar: 'package.json' }, contact: { en: 'Merge', ar: 'الدمج' } },
   email: { en: 'Email me', ar: 'راسلني' },
   book: { en: 'Book a call', ar: 'احجز مكالمة' },
@@ -61,7 +61,7 @@ const UI = {
   checksH: { en: 'All checks have passed', ar: 'نجحت كل الفحوص' },
   checksRun: { en: 'Some checks are still running', ar: 'بعض الفحوص ما زالت تعمل' },
   stillRunning: { en: 'deploying continuously since 2021', ar: 'نشر مستمر منذ 2021' },
-  sideH: { en: 'Side projects', ar: 'مشاريع جانبية' },
+  sideH: { en: 'Projects', ar: 'المشاريع' },
   sideIntro: { en: 'Things I build outside work. The code is on GitHub unless it says private.', ar: 'ما أبنيه خارج العمل. الكود متاح على GitHub ما لم يُذكر أنه خاص.' },
   sideHEng: { en: 'Repositories', ar: 'المستودعات' },
   skillsH: { en: 'Skills', ar: 'المهارات' },
@@ -468,18 +468,21 @@ function renderWork() {
 }
 
 /* ---------- side projects ---------- */
+const sideGroups = list => SIDE_GROUPS.map(g => ({ g, items: SIDE.filter(p => p.group === g.id) })).filter(x => x.items.length)
+  .map(({ g, items }) => `<div class="side-group"><h3 class="side-h">${t(g.title)}</h3><p class="side-intro">${t(g.intro)}</p>${list(items)}</div>`).join('');
 function renderSide() {
   if (isGame()) return gameSide();
   const codeLink = p => p.private ? `<span class="private">${t(UI.private)}</span>` : `<a ${ext(`${GITHUB}/${p.repo}`)}>${t(UI.viewCode)}</a>`;
   const live = p => p.live ? `<a ${ext(p.live)}>${t(UI.liveSite)}</a>` : '';
-  const body = isEng()
-    ? `<div class="commits rv">${SIDE.map(p => commitRow({ ...p, impact: { en: p.stack, ar: p.stack }, private: false }, live(p) + codeLink(p))).join('')}</div>`
-    : `<div class="grid">${SIDE.map(p => `<div class="card rv" id="p-${p.id}">
-        <div class="top"><h3 class="card-h">${t(p.name)}</h3><p class="tag">${t(p.tagline)}</p></div>
+  const list = items => isEng()
+    ? `<div class="commits rv">${items.map(p => commitRow({ ...p, impact: { en: p.stack, ar: p.stack }, private: false }, live(p) + codeLink(p))).join('')}</div>`
+    : `<div class="grid">${items.map(p => `<div class="card rv" id="p-${p.id}">
+        <div class="top"><h4 class="card-h">${t(p.name)}</h4><p class="tag">${t(p.tagline)}</p></div>
         <details><summary>${t(UI.details)}</summary><div class="body">
           ${p.points.length ? `<ul>${p.points.map(x => `<li>${t(x)}</li>`).join('')}</ul>` : ''}
           <p class="stack">${p.stack}</p><div class="links">${live(p)}${codeLink(p)}</div>
         </div></details></div>`).join('')}</div>`;
+  const body = sideGroups(list);
   $('side').innerHTML = `<div class="wrap"><h2>${t(isEng() ? UI.sideHEng : UI.sideH)}</h2><p class="intro">${t(UI.sideIntro)}</p>${body}</div>`;
 }
 

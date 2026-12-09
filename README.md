@@ -27,7 +27,7 @@ Static files, no framework and no build step. English and Arabic (`?lang=ar`), a
 Everything lives in `assets/data.js`. Every text field has `en` and `ar`.
 
 - `COMPANIES`: newest first. Each has an `about` intro, `links`, the engineer-view `checks` and `comments`, and `projects`. Each project has `cats` (filter chips), `tagline`, `impact`, `role`, `points`, `stack`, optional `links`, and a `commit` message and `sha` for the engineer view. `flow: true` adds the moderation flow diagram. `featured` lists the projects shown before "Show all".
-- `SIDE`: side projects. `repo` links to `github.com/bassamZakaria/<repo>`; `private: true` shows a note instead of a code link.
+- `SIDE`: projects outside work. `group` (a `SideGroup` member, required) picks the subheading from `SIDE_GROUPS` (Side, Showcase, Fun). `repo` links to `github.com/bassamZakaria/<repo>`; `live` adds a live-site link; `private: true` shows a note instead of a code link.
 - `assets/bassam.jpg`: the photo on the shipping label and the engineer-view avatar.
 - `ABOUT`: the "Hi, I'm Bassam" intro under the hero (paragraphs, quick facts, "How I work" cards). `LIFE`: the "Off the clock" hobbies section above Contact. Both show in every view.
 - `GAMIFY`: the "Why I love gamification" section (shown in every view).
