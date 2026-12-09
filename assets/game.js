@@ -1,7 +1,7 @@
 // Game view: the same content as a quest game, plus an arcade and a boss fight.
 // Loaded before app.js; uses its helpers at call time.
 const GUI = {
-  nav: { route: { en: 'World map', ar: 'الخريطة' }, work: { en: 'Quests', ar: 'المهام' }, arcade: { en: 'Arcade', ar: 'الألعاب' }, infra: { en: 'Dungeons', ar: 'الزنازين' }, side: { en: 'Side quests', ar: 'مهام جانبية' }, skills: { en: 'Skill tree', ar: 'شجرة المهارات' }, contact: { en: 'Final boss', ar: 'الزعيم الأخير' } },
+  nav: { route: { en: 'World map', ar: 'الخريطة' }, work: { en: 'Quests', ar: 'المهام' }, arcade: { en: 'Arcade', ar: 'الألعاب' }, side: { en: 'Side quests', ar: 'مهام جانبية' }, skills: { en: 'Skill tree', ar: 'شجرة المهارات' }, contact: { en: 'Final boss', ar: 'الزعيم الأخير' } },
   cls: { en: 'Class: Squad Lead · Full-stack', ar: 'الفئة: قائد فريق · مطور شامل' },
   lv: { en: 'LV', ar: 'المستوى' },
   lvNote: { en: 'one level per year shipping', ar: 'مستوى لكل سنة من الإطلاق' },
@@ -40,8 +40,6 @@ const GUI = {
   main: { en: 'Main quest', ar: 'مهمة رئيسية' },
   sideH: { en: 'Side quests', ar: 'المهام الجانبية' },
   sideIntro: { en: 'Built outside the guild, for fun and sometimes for money.', ar: 'بُنيت خارج النقابة، للمتعة وأحياناً للمال.' },
-  infraH: { en: 'Dungeon maps', ar: 'خرائط الزنازين' },
-  infraIntro: { en: 'Where the requests go when nobody is watching. The glowing dot is a request on its way there and back.', ar: 'إلى أين تذهب الطلبات عندما لا يراقبها أحد. النقطة المضيئة طلب في رحلة ذهاب وعودة.' },
   treeH: { en: 'Skill tree', ar: 'شجرة المهارات' },
   treeIntro: { en: 'Each bar counts the quests that used that branch.', ar: 'كل شريط يعد المهام التي استخدمت هذا الفرع.' },
   quests: { en: 'quests', ar: 'مهام' },

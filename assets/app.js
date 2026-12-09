@@ -22,8 +22,8 @@ const UI = {
   menu: { en: 'Sections', ar: 'الأقسام' },
   modesH: { en: 'Three ways to read this page', ar: 'ثلاث طرق لقراءة هذه الصفحة' },
   viewIcons: { recruiter: '📦', engineer: '⌨️', game: '🎮' },
-  nav: { about: { en: 'About', ar: 'عنّي' }, route: { en: 'Career', ar: 'المسيرة' }, work: { en: 'Work', ar: 'الخبرة' }, infra: { en: 'Infra', ar: 'البنية التحتية' }, side: { en: 'Side projects', ar: 'مشاريع جانبية' }, skills: { en: 'Skills', ar: 'المهارات' }, contact: { en: 'Contact', ar: 'تواصل' } },
-  navEng: { about: { en: 'README', ar: 'README' }, route: { en: 'Pipeline', ar: 'خط الإنتاج' }, work: { en: 'Pull requests', ar: 'طلبات الدمج' }, infra: { en: 'infra/', ar: 'infra/' }, side: { en: 'Repos', ar: 'المستودعات' }, skills: { en: 'package.json', ar: 'package.json' }, contact: { en: 'Merge', ar: 'الدمج' } },
+  nav: { about: { en: 'About', ar: 'عنّي' }, route: { en: 'Career', ar: 'المسيرة' }, work: { en: 'Work', ar: 'الخبرة' }, side: { en: 'Side projects', ar: 'مشاريع جانبية' }, skills: { en: 'Skills', ar: 'المهارات' }, contact: { en: 'Contact', ar: 'تواصل' } },
+  navEng: { about: { en: 'README', ar: 'README' }, route: { en: 'Pipeline', ar: 'خط الإنتاج' }, work: { en: 'Pull requests', ar: 'طلبات الدمج' }, side: { en: 'Repos', ar: 'المستودعات' }, skills: { en: 'package.json', ar: 'package.json' }, contact: { en: 'Merge', ar: 'الدمج' } },
   email: { en: 'Email me', ar: 'راسلني' },
   book: { en: 'Book a call', ar: 'احجز مكالمة' },
   cv: { en: 'Download CV', ar: 'تحميل السيرة الذاتية' },
@@ -61,17 +61,6 @@ const UI = {
   checksH: { en: 'All checks have passed', ar: 'نجحت كل الفحوص' },
   checksRun: { en: 'Some checks are still running', ar: 'بعض الفحوص ما زالت تعمل' },
   stillRunning: { en: 'deploying continuously since 2021', ar: 'نشر مستمر منذ 2021' },
-  infraH: { en: 'Infrastructure and DevOps', ar: 'البنية التحتية وDevOps' },
-  infraIntro: { en: 'How the systems I work on run in the cloud and ship to production. Pick a system; the dot follows a request all the way there and back.', ar: 'كيف تعمل الأنظمة التي أعمل عليها في السحابة وكيف تُنشر. اختر نظاماً، والنقطة تتبع الطلب ذهاباً وإياباً.' },
-  infraHEng: { en: 'infra/', ar: 'infra/' },
-  infraIntroEng: { en: 'The infrastructure behind the PRs above. Pick a file; the dot is a request doing a round trip.', ar: 'البنية التحتية خلف طلبات الدمج أعلاه. اختر ملفاً، والنقطة طلب يقوم برحلة كاملة.' },
-  noteLabel: { en: 'Note', ar: 'ملاحظة' },
-  myPart: { en: 'My part', ar: 'دوري' },
-  mineChip: { en: 'Mine end to end', ar: 'من عملي بالكامل' },
-  teamChip: { en: 'Team system', ar: 'نظام فريق' },
-  howItWorks: { en: 'How it works', ar: 'كيف يعمل' },
-  scrollHint: { en: 'Scroll sideways to see the whole diagram.', ar: 'مرّر أفقياً لرؤية المخطط كاملاً.' },
-  legend: { edge: { en: 'Network & security', ar: 'الشبكة والأمان' }, compute: { en: 'Compute', ar: 'الحوسبة' }, data: { en: 'Data & queues', ar: 'البيانات والطوابير' }, ext: { en: 'People & outside systems', ar: 'المستخدمون والأنظمة الخارجية' } },
   sideH: { en: 'Side projects', ar: 'مشاريع جانبية' },
   sideIntro: { en: 'Things I build outside work. The code is on GitHub unless it says private.', ar: 'ما أبنيه خارج العمل. الكود متاح على GitHub ما لم يُذكر أنه خاص.' },
   sideHEng: { en: 'Repositories', ar: 'المستودعات' },
@@ -114,7 +103,7 @@ const LOGO = '<svg class="logo" viewBox="0 0 30 30" aria-hidden="true"><rect x="
 const TRUCK = '<svg viewBox="0 0 46 40" aria-hidden="true"><rect x="2" y="8" width="26" height="20" rx="3" fill="#F2B705" stroke="#13203A" stroke-width="2"/><path d="M28 14h8l7 7v7H28z" fill="#E8ECF2" stroke="#13203A" stroke-width="2" stroke-linejoin="round"/><circle cx="11" cy="31" r="4" fill="#13203A"/><circle cx="35" cy="31" r="4" fill="#13203A"/><path d="M8 14h10" stroke="#13203A" stroke-width="2"/></svg>';
 
 /* ---------- bar ---------- */
-const NAV_KEYS = ['about', 'route', 'work', 'infra', 'side', 'contact'];
+const NAV_KEYS = ['about', 'route', 'work', 'side', 'contact'];
 function renderBar() {
   const n = isGame() ? GUI.nav : isEng() ? UI.navEng : UI.nav;
   const themeLabel = t(theme() === Theme.DARK ? UI.themeToLight : UI.themeToDark);
@@ -478,90 +467,6 @@ function renderWork() {
   COMPANIES.forEach(c => applyFilter(c.id));
 }
 
-/* ---------- infrastructure ---------- */
-let infraSel = INFRA[0].id;
-const CW = 150, RH = 104, NW = 132, NH = 54, PADX = 80, PADY = 86;
-const px = ([x, y]) => [PADX + x * CW, PADY + y * RH];
-function trimSeg(a, b, atStart) {
-  const [x1, y1] = a, [x2, y2] = b, horiz = Math.abs(x2 - x1) >= Math.abs(y2 - y1);
-  const d = horiz ? NW / 2 + (atStart ? 0 : 3) : NH / 2 + (atStart ? 0 : 3);
-  const sx = Math.sign(x2 - x1), sy = Math.sign(y2 - y1);
-  return atStart ? (horiz ? [x1 + sx * d, y1] : [x1, y1 + sy * d]) : (horiz ? [x2 - sx * d, y2] : [x2, y2 - sy * d]);
-}
-function infraSvg(sys) {
-  const pos = Object.fromEntries(sys.nodes.map(n => [n[0], [n[1], n[2]]]));
-  const maxX = Math.max(...sys.nodes.map(n => n[1])), maxY = Math.max(...sys.nodes.map(n => n[2]));
-  const W = PADX * 2 + maxX * CW, H = PADY + maxY * RH + 46;
-  const pt = v => px(typeof v === 'string' ? pos[v] : v);
-  const segLen = ([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const edges = sys.edges.map(([a, b, o = {}]) => {
-    const A = pos[a], B = pos[b];
-    const via = o.via || (A[0] !== B[0] && A[1] !== B[1] ? [[B[0], A[1]]] : []);
-    const pts = [A, ...via, B].map(p => px(p));
-    pts[0] = trimSeg(pts[0], pts[1], true);
-    pts[pts.length - 1] = trimSeg(pts[pts.length - 2], pts[pts.length - 1], false);
-    const d = 'M' + pts.map(p => p.join(' ')).join(' L');
-    let lab = '';
-    if (o.label) {
-      const segs = pts.slice(1).map((p, i) => [pts[i], p]);
-      const [s1, s2] = segs.reduce((m, sg) => (segLen(sg) > segLen(m) ? sg : m));
-      const mx = (s1[0] + s2[0]) / 2, my = (s1[1] + s2[1]) / 2, vert = s1[0] === s2[0];
-      lab = `<text class="el" x="${vert ? mx + 8 : mx}" y="${vert ? my + 4 : my - 7}" text-anchor="${vert ? 'start' : 'middle'}">${t(o.label)}</text>`;
-    }
-    return `<path class="ed${o.dash ? ' dash' : ''}${o.learn ? ' learn' : ''}" d="${d}" marker-end="url(#ia-${sys.id})"/>${lab}`;
-  }).join('');
-  const lanes = (sys.lanes || []).map(l => `<text class="lane" x="${PADX - NW / 2}" y="${px([0, l.y])[1] - NH / 2 - 9}">${t(l.label)}</text>`).join('');
-  const nodes = sys.nodes.map(([id, x, y, kind, title, sub]) => {
-    const [cx, cy] = px([x, y]);
-    return `<g class="nd k-${kind}"><rect x="${cx - NW / 2}" y="${cy - NH / 2}" width="${NW}" height="${NH}" rx="10"/><text class="nt" x="${cx}" y="${cy - 4}" text-anchor="middle">${title}</text><text class="ns" x="${cx}" y="${cy + 14}" text-anchor="middle">${t(sub)}</text></g>`;
-  }).join('');
-  const fpts = sys.flow.map(pt);
-  const len = fpts.slice(1).reduce((sum, p, i) => sum + segLen([fpts[i], p]), 0);
-  const fpath = 'M' + fpts.map(p => p.join(' ')).join(' L');
-  const pkt = reduceMotion.matches ? '' : `<circle class="pkt" r="7"><animateMotion dur="${(len / 150).toFixed(1)}s" repeatCount="indefinite" path="${fpath}"/></circle>`;
-  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="${t(sys.title)}" direction="ltr">
-    <defs><marker id="ia-${sys.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" class="ah"/></marker></defs>
-    ${lanes}${edges}${nodes}${pkt}</svg>`;
-}
-const tabName = s => t(s.title).split(/[:(]/)[0].trim();
-function renderInfra() {
-  const sys = INFRA.find(s => s.id === infraSel) || INFRA[0];
-  const tabs = INFRA.map(s => `<button type="button" role="tab" id="tab-${s.id}" aria-selected="${s.id === sys.id}" aria-controls="infra-panel" tabindex="${s.id === sys.id ? 0 : -1}" data-infra="${s.id}">${isEng() ? `<span class="mono">${s.file}</span>` : tabName(s)}</button>`).join('');
-  const legend = Object.entries(UI.legend).map(([k, v]) => `<span><i class="sw k-${k}"></i>${t(v)}</span>`).join('');
-  const note = isEng()
-    ? `<div class="note eng"><b>&gt; [!NOTE]</b><p>${t(INFRA_NOTE)}</p></div>`
-    : `<div class="note"><b>${t(UI.noteLabel)}</b><p>${t(INFRA_NOTE)}</p></div>`;
-  const plan = isEng() ? `<p class="plan mono"><span class="p">$</span> terraform plan · <span class="okc">Plan: ${sys.nodes.length} to add, 0 to change, 0 to destroy.</span></p>` : '';
-  $('infra').innerHTML = `<div class="wrap">
-    <h2${isGame() ? ' class="pix"' : ''}>${t(isGame() ? GUI.infraH : isEng() ? UI.infraHEng : UI.infraH)}</h2>
-    <p class="intro">${t(isGame() ? GUI.infraIntro : isEng() ? UI.infraIntroEng : UI.infraIntro)}</p>
-    ${note}
-    <div class="itabs" role="tablist" aria-label="${t(UI.infraH)}">${tabs}</div>
-    <div class="ipanel" id="infra-panel" role="tabpanel" aria-labelledby="tab-${sys.id}">
-      <div class="chips"><span class="chip ${sys.mine ? 'now' : 'done'}">${t(sys.mine ? UI.mineChip : UI.teamChip)}</span></div>
-      <h3>${t(sys.title)}</h3>
-      <p class="isum">${t(sys.summary)}</p>
-      ${plan}
-      <div class="ifig" tabindex="0" aria-label="${t(UI.scrollHint)}">${infraSvg(sys)}</div>
-      <div class="ilegend">${legend}</div>
-      <div class="icols">
-        <div><h4>${t(UI.howItWorks)}</h4><ul>${sys.points.map(p => `<li>${t(p)}</li>`).join('')}</ul></div>
-        <div><div class="mypart"><b>${t(UI.myPart)}</b><p>${t(sys.part)}</p></div>
-          <p class="stack">${sys.stack}</p><div class="links">${linkList(sys.links)}</div></div>
-      </div>
-    </div>
-  </div>`;
-  const btns = [...$('infra').querySelectorAll('[data-infra]')];
-  btns.forEach((b, i) => {
-    b.onclick = () => { infraSel = b.dataset.infra; renderInfra(); $('tab-' + infraSel).focus(); };
-    b.onkeydown = e => {
-      const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!dir) return;
-      const step = lang === Lang.AR ? -dir : dir;
-      btns[(i + step + btns.length) % btns.length].click(); e.preventDefault();
-    };
-  });
-}
-
 /* ---------- side projects ---------- */
 function renderSide() {
   if (isGame()) return gameSide();
@@ -705,7 +610,7 @@ function render() {
   syncHead();
   document.documentElement.dataset.view = view;
   document.querySelector('.skip').textContent = t(UI.skip);
-  renderBar(); renderModes(); renderHero(); renderAbout(); renderRoute(); renderWork(); renderInfra(); renderSide(); renderArcade(); renderFun(); renderSkills(); renderLife(); renderContact(); renderAsk();
+  renderBar(); renderModes(); renderHero(); renderAbout(); renderRoute(); renderWork(); renderSide(); renderArcade(); renderFun(); renderSkills(); renderLife(); renderContact(); renderAsk();
   observe();
 }
 const HEAD = {

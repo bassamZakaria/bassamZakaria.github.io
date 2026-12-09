@@ -284,7 +284,7 @@ def render(page):
   <section>
     <h2>See more</h2>
     <div class="rels">{related}
-      <a class="rel" href="/"><b>Full portfolio</b><span>Every company and project, infrastructure designs, and recruiter, engineer and game views.</span></a>
+      <a class="rel" href="/"><b>Full portfolio</b><span>Every company and project, in recruiter, engineer and game views.</span></a>
     </div>
   </section>
 </article></main>
