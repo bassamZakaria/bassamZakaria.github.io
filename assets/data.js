@@ -266,7 +266,7 @@ const COMPANIES = [
     role: { en: 'Senior Software Engineer', ar: 'مهندس برمجيات أول' },
     when: { en: 'Mar 2020 – Jun 2021', ar: 'مارس 2020 – يونيو 2021' },
     place: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
-    stop: { en: 'In transit', ar: 'في الطريق' },
+    stop: { en: 'Delivered', ar: 'تم التسليم' },
     about: {
       en: 'Crossworkers is a Danish IT outsourcing company with a software delivery center in Cairo. It builds dedicated development teams for companies in Europe and the Gulf, so I worked as part of a client’s own team, across Egypt and Norway.',
       ar: 'Crossworkers شركة دنماركية للتعهيد التقني لديها مركز تطوير في القاهرة. تبني فرق تطوير مخصصة لشركات في أوروبا والخليج، فعملت ضمن فريق العميل نفسه بين مصر والنرويج.',

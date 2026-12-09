@@ -636,9 +636,9 @@ function gameContact() {
     <div class="dialog" id="dialog" role="status"></div>
     <div class="moves" id="moves"></div>
     <div class="reward" id="reward" hidden><p class="win pix">${t(GUI.win)}</p><p class="pix small-t">${t(GUI.reward)}</p>
-      <div class="ctas"><a class="btn primary" href="mailto:${EMAIL}?subject=${encodeURIComponent('You joined our party')}">${t(UI.email)}</a><a class="btn" ${ext(BOOK)}>📅 ${t(UI.book)}</a><a class="btn" ${ext(LINKEDIN)}>LinkedIn</a>${cvBtns()}</div>
+      <div class="ctas"><a class="btn primary" href="mailto:${EMAIL}?subject=${encodeURIComponent('You joined our party')}">${t(UI.email)}</a><a class="btn" ${ext(BOOK)}>${ICON.calendar}${t(UI.book)}</a><a class="btn" ${ext(LINKEDIN)}>LinkedIn</a>${cvBtns()}</div>
       <button type="button" class="linkbtn" id="rematch">${t(GUI.rematch)}</button></div>
-    <div class="ctas boss-ctas" id="boss-ctas"><a class="btn" ${ext(BOOK)}>📅 ${t(UI.book)}</a><a class="btn" ${ext(LINKEDIN)}>LinkedIn</a>${cvBtns()}</div>
+    <div class="ctas boss-ctas" id="boss-ctas"><a class="btn" ${ext(BOOK)}>${ICON.calendar}${t(UI.book)}</a><a class="btn" ${ext(LINKEDIN)}>LinkedIn</a>${cvBtns()}</div>
   </div></div>`;
   $('foot').innerHTML = footHtml();
   $('rematch').onclick = startBoss;

@@ -21,7 +21,6 @@ const UI = {
   viewNotes: { [View.RECRUITER]: { en: 'The clear, quick version', ar: 'النسخة الواضحة والسريعة' }, [View.ENGINEER]: { en: 'PRs, pipelines and commits', ar: 'طلبات الدمج وخطوط الإنتاج' }, [View.GAME]: { en: 'Just for fun: play my career', ar: 'للمتعة فقط: العب مسيرتي' } },
   menu: { en: 'Sections', ar: 'الأقسام' },
   modesH: { en: 'Three ways to read this page', ar: 'ثلاث طرق لقراءة هذه الصفحة' },
-  viewIcons: { recruiter: '📦', engineer: '⌨️', game: '🎮' },
   nav: { about: { en: 'About', ar: 'عنّي' }, route: { en: 'Career', ar: 'المسيرة' }, work: { en: 'Work', ar: 'الخبرة' }, side: { en: 'Projects', ar: 'المشاريع' }, skills: { en: 'Skills', ar: 'المهارات' }, contact: { en: 'Contact', ar: 'تواصل' } },
   navEng: { about: { en: 'README', ar: 'README' }, route: { en: 'Pipeline', ar: 'خط الإنتاج' }, work: { en: 'Pull requests', ar: 'طلبات الدمج' }, side: { en: 'Repos', ar: 'المستودعات' }, skills: { en: 'package.json', ar: 'package.json' }, contact: { en: 'Merge', ar: 'الدمج' } },
   email: { en: 'Email me', ar: 'راسلني' },
@@ -33,7 +32,7 @@ const UI = {
   tracking: { en: 'Tracking no.', ar: 'رقم التتبع' },
   from: { en: 'From', ar: 'من' }, fromV: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
   now: { en: 'Currently at', ar: 'حالياً في' }, nowV: { en: 'Minly, leading a squad', ar: 'Minly، أقود فريقاً' },
-  to: { en: 'Can ship to', ar: 'يمكن الشحن إلى' }, toV: { en: 'Full-time: on-site or hybrid in Cairo or Alexandria, remote, or with relocation (Gulf, EU, beyond). Part-time and freelance too. EU Blue Card eligible.', ar: 'دوام كامل: حضوري أو هجين في القاهرة أو الإسكندرية، أو عن بُعد، أو مع الانتقال (الخليج وأوروبا وغيرهما). ودوام جزئي وعمل مستقل أيضاً. مؤهل للبطاقة الزرقاء الأوروبية.' },
+  to: { en: 'Open to', ar: 'منفتح على' }, toV: { en: 'Full-time: on-site or hybrid in Cairo or Alexandria, remote, or with relocation (Gulf, EU, beyond). Part-time and freelance too. EU Blue Card eligible.', ar: 'دوام كامل: حضوري أو هجين في القاهرة أو الإسكندرية، أو عن بُعد، أو مع الانتقال (الخليج وأوروبا وغيرهما). ودوام جزئي وعمل مستقل أيضاً. مؤهل للبطاقة الزرقاء الأوروبية.' },
   status: { en: 'Status', ar: 'الحالة' }, statusV: { en: 'Open to the next stop', ar: 'متاح للمحطة التالية' },
   routeH: { en: 'Career, tracked', ar: 'المسار المهني' },
   routeIntro: { en: 'Every stop on the route so far. Tap one to jump to it.', ar: 'كل المحطات حتى الآن. اضغط على أي محطة للانتقال إليها.' },
@@ -151,7 +150,7 @@ function renderFun() {
   const h = isGame() ? GAMIFY.hGame : isEng() ? GAMIFY.hEng : GAMIFY.h;
   const used = GAMIFY.used.map(u => {
     const action = u.view
-      ? (isGame() ? `<span class="fun-now">▶ ${t(GAMIFY.playing)}</span>` : `<button class="btn primary" type="button" data-mode="game">🎮 ${t(GAMIFY.tryGame)}</button>`)
+      ? (isGame() ? `<span class="fun-now">▶ ${t(GAMIFY.playing)}</span>` : `<button class="btn primary" type="button" data-mode="game">${ICON.gamepad}${t(GAMIFY.tryGame)}</button>`)
       : `<a class="btn" href="#${u.target}" data-jump="${u.target}">${t(GAMIFY.open)}</a>`;
     return `<div class="fun-used rv"><h4>${t(u.h)}</h4><p>${t(u.p)}</p>${action}</div>`;
   }).join('');
@@ -192,12 +191,19 @@ function renderLife() {
   </div>`;
 }
 
-/* ---------- view switcher (top of page) ---------- */
+/* ---------- view switcher ---------- */
+const ICON = Object.freeze({
+  package: '<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8M7.5 5.5l9 5"/></svg>',
+  terminal: '<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>',
+  gamepad: '<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.96 3.43l-.86 6.04A2.7 2.7 0 0 0 6.5 16.9L8 15h8l1.5 1.9a2.7 2.7 0 0 0 4.62-2.43l-.86-6.04A4 4 0 0 0 17.3 5Z"/></svg>',
+  calendar: '<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
+});
+const VIEW_ICON = { [View.RECRUITER]: ICON.package, [View.ENGINEER]: ICON.terminal, [View.GAME]: ICON.gamepad };
 function renderModes() {
   $('modes').innerHTML = `<div class="modes" role="group" aria-label="${t(UI.modesH)}">
     <span class="modes-h">${t(UI.modesH)}</span>
     <div class="modes-row">${Object.values(View).map(v => `<button type="button" class="mode" data-mode="${v}" aria-pressed="${v === view}" aria-label="${t(UI.views[v])}: ${t(UI.viewNotes[v])}">
-      <span class="mi" aria-hidden="true">${UI.viewIcons[v]}</span>
+      <span class="mi" aria-hidden="true">${VIEW_ICON[v]}</span>
       <span class="mt"><b>${t(UI.views[v])}</b><small>${t(UI.viewNotes[v])}</small></span></button>`).join('')}</div>
   </div>`;
   $('modes').querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setView(b.dataset.mode));
@@ -205,7 +211,7 @@ function renderModes() {
 
 /* ---------- hero ---------- */
 const cvBtns = () => `<a class="btn" href="${CV_SHORT}" download>${t(UI.cvShort)}</a><a class="btn" href="${CV_LONG}" download>${t(UI.cvLong)}</a>`;
-const contactBtns = () => `<a class="btn primary" href="mailto:${EMAIL}">${t(UI.email)}</a><a class="btn" ${ext(BOOK)}>📅 ${t(UI.book)}</a><a class="btn" ${ext(LINKEDIN)}>LinkedIn</a><a class="btn" ${ext(GITHUB)}>GitHub</a>`;
+const contactBtns = () => `<a class="btn primary" href="mailto:${EMAIL}">${t(UI.email)}</a><a class="btn" ${ext(BOOK)}>${ICON.calendar}${t(UI.book)}</a><a class="btn" ${ext(LINKEDIN)}>LinkedIn</a><a class="btn" ${ext(GITHUB)}>GitHub</a>`;
 
 function renderHero() {
   if (isGame()) return gameHero();
@@ -226,8 +232,8 @@ function renderHero() {
   const right = isEng()
     ? `<div class="term rv" aria-label="Terminal"><div class="tbar"><i></i><i></i><i></i></div><pre id="term" aria-live="off"></pre></div>`
     : `<div class="label-card rv">
-        <div class="head"><span>${t(UI.label)}</span><span>BZ-2017-CAI</span></div>
-        <div class="label-top"><img class="label-photo" src="assets/bassam.jpg" alt="${t(UI.photoAlt)}" width="104" height="104"><div class="barcode" aria-hidden="true"></div></div>
+        <div class="head"><span>${t(UI.label)}</span></div>
+        <div class="label-top"><img class="label-photo" src="assets/bassam.jpg" alt="${t(UI.photoAlt)}" width="104" height="104"><div class="label-id"><b>${t(UI.name)}</b><span>BZ-2017-CAI</span></div></div>
         <dl>
           <dt>${t(UI.from)}</dt><dd>${t(UI.fromV)}</dd>
           <dt>${t(UI.now)}</dt><dd>${t(UI.nowV)}</dd>
@@ -469,7 +475,7 @@ function renderWork() {
 
 /* ---------- side projects ---------- */
 const sideGroups = list => SIDE_GROUPS.map(g => ({ g, items: SIDE.filter(p => p.group === g.id) })).filter(x => x.items.length)
-  .map(({ g, items }) => `<div class="side-group"><h3 class="side-h">${t(g.title)}</h3><p class="side-intro">${t(g.intro)}</p>${list(items)}</div>`).join('');
+  .map(({ g, items }) => `<div class="side-group"><h3 class="side-h${isGame() ? ' pix' : ''}">${t(g.title)}</h3><p class="side-intro">${t(g.intro)}</p>${list(items)}</div>`).join('');
 function renderSide() {
   if (isGame()) return gameSide();
   const codeLink = p => p.private ? `<span class="private">${t(UI.private)}</span>` : `<a ${ext(`${GITHUB}/${p.repo}`)}>${t(UI.viewCode)}</a>`;
