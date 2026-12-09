@@ -20,6 +20,7 @@ const UI = {
   viewBtn: { en: 'View', ar: 'العرض' },
   viewNotes: { [View.RECRUITER]: { en: 'The clear, quick version', ar: 'النسخة الواضحة والسريعة' }, [View.ENGINEER]: { en: 'PRs, pipelines and commits', ar: 'طلبات الدمج وخطوط الإنتاج' }, [View.GAME]: { en: 'Just for fun: play my career', ar: 'للمتعة فقط: العب مسيرتي' } },
   menu: { en: 'Sections', ar: 'الأقسام' },
+  wip: { en: 'In progress', ar: 'قيد التطوير' },
   modesH: { en: 'Three ways to read this page', ar: 'ثلاث طرق لقراءة هذه الصفحة' },
   nav: { about: { en: 'About', ar: 'عنّي' }, route: { en: 'Career', ar: 'المسيرة' }, work: { en: 'Work', ar: 'الخبرة' }, side: { en: 'Projects', ar: 'المشاريع' }, skills: { en: 'Skills', ar: 'المهارات' }, contact: { en: 'Contact', ar: 'تواصل' } },
   navEng: { about: { en: 'README', ar: 'README' }, route: { en: 'Pipeline', ar: 'خط الإنتاج' }, work: { en: 'Pull requests', ar: 'طلبات الدمج' }, side: { en: 'Repos', ar: 'المستودعات' }, skills: { en: 'package.json', ar: 'package.json' }, contact: { en: 'Merge', ar: 'الدمج' } },
@@ -152,10 +153,11 @@ function renderFun() {
     const action = u.view
       ? (isGame() ? `<span class="fun-now">▶ ${t(GAMIFY.playing)}</span>` : `<button class="btn primary" type="button" data-mode="game">${ICON.gamepad}${t(GAMIFY.tryGame)}</button>`)
       : `<a class="btn" href="#${u.target}" data-jump="${u.target}">${t(GAMIFY.open)}</a>`;
-    return `<div class="fun-used rv"><h4>${t(u.h)}</h4><p>${t(u.p)}</p>${action}</div>`;
+    return `<div class="fun-used rv${u.highlight ? ' hl' : ''}">${u.highlight ? `<span class="impact">${t(u.highlight)}</span>` : ''}<h4>${t(u.h)}</h4><p>${t(u.p)}</p>${action}</div>`;
   }).join('');
   $('fun').innerHTML = `<div class="wrap">
     <h2${isGame() ? ' class="pix"' : ''}>${t(h)}</h2>
+    ${isGame() ? `<p class="wip-banner" role="note"><b>${t(UI.wip)}</b> ${t(GUI.wipNote)}</p>` : ''}
     <p class="intro fun-intro">${t(GAMIFY.intro)}</p>
     <div class="fun-ideas">${GAMIFY.ideas.map(x => `<div class="fun-idea rv"><span class="fi" aria-hidden="true">${x.icon}</span><h3>${t(x.h)}</h3><p>${t(x.p)}</p></div>`).join('')}</div>
     <h3 class="fun-sub">${t(GAMIFY.usedH)}</h3>
@@ -206,7 +208,12 @@ function renderModes() {
       <span class="mi" aria-hidden="true">${VIEW_ICON[v]}</span>
       <span class="mt"><b>${t(UI.views[v])}</b><small>${t(UI.viewNotes[v])}</small></span></button>`).join('')}</div>
   </div>`;
-  $('modes').querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setView(b.dataset.mode));
+  $('modes').querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+    const y = $('modes').getBoundingClientRect().top, m = b.dataset.mode;
+    setView(m);
+    scrollBy(0, $('modes').getBoundingClientRect().top - y);
+    $('modes').querySelector(`[data-mode="${m}"]`)?.focus({ preventScroll: true });
+  });
 }
 
 /* ---------- hero ---------- */
@@ -233,7 +240,7 @@ function renderHero() {
     ? `<div class="term rv" aria-label="Terminal"><div class="tbar"><i></i><i></i><i></i></div><pre id="term" aria-live="off"></pre></div>`
     : `<div class="label-card rv">
         <div class="head"><span>${t(UI.label)}</span></div>
-        <div class="label-top"><img class="label-photo" src="assets/bassam.jpg" alt="${t(UI.photoAlt)}" width="104" height="104"><div class="label-id"><b>${t(UI.name)}</b><span>BZ-2017-CAI</span></div></div>
+        <div class="label-top"><img class="label-photo" src="assets/bassam.jpg" alt="${t(UI.photoAlt)}" width="104" height="104"><div class="label-id"><b>${t(UI.name)}</b></div></div>
         <dl>
           <dt>${t(UI.from)}</dt><dd>${t(UI.fromV)}</dd>
           <dt>${t(UI.now)}</dt><dd>${t(UI.nowV)}</dd>
@@ -358,7 +365,7 @@ function cardRecruiter(p, c) {
   return `<div class="card rv${p.flow ? ' wide' : ''}" id="p-${p.id}" data-cats="${p.cats.join(' ')}"${extra}>
     <div class="top">
       <span class="impact">${t(p.impact)}</span>
-      <h4>${t(p.name)}</h4>
+      <${c && c.groups ? 'h5' : 'h4'}>${t(p.name)}</${c && c.groups ? 'h5' : 'h4'}>
       <p class="tag">${t(p.tagline)}</p>
       <p class="myrole">${t(p.role)}</p>
     </div>
@@ -397,6 +404,7 @@ function applyFilter(id) {
     b.textContent = expanded[id] ? t(UI.showFewer) : t(UI.showAll).replace('{n}', co.projects.length);
     b.setAttribute('aria-expanded', String(!!expanded[id]));
   });
+  document.querySelectorAll(`[data-scope="${id}"] .pgroup`).forEach(g => { g.hidden = ![...g.querySelectorAll('[data-cats]')].some(el => !el.hidden); });
   document.querySelectorAll(`[data-filter^="${id}:"]`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter.endsWith(':' + cur))));
 }
 
@@ -416,7 +424,7 @@ function companyRecruiter(c) {
     </div>
     <div data-scope="${c.id}">
       ${filterBar(c.id, c.projects)}
-      <div class="grid">${c.projects.map(p => cardRecruiter(p, c)).join('')}</div>
+      ${projectList(c, items => `<div class="grid">${items.map(p => cardRecruiter(p, c)).join('')}</div>`)}
       ${c.featured ? `<div class="more-row"><button class="btn more" type="button" data-more="${c.id}" aria-expanded="false"></button></div>` : ''}
     </div>
   </div>`;
@@ -444,7 +452,7 @@ function companyEngineer(c) {
           <div class="links" style="margin-bottom:14px">${linkList(c.links)}</div>
           ${c.videos ? `<div class="co-videos">${videoList(c.videos)}</div>` : ''}
           ${filterBar(c.id, c.projects)}
-          <div class="commits">${c.projects.map(p => commitRow(p)).join('')}</div>
+          ${projectList(c, items => `<div class="commits">${items.map(p => commitRow(p)).join('')}</div>`)}
         </div>
         <aside>
           <div class="checks"><div class="ch-h">${t(open ? UI.checksRun : UI.checksH)}</div>${checks}</div>
@@ -474,8 +482,10 @@ function renderWork() {
 }
 
 /* ---------- side projects ---------- */
-const sideGroups = list => SIDE_GROUPS.map(g => ({ g, items: SIDE.filter(p => p.group === g.id) })).filter(x => x.items.length)
-  .map(({ g, items }) => `<div class="side-group"><h3 class="side-h${isGame() ? ' pix' : ''}">${t(g.title)}</h3><p class="side-intro">${t(g.intro)}</p>${list(items)}</div>`).join('');
+const groupedList = (groups, items, list, hTag) => groups.map(g => ({ g, items: items.filter(p => p.group === g.id) })).filter(x => x.items.length)
+  .map(({ g, items }) => `<div class="pgroup"><${hTag} class="pg-h${isGame() ? ' pix' : ''}">${t(g.title)}</${hTag}><p class="pg-intro">${t(g.intro)}</p>${list(items)}</div>`).join('');
+const sideGroups = list => groupedList(SIDE_GROUPS, SIDE, list, 'h3');
+const projectList = (c, list) => c.groups ? groupedList(c.groups, c.projects, list, 'h4') : list(c.projects);
 function renderSide() {
   if (isGame()) return gameSide();
   const codeLink = p => p.private ? `<span class="private">${t(UI.private)}</span>` : `<a ${ext(`${GITHUB}/${p.repo}`)}>${t(UI.viewCode)}</a>`;

@@ -2,6 +2,7 @@
 // Cat: what a project is about (drives the filter chips).
 const Cat = Object.freeze({ WEB: 'web', MOBILE: 'mobile', BACK: 'back', AI: 'ai', LEAD: 'lead' });
 const Kind = Object.freeze({ NOW: 'now', DONE: 'done', SCHOOL: 'school' });
+const WorkGroup = Object.freeze({ PRODUCTS: 'products', SAAS: 'saas', SISTER: 'sister', TEAM: 'team' });
 
 const EMAIL = 'bassam.s.zakaria@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/bassam-zakaria/';
@@ -30,7 +31,12 @@ const STATS = [
 const COMPANIES = [
   {
     id: 'minly', kind: Kind.NOW, pr: 2021,
-    featured: ['olympus', 'apps', 'live', 'moderation', 'flow', 'shoutouts'],
+    groups: [
+      { id: WorkGroup.PRODUCTS, title: { en: 'Minly products', ar: 'منتجات Minly' }, intro: { en: 'The apps and features fans and stars use every day.', ar: 'التطبيقات والميزات التي يستخدمها المعجبون والنجوم يومياً.' } },
+      { id: WorkGroup.SAAS, title: { en: 'Software house: SaaS platform', ar: 'خدمات البرمجيات: منصة SaaS' }, intro: { en: 'Olympus, the white-label real-estate platform Minly builds and runs for property developers.', ar: 'Olympus، المنصة العقارية متعددة العلامات التي تبنيها Minly وتديرها لشركات التطوير العقاري.' } },
+      { id: WorkGroup.SISTER, title: { en: 'Software house: sister companies', ar: 'خدمات البرمجيات: الشركات الشقيقة' }, intro: { en: 'Work for companies in the same group.', ar: 'أعمال لشركات ضمن المجموعة نفسها.' } },
+      { id: WorkGroup.TEAM, title: { en: 'Engineering & leadership', ar: 'الهندسة والقيادة' }, intro: { en: 'How the team builds, and the people I help grow.', ar: 'كيف يبني الفريق، والأشخاص الذين أساعدهم على النمو.' } },
+    ],
     org: { en: 'Minly', ar: 'Minly' },
     role: { en: 'Senior Software Engineer & Squad Lead', ar: 'مهندس برمجيات أول وقائد فريق' },
     when: { en: 'Jun 2021 – present', ar: 'يونيو 2021 – الآن' },
@@ -65,7 +71,7 @@ const COMPANIES = [
     ],
     projects: [
       {
-        id: 'olympus', cats: [Cat.WEB, Cat.BACK, Cat.LEAD], sha: 'a3f9c21',
+        id: 'olympus', group: WorkGroup.SAAS, cats: [Cat.WEB, Cat.BACK, Cat.LEAD], sha: 'a3f9c21',
         commit: 'feat(olympus): one codebase, three real-estate brands',
         name: { en: 'Olympus: white-label real-estate platform', ar: 'Olympus: منصة عقارية متعددة العلامات' },
         tagline: { en: 'One platform for property developers in Egypt and Saudi Arabia: Grova, Noor Khuzam and ORA Developers each get their own branded website and app.', ar: 'منصة واحدة لشركات التطوير العقاري في مصر والسعودية: لكلٍّ من Grova ونور خزام وORA Developers موقعها وتطبيقها بعلامتها الخاصة.' },
@@ -86,7 +92,7 @@ const COMPANIES = [
         ],
       },
       {
-        id: 'sdui', cats: [Cat.WEB, Cat.BACK], sha: '7c0d4e8',
+        id: 'sdui', group: WorkGroup.SAAS, cats: [Cat.WEB, Cat.BACK], sha: '7c0d4e8',
         commit: 'feat(cms): admins build pages, devs go home on time',
         name: { en: 'Backend-driven website', ar: 'موقع تقوده الخلفية' },
         tagline: { en: 'The Olympus websites render from reusable sections that admins arrange in the admin panel, so a client can redesign a page without a release.', ar: 'مواقع Olympus تُبنى من أقسام قابلة لإعادة الاستخدام يرتبها المشرفون من لوحة التحكم، فيعيد العميل تصميم الصفحة دون إصدار جديد.' },
@@ -99,7 +105,7 @@ const COMPANIES = [
         stack: 'Next.js · NestJS · headless CMS · server-driven UI',
       },
       {
-        id: 'notify', cats: [Cat.BACK, Cat.MOBILE], sha: '19be7aa',
+        id: 'notify', group: WorkGroup.SAAS, cats: [Cat.BACK, Cat.MOBILE], sha: '19be7aa',
         commit: 'feat(notify): push, SMS and email (but only the useful ones)',
         name: { en: 'Notifications module', ar: 'وحدة الإشعارات' },
         tagline: { en: 'Every push, SMS and email on the platform, automated or sent by an admin, targeted by the user’s role and relationship.', ar: 'كل إشعار وكل رسالة SMS وبريد على المنصة، تلقائياً أو من المشرف، موجّهاً حسب دور المستخدم وعلاقته.' },
@@ -112,7 +118,7 @@ const COMPANIES = [
         stack: 'Firebase · AWS · NestJS',
       },
       {
-        id: 'ora', cats: [Cat.MOBILE, Cat.LEAD], sha: 'e41a0f3',
+        id: 'ora', group: WorkGroup.SAAS, cats: [Cat.MOBILE, Cat.LEAD], sha: 'e41a0f3',
         commit: 'mentor(ora-app): startup 10 s → <1 s (coffee no longer required)',
         name: { en: 'ORA Developers residents app', ar: 'تطبيق سكان ORA Developers' },
         tagline: { en: 'The React Native app residents use for gate entry, guests and payments.', ar: 'تطبيق React Native يستخدمه السكان للدخول من البوابة واستقبال الضيوف والدفع.' },
@@ -126,7 +132,7 @@ const COMPANIES = [
         links: [{ label: { en: 'App Store', ar: 'App Store' }, href: 'https://apps.apple.com/app/id6756376478' }],
       },
       {
-        id: 'apps', cats: [Cat.MOBILE], sha: '5d2c9b1',
+        id: 'apps', group: WorkGroup.PRODUCTS, cats: [Cat.MOBILE], sha: '5d2c9b1',
         commit: 'feat(apps): native iOS + Android, Java and Kotlin welcome',
         name: { en: 'Minly apps: native iOS & Android', ar: 'تطبيقات Minly: iOS وأندرويد' },
         tagline: { en: 'The app fans use to find stars and book personalized videos, in Arabic and English.', ar: 'التطبيق الذي يستخدمه المعجبون للعثور على النجوم وطلب الفيديوهات المخصصة، بالعربية والإنجليزية.' },
@@ -140,7 +146,7 @@ const COMPANIES = [
         links: [{ label: { en: 'Minly on the App Store', ar: 'Minly على App Store' }, href: 'https://apps.apple.com/app/id1528802350' }],
       },
       {
-        id: 'shoutouts', cats: [Cat.WEB, Cat.BACK], sha: '0b7e3d6',
+        id: 'shoutouts', group: WorkGroup.PRODUCTS, cats: [Cat.WEB, Cat.BACK], sha: '0b7e3d6',
         commit: 'feat(shoutouts): your favourite star says your name',
         name: { en: 'Video Shoutouts', ar: 'Video Shoutouts' },
         tagline: { en: 'Minly’s core product, like Cameo: personalized celebrity videos for birthdays, holidays and other special occasions.', ar: 'المنتج الأساسي لـ Minly، مثل Cameo: فيديوهات مخصصة من النجوم لأعياد الميلاد والأعياد والمناسبات الخاصة.' },
@@ -153,7 +159,7 @@ const COMPANIES = [
         links: [{ label: { en: 'Compare: Cameo', ar: 'للمقارنة: Cameo' }, href: 'https://www.cameo.com/' }],
       },
       {
-        id: 'live', cats: [Cat.WEB], sha: 'c9f00d2',
+        id: 'live', group: WorkGroup.PRODUCTS, cats: [Cat.WEB], sha: 'c9f00d2',
         commit: 'feat(live): one stage, ~60K fans, no pressure',
         name: { en: 'Minly Live', ar: 'Minly Live' },
         tagline: { en: 'MENA’s first interactive online concert platform: fans join live shows and interact in real time.', ar: 'أول منصة حفلات تفاعلية عبر الإنترنت في المنطقة: يحضر المعجبون العروض مباشرة ويتفاعلون لحظياً.' },
@@ -168,7 +174,7 @@ const COMPANIES = [
         links: [{ label: { en: 'Minly on YouTube', ar: 'Minly على YouTube' }, href: 'https://www.youtube.com/@Minly' }],
       },
       {
-        id: 'moderation', cats: [Cat.AI, Cat.BACK], sha: 'f3e8a77', flow: true,
+        id: 'moderation', group: WorkGroup.PRODUCTS, cats: [Cat.AI, Cat.BACK], sha: 'f3e8a77', flow: true,
         commit: 'feat(chat): AI that learns what “not nice” means in two languages',
         name: { en: 'AI chat moderation', ar: 'إشراف على المحادثات بالذكاء الاصطناعي' },
         tagline: { en: 'Real-time moderation for Minly’s live chat in Arabic and English, with admins in the loop.', ar: 'إشراف فوري على محادثات Minly المباشرة بالعربية والإنجليزية، والقرار النهائي للمشرفين.' },
@@ -182,7 +188,7 @@ const COMPANIES = [
         stack: 'AWS Lambda · API Gateway WebSocket · SQS · Redis · DynamoDB · OpenAI',
       },
       {
-        id: 'learn', cats: [Cat.WEB], sha: '2a6b8c4',
+        id: 'learn', group: WorkGroup.PRODUCTS, cats: [Cat.WEB], sha: '2a6b8c4',
         commit: 'feat(learn): MasterClass, but make it MENA',
         name: { en: 'Minly Learn', ar: 'Minly Learn' },
         tagline: { en: 'A MasterClass-style learning platform for MENA: courses made for the region.', ar: 'منصة تعليمية على طريقة MasterClass للمنطقة: دورات مصممة لجمهورها.' },
@@ -192,7 +198,7 @@ const COMPANIES = [
         stack: 'Web',
       },
       {
-        id: 'business', cats: [Cat.WEB, Cat.BACK], sha: '8e1f5a0',
+        id: 'business', group: WorkGroup.PRODUCTS, cats: [Cat.WEB, Cat.BACK], sha: '8e1f5a0',
         commit: 'feat(business): Minly for brands, on Terraform-managed AWS',
         name: { en: 'Minly Business website', ar: 'موقع Minly Business' },
         tagline: { en: 'Minly’s website for business customers, running on Terraform-managed AWS.', ar: 'موقع Minly لعملاء الأعمال، على بنية AWS تُدار بـ Terraform.' },
@@ -202,7 +208,7 @@ const COMPANIES = [
         stack: 'Web · AWS · Terraform',
       },
       {
-        id: 'flow', cats: [Cat.AI, Cat.LEAD], sha: 'd00dfee',
+        id: 'flow', group: WorkGroup.TEAM, cats: [Cat.AI, Cat.LEAD], sha: 'd00dfee',
         commit: 'feat(flow): replace Jira and ClickUp (they took it well)',
         name: { en: 'Flow: the base of Minly’s SDLC platform', ar: 'Flow: أساس منصة إدارة التطوير في Minly' },
         tagline: { en: 'A configurable tool for running software projects, where each team defines its own lifecycle and AI agents connect directly.', ar: 'أداة قابلة للتخصيص لإدارة مشاريع البرمجيات، يحدد فيها كل فريق دورة عمله، ويتصل بها وكلاء الذكاء الاصطناعي مباشرة.' },
@@ -216,7 +222,7 @@ const COMPANIES = [
         links: [{ label: { en: 'View code', ar: 'عرض الكود' }, href: 'https://github.com/bassamZakaria/flow' }],
       },
       {
-        id: 'agents', cats: [Cat.AI, Cat.LEAD], sha: '4b1d2e9',
+        id: 'agents', group: WorkGroup.TEAM, cats: [Cat.AI, Cat.LEAD], sha: '4b1d2e9',
         commit: 'chore(squad): hire some agents (they review code at 3 am)',
         name: { en: 'AI agents in daily delivery', ar: 'وكلاء الذكاء الاصطناعي في العمل اليومي' },
         tagline: { en: 'Claude Code skills my squad uses every day.', ar: 'مهارات Claude Code يستخدمها فريقي يومياً.' },
@@ -229,9 +235,9 @@ const COMPANIES = [
         links: [{ label: { en: 'Public versions on GitHub', ar: 'النسخ العامة على GitHub' }, href: 'https://github.com/bassamZakaria/agent-skills' }],
       },
       {
-        id: 'nawy', cats: [Cat.BACK], sha: '6f3a1c5',
+        id: 'nawy', group: WorkGroup.SISTER, cats: [Cat.BACK], sha: '6f3a1c5',
         commit: 'feat(nawy-shares): own a slice of real estate',
-        name: { en: 'Nawy Shares (sister company)', ar: 'Nawy Shares (شركة شقيقة)' },
+        name: { en: 'Nawy Shares', ar: 'Nawy Shares' },
         tagline: { en: 'Egypt’s first fractional real-estate investment app.', ar: 'أول تطبيق في مصر للاستثمار العقاري بالحصص.' },
         impact: { en: 'Egypt’s first', ar: 'الأول في مصر' },
         role: { en: 'Helped build it, mainly the CMS and back-end', ar: 'شاركت في بنائه، خاصة نظام المحتوى والخلفية' },
@@ -239,9 +245,9 @@ const COMPANIES = [
         stack: 'CMS · back-end',
       },
       {
-        id: 'kenzz', cats: [Cat.WEB], sha: '9c7d0b2',
+        id: 'kenzz', group: WorkGroup.SISTER, cats: [Cat.WEB], sha: '9c7d0b2',
         commit: 'feat(kenzz-tv): shop while you watch',
-        name: { en: 'Kenzz TV admin panel (sister company)', ar: 'لوحة تحكم Kenzz TV (شركة شقيقة)' },
+        name: { en: 'Kenzz TV admin panel', ar: 'لوحة تحكم Kenzz TV' },
         tagline: { en: 'The admin panel used to launch Kenzz TV, the video-shopping feature inside the Kenzz e-commerce app.', ar: 'لوحة التحكم التي أُطلقت بها Kenzz TV، ميزة التسوق بالفيديو داخل تطبيق Kenzz للتجارة الإلكترونية.' },
         impact: { en: 'Launch-ready', ar: 'جاهزة للإطلاق' },
         role: { en: 'Helped build it', ar: 'شاركت في بنائها' },
@@ -249,7 +255,7 @@ const COMPANIES = [
         stack: 'Admin panel · web',
       },
       {
-        id: 'mentoring', cats: [Cat.LEAD], sha: '1ead3r5',
+        id: 'mentoring', group: WorkGroup.TEAM, cats: [Cat.LEAD], sha: '1ead3r5',
         commit: 'docs(team): interns in, engineers out',
         name: { en: 'Internships & mentoring', ar: 'برامج التدريب والإرشاد' },
         tagline: { en: 'Minly ran several internship programs; I helped in most of them and led one.', ar: 'نظّمت Minly عدة برامج تدريب؛ شاركت في معظمها وقدت أحدها.' },
@@ -597,7 +603,7 @@ const GAMIFY = {
   ],
   usedH: { en: 'Where I’ve used it', ar: 'أين استخدمته' },
   used: [
-    { target: 'p-valeo', h: { en: 'Graduation project, with Valeo Egypt', ar: 'مشروع التخرج، مع Valeo مصر' }, p: { en: 'A Unity 3D game in C# where employees level up their skills by answering questions from a question bank and solving algorithm-based levels. Grade: Excellent.', ar: 'لعبة Unity 3D بلغة C# يرفع فيها الموظفون مستوى مهاراتهم بالإجابة عن أسئلة من بنك أسئلة وحلّ مستويات مبنية على الخوارزميات. التقدير: امتياز.' } },
+    { target: 'p-valeo', highlight: { en: 'Where it started: my graduation project was gamification', ar: 'من هنا بدأت: مشروع تخرجي كان عن التلعيب' }, h: { en: 'Graduation project, with Valeo Egypt', ar: 'مشروع التخرج، مع Valeo مصر' }, p: { en: 'A Unity 3D game in C# where employees level up their skills by answering questions from a question bank and solving algorithm-based levels. Grade: Excellent.', ar: 'لعبة Unity 3D بلغة C# يرفع فيها الموظفون مستوى مهاراتهم بالإجابة عن أسئلة من بنك أسئلة وحلّ مستويات مبنية على الخوارزميات. التقدير: امتياز.' } },
     { view: 'game', h: { en: 'This portfolio', ar: 'هذا الموقع' }, p: { en: 'The game view turns my career into quests, XP and achievements. Same facts, more fun.', ar: 'عرض اللعبة يحوّل مسيرتي إلى مهام ونقاط خبرة وإنجازات. الحقائق نفسها، بمتعة أكبر.' } },
   ],
   outro: { en: 'It helps with onboarding, training, habits and team rituals too: wherever people need to keep going, a little play goes a long way.', ar: 'ويفيد أيضاً في تهيئة الموظفين الجدد والتدريب والعادات وطقوس الفريق: أينما احتاج الناس إلى الاستمرار، يصنع قليل من اللعب فرقاً كبيراً.' },

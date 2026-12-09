@@ -38,6 +38,7 @@ const GUI = {
   accept: { en: 'Accept quest', ar: 'اقبل المهمة' },
   done: { en: 'Completed', ar: 'مكتملة' },
   main: { en: 'Main quest', ar: 'مهمة رئيسية' },
+  wipNote: { en: 'Game mode isn’t finished yet: more quests and fixes are on the way.', ar: 'وضع اللعبة لم يكتمل بعد: المزيد من المهام والإصلاحات في الطريق.' },
   sideH: { en: 'Side quests', ar: 'المهام الجانبية' },
   sideIntro: { en: 'Built outside the guild, for fun and sometimes for money.', ar: 'بُنيت خارج النقابة، للمتعة وأحياناً للمال.' },
   treeH: { en: 'Skill tree', ar: 'شجرة المهارات' },
@@ -394,7 +395,7 @@ function gameWork() {
         <div class="links">${linkList(c.links)}</div>
         ${c.videos ? `<div class="co-videos">${videoList(c.videos)}</div>` : ''}
       </div>
-      <div class="quests" data-scope="${c.id}">${c.projects.map((p, k) => questCard(p, k === 0)).join('')}</div>
+      <div data-scope="${c.id}">${projectList(c, items => `<div class="quests">${items.map(p => questCard(p, p.id === c.projects[0].id, c.groups ? 'h5' : 'h4')).join('')}</div>`)}</div>
     </div>`).join('')}
   </div>`;
   bindQuests($('work'));
