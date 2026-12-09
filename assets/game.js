@@ -358,7 +358,7 @@ function gameRoute() {
 /* quests */
 function questCard(p, mainQuest, hTag = 'h4') {
   const done = claimed.has(p.id);
-  return `<div class="quest rv ${done ? 'done' : ''}" id="p-${p.id}" data-cats="${(p.cats || []).join(' ')}">
+  return `<div class="quest rv ${done ? 'done' : ''}${p.highlight ? ' hl' : ''}" id="p-${p.id}" data-cats="${(p.cats || []).join(' ')}">
     <div class="q-head"><span class="q-badge pix">${mainQuest ? t(GUI.main) : (p.impact ? t(p.impact) : '')}</span><span class="q-xp pix">+${questXp(p)} XP</span></div>
     <${hTag} class="q-h">${t(p.name)}</${hTag}>
     <p class="tag">${t(p.tagline)}</p>
@@ -395,7 +395,7 @@ function gameWork() {
         <div class="links">${linkList(c.links)}</div>
         ${c.videos ? `<div class="co-videos">${videoList(c.videos)}</div>` : ''}
       </div>
-      <div data-scope="${c.id}">${projectList(c, items => `<div class="quests">${items.map(p => questCard(p, p.id === c.projects[0].id, c.groups ? 'h5' : 'h4')).join('')}</div>`)}</div>
+      <div data-scope="${c.id}">${projectList(c, items => `<div class="quests">${items.map(p => questCard(p, p.id === c.projects[0].id, cardTag(c, p))).join('')}</div>`)}</div>
     </div>`).join('')}
   </div>`;
   bindQuests($('work'));

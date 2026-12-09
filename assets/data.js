@@ -32,7 +32,7 @@ const STATS = [
 const COMPANIES = [
   {
     id: 'minly', kind: Kind.NOW, pr: 2021,
-    featured: ['apps', 'live', 'olympus', 'ora', 'nawy', 'kenzz', 'flow', 'agents'],
+    featured: ['shoutouts', 'apps', 'olympus', 'ora', 'nawy', 'kenzz', 'flow', 'agents'],
     groups: [
       { id: WorkGroup.PRODUCTS, title: { en: 'Minly products', ar: 'منتجات Minly' }, intro: { en: 'The apps and features fans and stars use every day.', ar: 'التطبيقات والميزات التي يستخدمها المعجبون والنجوم يومياً.' } },
       { id: WorkGroup.SAAS, part: SOFTWARE_HOUSE, title: { en: 'SaaS platform', ar: 'منصة SaaS' }, intro: { en: 'Olympus, the white-label real-estate platform Minly builds and runs for property developers.', ar: 'Olympus، المنصة العقارية متعددة العلامات التي تبنيها Minly وتديرها لشركات التطوير العقاري.' } },
@@ -454,7 +454,7 @@ const SIDE = [
     tagline: { en: 'Workflow-driven project management where each team defines its own lifecycle, with an MCP server so AI coding agents can pick up and update work directly.', ar: 'إدارة مشاريع قائمة على سير العمل، يحدد فيها كل فريق دورة عمله، مع خادم MCP يتيح لوكلاء الذكاء الاصطناعي استلام المهام وتحديثها مباشرة.' },
     points: [
       { en: 'Built alone; it became the base of Minly’s SDLC platform, which replaced Jira and ClickUp.', ar: 'بنيتها وحدي، وأصبحت أساس منصة إدارة التطوير في Minly التي حلّت محل Jira وClickUp.' },
-      { en: 'NestJS and Postgres API, React web app and an MCP server in one repo.', ar: 'واجهة NestJS وPostgres وتطبيق ويب React وخادم MCP في مستودع واحد.' },
+      { en: 'NestJS and Postgres API, React web app and an MCP server in one repo.', ar: 'واجهة برمجية (API) بـ NestJS وPostgres وتطبيق ويب React وخادم MCP في مستودع واحد.' },
     ],
     stack: 'TypeScript · NestJS · PostgreSQL · React · MCP',
   },
@@ -604,8 +604,6 @@ const LIFE = {
 
 // "Why I love gamification": shown in every view.
 const GAMIFY = {
-  h: { en: 'Why I love gamification', ar: 'لماذا أحب التلعيب' },
-  hEng: { en: 'docs/gamification.md', ar: 'docs/gamification.md' },
   hGame: { en: 'Why this game exists', ar: 'لماذا توجد هذه اللعبة' },
   intro: { en: 'I believe almost anything gets better when it feels like a game, and learning most of all. Clear goals, quick feedback and visible progress turn “I should” into “one more level”.', ar: 'أؤمن بأن كل شيء تقريباً يصبح أفضل حين يبدو كلعبة، والتعلّم قبل كل شيء. الأهداف الواضحة والتغذية الراجعة السريعة والتقدّم المرئي تحوّل «يجب أن أفعل» إلى «مستوى واحد آخر».' },
   ideas: [
@@ -620,14 +618,13 @@ const GAMIFY = {
     { view: 'game', h: { en: 'This portfolio', ar: 'هذا الموقع' }, p: { en: 'The game view turns my career into quests, XP and achievements. Same facts, more fun.', ar: 'عرض اللعبة يحوّل مسيرتي إلى مهام ونقاط خبرة وإنجازات. الحقائق نفسها، بمتعة أكبر.' } },
   ],
   outro: { en: 'It helps with onboarding, training, habits and team rituals too: wherever people need to keep going, a little play goes a long way.', ar: 'ويفيد أيضاً في تهيئة الموظفين الجدد والتدريب والعادات وطقوس الفريق: أينما احتاج الناس إلى الاستمرار، يصنع قليل من اللعب فرقاً كبيراً.' },
-  tryGame: { en: 'Try the game view', ar: 'جرّب عرض اللعبة' },
   playing: { en: 'You’re playing it right now', ar: 'أنت تلعبها الآن' },
   open: { en: 'See the project', ar: 'اعرض المشروع' },
 };
 
 // "Ask me about my work": target is the element id the page scrolls to.
 const QA = [
-  { target: 'p-valeo', q: { en: 'Why is there a game mode?', ar: 'لماذا يوجد وضع اللعبة؟' }, a: { en: 'Because I love gamification. Clear goals, quick feedback and visible progress help with almost everything, learning most of all. My graduation project with Valeo Egypt was a game that helps employees level up their skills.', ar: 'لأنني أحب التلعيب. الأهداف الواضحة والتغذية الراجعة السريعة والتقدّم المرئي تساعد في كل شيء تقريباً، والتعلّم قبل كل شيء. كان مشروع تخرجي مع Valeo مصر لعبة تساعد الموظفين على رفع مستوى مهاراتهم.' } },
+  { target: 'p-valeo', game: 'fun', q: { en: 'Why is there a game mode?', ar: 'لماذا يوجد وضع اللعبة؟' }, a: { en: 'Because I love gamification. Clear goals, quick feedback and visible progress help with almost everything, learning most of all. My graduation project with Valeo Egypt was a game that helps employees level up their skills.', ar: 'لأنني أحب التلعيب. الأهداف الواضحة والتغذية الراجعة السريعة والتقدّم المرئي تساعد في كل شيء تقريباً، والتعلّم قبل كل شيء. كان مشروع تخرجي مع Valeo مصر لعبة تساعد الموظفين على رفع مستوى مهاراتهم.' } },
   { target: 'co-minly', q: { en: 'What do you do now?', ar: 'ماذا تعمل حالياً؟' }, a: { en: 'I’m a senior engineer and squad lead at Minly. My squad is part of the team building Olympus, a white-label real-estate platform for three property developers in Egypt and Saudi Arabia, and I work directly with the clients.', ar: 'أعمل مهندساً أول وقائد فريق في Minly. فريقي جزء من الفريق الذي يبني Olympus، منصة عقارية متعددة العلامات لثلاث شركات تطوير في مصر والسعودية، وأعمل مباشرة مع العملاء.' } },
   { target: 'co-minly', q: { en: 'What is Minly?', ar: 'ما هي Minly؟' }, a: { en: 'Think Cameo for the Middle East: fans book personalized video messages from their favorite stars. Minly also builds products for its sister companies, like the real-estate platform where I lead the website squad.', ar: 'تخيّل Cameo للشرق الأوسط: يطلب المعجبون رسائل فيديو مخصصة من نجومهم المفضلين. وتبني Minly أيضاً منتجات لشركاتها الشقيقة، مثل المنصة العقارية التي أقود فريق المواقع فيها.' } },
   { target: 'contact', q: { en: 'What role are you looking for?', ar: 'ما الدور الذي تبحث عنه؟' }, a: { en: 'A full-time Senior, Staff or Lead role where I own architecture and delivery, including Product Engineer and Forward Deployed Engineer roles. On-site or hybrid in Cairo or Alexandria, remote, or with relocation (Gulf, EU and beyond; EU Blue Card eligible); part-time and freelance work too.', ar: 'دور بدوام كامل بمستوى Senior أو Staff أو قيادي أتولى فيه البنية والتسليم، ومنها أدوار Product Engineer وForward Deployed Engineer. حضوري أو هجين في القاهرة أو الإسكندرية، أو عن بُعد، أو مع الانتقال (الخليج وأوروبا وغيرهما؛ مؤهل للبطاقة الزرقاء الأوروبية)، ودوام جزئي وعمل مستقل أيضاً.' } },

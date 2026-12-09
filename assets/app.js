@@ -33,7 +33,7 @@ const UI = {
   tracking: { en: 'Tracking no.', ar: 'رقم التتبع' },
   from: { en: 'From', ar: 'من' }, fromV: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
   now: { en: 'Currently at', ar: 'حالياً في' }, nowV: { en: 'Minly, leading a squad', ar: 'Minly، أقود فريقاً' },
-  to: { en: 'Open to', ar: 'منفتح على' }, toV: { en: 'Full-time: on-site or hybrid in Cairo or Alexandria, remote, or with relocation (Gulf, EU, beyond). Part-time and freelance too. EU Blue Card eligible.', ar: 'دوام كامل: حضوري أو هجين في القاهرة أو الإسكندرية، أو عن بُعد، أو مع الانتقال (الخليج وأوروبا وغيرهما). ودوام جزئي وعمل مستقل أيضاً. مؤهل للبطاقة الزرقاء الأوروبية.' },
+  to: { en: 'Open to', ar: 'متاح لـ' }, toV: { en: 'Full-time: on-site or hybrid in Cairo or Alexandria, remote, or with relocation (Gulf, EU, beyond). Part-time and freelance too. EU Blue Card eligible.', ar: 'دوام كامل: حضوري أو هجين في القاهرة أو الإسكندرية، أو عن بُعد، أو مع الانتقال (الخليج وأوروبا وغيرهما). ودوام جزئي وعمل مستقل أيضاً. مؤهل للبطاقة الزرقاء الأوروبية.' },
   status: { en: 'Status', ar: 'الحالة' }, statusV: { en: 'Open to the next stop', ar: 'متاح للمحطة التالية' },
   routeH: { en: 'Career, tracked', ar: 'المسار المهني' },
   routeIntro: { en: 'Every stop on the route so far. Tap one to jump to it.', ar: 'كل المحطات حتى الآن. اضغط على أي محطة للانتقال إليها.' },
@@ -146,28 +146,23 @@ function renderBar() {
 
 const footHtml = () => `<div class="wrap"><nav class="hire" aria-label="${t(UI.hireFor)}"><b>${t(UI.hireFor)}:</b> ${HIRE_LINKS.map(l => `<a href="${l.href}">${t(l.label)}</a>`).join('')}</nav><p>© Bassam Zakaria · ${t(UI.footer)}</p></div>`;
 
-/* ---------- why gamification (all views) ---------- */
+/* ---------- why this game exists (game view only) ---------- */
 function renderFun() {
   $('fun').hidden = !isGame();
   if (!isGame()) { $('fun').innerHTML = ''; return; }
-  $('hero').after($('fun'));
-  const h = isGame() ? GAMIFY.hGame : isEng() ? GAMIFY.hEng : GAMIFY.h;
   const used = GAMIFY.used.map(u => {
-    const action = u.view
-      ? (isGame() ? `<span class="fun-now">▶ ${t(GAMIFY.playing)}</span>` : `<button class="btn primary" type="button" data-mode="game">${ICON.gamepad}${t(GAMIFY.tryGame)}</button>`)
-      : `<a class="btn" href="#${u.target}" data-jump="${u.target}">${t(GAMIFY.open)}</a>`;
+    const action = u.view ? `<span class="fun-now">▶ ${t(GAMIFY.playing)}</span>` : `<a class="btn" href="#${u.target}" data-jump="${u.target}">${t(GAMIFY.open)}</a>`;
     return `<div class="fun-used rv${u.highlight ? ' hl' : ''}">${u.highlight ? `<span class="impact">${t(u.highlight)}</span>` : ''}<h4>${t(u.h)}</h4><p>${t(u.p)}</p>${action}</div>`;
   }).join('');
   $('fun').innerHTML = `<div class="wrap">
-    <h2${isGame() ? ' class="pix"' : ''}>${t(h)}</h2>
-    ${isGame() ? `<p class="wip-banner" role="note"><b>${t(UI.wip)}</b> ${t(GUI.wipNote)}</p>` : ''}
+    <h2 class="pix">${t(GAMIFY.hGame)}</h2>
+    <p class="wip-banner" role="note"><b>${t(UI.wip)}</b> ${t(GUI.wipNote)}</p>
     <p class="intro fun-intro">${t(GAMIFY.intro)}</p>
     <div class="fun-ideas">${GAMIFY.ideas.map(x => `<div class="fun-idea rv"><span class="fi" aria-hidden="true">${x.icon}</span><h3>${t(x.h)}</h3><p>${t(x.p)}</p></div>`).join('')}</div>
     <h3 class="fun-sub">${t(GAMIFY.usedH)}</h3>
     <div class="fun-uses">${used}</div>
     <p class="fun-outro">${t(GAMIFY.outro)}</p>
   </div>`;
-  $('fun').querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { setView(b.dataset.mode); scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' }); });
   $('fun').querySelectorAll('[data-jump]').forEach(a => a.onclick = e => { e.preventDefault(); jump(a.dataset.jump); });
 }
 
@@ -214,7 +209,7 @@ function renderModes() {
   $('modes').querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
     const y = $('modes').getBoundingClientRect().top, m = b.dataset.mode;
     setView(m);
-    scrollBy(0, $('modes').getBoundingClientRect().top - y);
+    scrollBy({ top: $('modes').getBoundingClientRect().top - y, behavior: 'instant' });
     $('modes').querySelector(`[data-mode="${m}"]`)?.focus({ preventScroll: true });
   });
 }
@@ -367,7 +362,7 @@ function cardRecruiter(p, c) {
   return `<div class="card rv${p.flow ? ' wide' : ''}${p.highlight ? ' hl' : ''}" id="p-${p.id}" data-cats="${p.cats.join(' ')}"${extra}>
     <div class="top">
       <span class="impact">${t(p.impact)}</span>
-      <${c && c.groups ? 'h5' : 'h4'}>${t(p.name)}</${c && c.groups ? 'h5' : 'h4'}>
+      <${cardTag(c, p)}>${t(p.name)}</${cardTag(c, p)}>
       <p class="tag">${t(p.tagline)}</p>
       <p class="myrole">${t(p.role)}</p>
     </div>
@@ -488,14 +483,16 @@ const groupedList = (groups, items, list, hTag) => {
   const sub = hTag === 'h3' ? 'h4' : 'h5';
   const block = (g, tag) => `<div class="pgroup"><${tag} class="pg-h${isGame() ? ' pix' : ''}">${t(g.title)}</${tag}><p class="pg-intro">${t(g.intro)}</p>${list(items.filter(p => p.group === g.id))}</div>`;
   const used = groups.filter(g => items.some(p => p.group === g.id));
+  console.assert(items.every(p => groups.some(g => g.id === p.group)), 'project without a known group');
   return used.map((g, i) => {
     if (!g.part) return block(g, hTag);
-    if (used[i - 1]?.part === g.part) return '';
+    if (used.findIndex(x => x.part === g.part) !== i) return '';
     const kids = used.filter(x => x.part === g.part).map(x => block(x, sub)).join('');
     return `<div class="pgroup ppart"><${hTag} class="pg-h${isGame() ? ' pix' : ''}">${t(g.part.title)}</${hTag}><p class="pg-intro">${t(g.part.intro)}</p>${kids}</div>`;
   }).join('');
 };
 const sideGroups = list => groupedList(SIDE_GROUPS, SIDE, list, 'h3');
+const cardTag = (c, p) => !c?.groups ? 'h4' : c.groups.find(g => g.id === p.group)?.part ? 'h6' : 'h5';
 const projectList = (c, list) => c.groups ? groupedList(c.groups, c.projects, list, 'h4') : list(c.projects);
 function renderSide() {
   if (isGame()) return gameSide();
@@ -589,7 +586,7 @@ function answer(item, btn) {
   answerEl.innerHTML = `<p class="aq"></p><p class="typing"></p>`;
   answerEl.querySelector('.aq').textContent = t(item.q);
   const m = answerEl.querySelector('.typing'), text = t(item.a);
-  const done = () => { clearInterval(typing); typing = null; m.textContent = text; m.classList.remove('typing'); setTimeout(() => jump(item.target), 400); };
+  const done = () => { clearInterval(typing); typing = null; m.textContent = text; m.classList.remove('typing'); setTimeout(() => jump(isGame() && item.game ? item.game : item.target), 400); };
   if (reduceMotion.matches) return done();
   let i = 0; typing = setInterval(() => { i += 3; m.textContent = text.slice(0, i); if (i >= text.length) done(); }, 16);
 }
