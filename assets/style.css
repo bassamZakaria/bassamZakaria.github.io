@@ -179,6 +179,9 @@ h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin: 0 0 8px; font-
 
 /* company blocks */
 .company { margin-bottom: 64px; }
+:root:not([data-view="engineer"]) .company { background: color-mix(in srgb, var(--ink) 4%, var(--paper)); border: 1px solid var(--line); border-radius: 26px; padding: 22px; margin-bottom: 40px; }
+@media (max-width: 600px) { :root:not([data-view="engineer"]) .company { padding: 12px; border-radius: 20px; margin-bottom: 28px; } }
+:root[data-view="game"] .company { border-width: 2px; border-radius: 10px; }
 .co-head { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px; box-shadow: var(--shadow); }
 .co-mark { width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; font-weight: 800; font-size: 26px; font-stretch: 115%; background: var(--ink); color: var(--paper); }
 .co-head .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
@@ -476,11 +479,6 @@ footer { padding: 36px 0 110px; color: var(--muted); font-size: 14px; }
 /* plain-text profile shown before the script runs (for crawlers and no-JS visitors) */
 .static-hero { padding: 56px 0 24px; max-width: 760px; display: grid; gap: 10px; }
 .static-hero h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.05; }
-
-/* Minly: selected projects first, the rest behind "Show all" */
-.more-row { display: flex; justify-content: center; margin-top: 18px; }
-.more-row[hidden] { display: none; }
-.btn.more { white-space: nowrap; }
 
 /* view switcher (under the hero) */
 #modes { padding-block: 28px 0; }

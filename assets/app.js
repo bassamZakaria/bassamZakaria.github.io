@@ -48,8 +48,6 @@ const UI = {
   aboutCo: { en: 'About the company', ar: 'عن الشركة' },
   projectsAt: { en: 'Projects', ar: 'المشاريع' },
   details: { en: 'Details', ar: 'التفاصيل' },
-  showAll: { en: 'Show all {n} projects', ar: 'اعرض كل المشاريع ({n})' },
-  showFewer: { en: 'Show fewer', ar: 'اعرض أقل' },
   stackL: { en: 'Stack', ar: 'التقنيات' },
   private: { en: 'Private code', ar: 'الكود خاص' },
   viewCode: { en: 'View code', ar: 'عرض الكود' },
@@ -90,7 +88,6 @@ const UI = {
 let lang = Lang.EN;
 let view = View.RECRUITER;
 const filters = {};
-const expanded = {};
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const t = v => (v == null ? '' : typeof v === 'string' ? v : v[lang] ?? v.en);
 const ext = href => `href="${href}" target="_blank" rel="noopener"`;
@@ -353,13 +350,12 @@ function flowDiagram() {
 
 function cardRecruiter(p, c) {
   const code = p.private ? `<span class="private">${t(UI.private)}</span>` : '';
-  const extra = c && c.featured && !c.featured.includes(p.id) ? ' data-extra' : '';
   const body = `${videoList(p.videos)}
       ${p.flow ? flowDiagram() : ''}
       ${p.points.length ? `<ul>${p.points.map(x => `<li>${t(x)}</li>`).join('')}</ul>` : ''}
       <p class="stack">${p.stack}</p>
       <div class="links">${linkList(p.links)}${code}</div>`;
-  return `<div class="card rv${p.flow ? ' wide' : ''}${p.highlight ? ' hl' : ''}" id="p-${p.id}" data-cats="${p.cats.join(' ')}"${extra}>
+  return `<div class="card rv${p.flow ? ' wide' : ''}${p.highlight ? ' hl' : ''}" id="p-${p.id}" data-cats="${p.cats.join(' ')}">
     <div class="top">
       <span class="impact">${t(p.impact)}</span>
       <${cardTag(c, p)}>${t(p.name)}</${cardTag(c, p)}>
@@ -393,14 +389,7 @@ function filterBar(id, projects) {
 }
 function applyFilter(id) {
   const cur = filters[id] || 'all';
-  const open = expanded[id] || cur !== 'all';
-  document.querySelectorAll(`[data-scope="${id}"] [data-cats]`).forEach(el => { el.hidden = (cur !== 'all' && !el.dataset.cats.split(' ').includes(cur)) || (!open && el.hasAttribute('data-extra')); });
-  document.querySelectorAll(`[data-more="${id}"]`).forEach(b => {
-    const co = COMPANIES.find(x => x.id === id);
-    b.parentElement.hidden = cur !== 'all';
-    b.textContent = expanded[id] ? t(UI.showFewer) : t(UI.showAll).replace('{n}', co.projects.length);
-    b.setAttribute('aria-expanded', String(!!expanded[id]));
-  });
+  document.querySelectorAll(`[data-scope="${id}"] [data-cats]`).forEach(el => { el.hidden = (cur !== 'all' && !el.dataset.cats.split(' ').includes(cur)); });
   document.querySelectorAll(`[data-scope="${id}"] .pgroup`).forEach(g => { g.hidden = ![...g.querySelectorAll('[data-cats]')].some(el => !el.hidden); });
   document.querySelectorAll(`[data-filter^="${id}:"]`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter.endsWith(':' + cur))));
 }
@@ -422,7 +411,6 @@ function companyRecruiter(c) {
     <div data-scope="${c.id}">
       ${filterBar(c.id, c.projects)}
       ${projectList(c, items => `<div class="grid">${items.map(p => cardRecruiter(p, c)).join('')}</div>`)}
-      ${c.featured ? `<div class="more-row"><button class="btn more" type="button" data-more="${c.id}" aria-expanded="false"></button></div>` : ''}
     </div>
   </div>`;
 }
@@ -469,11 +457,6 @@ function renderWork() {
   </div>`;
   $('work').querySelectorAll('[data-filter]').forEach(b => b.onclick = () => {
     const [id, cat] = b.dataset.filter.split(':'); filters[id] = cat; applyFilter(id);
-  });
-  $('work').querySelectorAll('[data-more]').forEach(b => b.onclick = () => {
-    const id = b.dataset.more; expanded[id] = !expanded[id]; applyFilter(id);
-    if (!expanded[id]) $('co-' + id)?.querySelector('.grid')?.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
-    observe();
   });
   COMPANIES.forEach(c => applyFilter(c.id));
 }
@@ -594,7 +577,7 @@ function jump(id) {
   const el = $(id); if (!el) return;
   if (el.tagName === 'DETAILS') el.open = true;
   const card = el.closest('.card'); const det = card?.querySelector('details'); if (det) det.open = true;
-  const scope = el.closest('[data-scope]'); if (scope && el.hidden) { const id = scope.dataset.scope; filters[id] = 'all'; if (el.hasAttribute('data-extra')) expanded[id] = true; applyFilter(id); }
+  const scope = el.closest('[data-scope]'); if (scope && el.hidden) { const id = scope.dataset.scope; filters[id] = 'all'; applyFilter(id); }
   el.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
   el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
 }

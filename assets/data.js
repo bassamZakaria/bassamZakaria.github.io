@@ -32,7 +32,6 @@ const STATS = [
 const COMPANIES = [
   {
     id: 'minly', kind: Kind.NOW, pr: 2021,
-    featured: ['shoutouts', 'apps', 'olympus', 'ora', 'nawy', 'kenzz', 'flow', 'agents'],
     groups: [
       { id: WorkGroup.PRODUCTS, title: { en: 'Minly products', ar: 'منتجات Minly' }, intro: { en: 'The apps and features fans and stars use every day.', ar: 'التطبيقات والميزات التي يستخدمها المعجبون والنجوم يومياً.' } },
       { id: WorkGroup.SAAS, part: SOFTWARE_HOUSE, title: { en: 'SaaS platform', ar: 'منصة SaaS' }, intro: { en: 'Olympus, the white-label real-estate platform Minly builds and runs for property developers.', ar: 'Olympus، المنصة العقارية متعددة العلامات التي تبنيها Minly وتديرها لشركات التطوير العقاري.' } },
