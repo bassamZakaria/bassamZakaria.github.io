@@ -394,8 +394,9 @@ function gameWork() {
         <p class="about"><b>${t(GUI.lore)}:</b> ${t(c.about)}</p>
         <div class="links">${linkList(c.links)}</div>
         ${c.videos ? `<div class="co-videos">${videoList(c.videos)}</div>` : ''}
+        ${collapseBtn(c)}
       </div>
-      <div data-scope="${c.id}">${projectList(c, items => `<div class="quests">${items.map(p => questCard(p, p.id === c.projects[0].id, cardTag(c, p))).join('')}</div>`)}</div>
+      <div data-scope="${c.id}" ${bodyAttrs(c)}>${projectList(c, items => `<div class="quests">${items.map(p => questCard(p, p.id === c.projects[0].id, cardTag(c, p))).join('')}</div>`)}</div>
     </div>`).join('')}
   </div>`;
   bindQuests($('work'));
@@ -451,7 +452,7 @@ function cabHtml(m) {
   const s = GUI.minis[m.id], q = allQuests().find(p => p.id === m.quest);
   return `<div class="cab rv" id="cab-${m.id}">
     <div class="cab-head"><span class="cab-icon" aria-hidden="true">${m.icon}</span>
-      <div class="cab-title"><h3 class="pix">${t(s.name)}</h3><p class="cab-based">${t(GUI.basedOn)}: <a href="#p-${m.quest}">${t(q.name)}</a></p></div>
+      <div class="cab-title"><h3 class="pix">${t(s.name)}</h3><p class="cab-based">${t(GUI.basedOn)}: <a href="#p-${m.quest}" data-jump="p-${m.quest}">${t(q.name)}</a></p></div>
       <span class="cab-best pix" data-best>${t(GUI.best)} ${best[m.id] || 0}</span></div>
     <p class="cab-how">${t(s.how)}</p>
     <div class="screen" data-screen>${titleScreen(m)}</div>

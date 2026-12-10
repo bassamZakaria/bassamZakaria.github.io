@@ -46,6 +46,9 @@ const UI = {
   workHEng: { en: 'Pull requests', ar: 'طلبات الدمج' },
   workIntroEng: { en: 'My career as PRs. Click a commit to read the diff (in plain English, promise).', ar: 'مسيرتي على شكل طلبات دمج. اضغط على أي commit لقراءة التفاصيل.' },
   aboutCo: { en: 'About the company', ar: 'عن الشركة' },
+  hideProjects: { en: 'Hide projects', ar: 'إخفاء المشاريع' },
+  showProjects: { en: 'Show {n} projects', ar: 'عرض المشاريع ({n})' },
+  showProject: { en: 'Show project', ar: 'عرض المشروع' },
   projectsAt: { en: 'Projects', ar: 'المشاريع' },
   details: { en: 'Details', ar: 'التفاصيل' },
   stackL: { en: 'Stack', ar: 'التقنيات' },
@@ -88,6 +91,7 @@ const UI = {
 let lang = Lang.EN;
 let view = View.RECRUITER;
 const filters = {};
+const collapsed = {};
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const t = v => (v == null ? '' : typeof v === 'string' ? v : v[lang] ?? v.en);
 const ext = href => `href="${href}" target="_blank" rel="noopener"`;
@@ -160,7 +164,6 @@ function renderFun() {
     <div class="fun-uses">${used}</div>
     <p class="fun-outro">${t(GAMIFY.outro)}</p>
   </div>`;
-  $('fun').querySelectorAll('[data-jump]').forEach(a => a.onclick = e => { e.preventDefault(); jump(a.dataset.jump); });
 }
 
 /* ---------- about me + off the clock (all views) ---------- */
@@ -332,6 +335,20 @@ document.addEventListener('click', e => {
   f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
   f.className = 'yt-frame'; b.replaceWith(f);
 });
+const toggleLabel = c => !collapsed[c.id] ? t(UI.hideProjects) : c.projects.length === 1 ? t(UI.showProject) : t(UI.showProjects).replace('{n}', c.projects.length);
+const collapseBtn = c => `<button class="btn co-toggle" type="button" data-collapse="${c.id}" aria-controls="body-${c.id}" aria-expanded="${!collapsed[c.id]}">${toggleLabel(c)}</button>`;
+const bodyAttrs = c => `id="body-${c.id}"${collapsed[c.id] ? ' hidden' : ''}`;
+function setCollapsed(id, v) {
+  collapsed[id] = v;
+  const c = COMPANIES.find(x => x.id === id);
+  const b = document.querySelector(`[data-collapse="${id}"]`); if (b) { b.setAttribute('aria-expanded', String(!v)); b.textContent = toggleLabel(c); }
+  const body = $('body-' + id); if (body) body.hidden = v;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-collapse]'); if (!b) return;
+  setCollapsed(b.dataset.collapse, !collapsed[b.dataset.collapse]);
+});
+document.addEventListener('click', e => { const a = e.target.closest('[data-jump]'); if (!a) return; e.preventDefault(); jump(a.dataset.jump); });
 const linkList = links => (links || []).map(l => `<a ${ext(l.href)}>${t(l.label)}</a>`).join('');
 
 function flowDiagram() {
@@ -406,9 +423,10 @@ function companyRecruiter(c) {
         <p class="about"><span class="sr">${t(UI.aboutCo)}: </span>${t(c.about)}</p>
         <div class="links">${linkList(c.links)}</div>
         ${c.videos ? `<div class="co-videos">${videoList(c.videos)}</div>` : ''}
+        ${collapseBtn(c)}
       </div>
     </div>
-    <div data-scope="${c.id}">
+    <div data-scope="${c.id}" ${bodyAttrs(c)}>
       ${filterBar(c.id, c.projects)}
       ${projectList(c, items => `<div class="grid">${items.map(p => cardRecruiter(p, c)).join('')}</div>`)}
     </div>
@@ -430,14 +448,17 @@ function companyEngineer(c) {
       <div class="pr-head">
         <p class="pr-title">feat(career): ${t(c.role)} @ ${t(c.org)} <span class="num">#${c.pr}</span></p>
         ${state}<span class="pr-meta">${meta} <code>${c.id}:main</code> ← <code>bassam:${c.id}</code> · ${t(c.when)}${open ? ` · ${t(UI.stillRunning)}` : ''}</span>
+        ${collapseBtn(c)}
       </div>
       <div class="pr-body">
         <div data-scope="${c.id}">
           <p class="pr-desc">${t(c.about)}</p>
           <div class="links" style="margin-bottom:14px">${linkList(c.links)}</div>
           ${c.videos ? `<div class="co-videos">${videoList(c.videos)}</div>` : ''}
-          ${filterBar(c.id, c.projects)}
-          ${projectList(c, items => `<div class="commits">${items.map(p => commitRow(p)).join('')}</div>`)}
+          <div ${bodyAttrs(c)}>
+            ${filterBar(c.id, c.projects)}
+            ${projectList(c, items => `<div class="commits">${items.map(p => commitRow(p)).join('')}</div>`)}
+          </div>
         </div>
         <aside>
           <div class="checks"><div class="ch-h">${t(open ? UI.checksRun : UI.checksH)}</div>${checks}</div>
@@ -575,6 +596,7 @@ function answer(item, btn) {
 }
 function jump(id) {
   const el = $(id); if (!el) return;
+  const co = el.closest('.company'); if (co && collapsed[co.id.slice(3)]) setCollapsed(co.id.slice(3), false);
   if (el.tagName === 'DETAILS') el.open = true;
   const card = el.closest('.card'); const det = card?.querySelector('details'); if (det) det.open = true;
   const scope = el.closest('[data-scope]'); if (scope && el.hidden) { const id = scope.dataset.scope; filters[id] = 'all'; applyFilter(id); }
