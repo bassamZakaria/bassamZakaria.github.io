@@ -1,6 +1,6 @@
 # Bassam Zakaria
 
-> Full-Stack Engineer, Squad Lead and Product Engineer at Minly (Cairo, Egypt). 10 years building products end to end: web, back-end, mobile and cloud, working directly with clients. Main work: Minly Live (MENA's first interactive online concert platform, ~60,000 fans; web front-end and the events back-office revamp), Olympus (white-label real-estate platform for three developer brands; owns its website) and, at Pixelogic, the media systems behind deliveries to Netflix, Disney, Sony Pictures, Amazon and Apple. Stack: React, Next.js, React Native, native iOS/Android, NestJS, Node.js, TypeScript, AWS.
+> Full-Stack Engineer, Squad Lead and Product Engineer at Minly (Cairo, Egypt). 10 years building products end to end: web, back-end, mobile and cloud, working directly with clients. Main work: Minly Live (MENA's first interactive online concert platform, ~60,000 fans; web front-end and the events back-office revamp), Olympus (white-label real-estate platform for three developer brands; owns its website) and, at Pixelogic, the media systems behind deliveries for Netflix, Disney, Sony Pictures, Amazon and Apple. Stack: React, Next.js, React Native, native iOS/Android, NestJS, Node.js, TypeScript, AWS.
 
 ## Links
 - [Portfolio](https://bassamzakaria.github.io/): companies and projects

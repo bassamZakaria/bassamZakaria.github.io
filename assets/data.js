@@ -139,7 +139,7 @@ const COMPANIES = [
         name: { en: 'Minly Live', ar: 'Minly Live' },
         tagline: { en: 'MENA’s first interactive online concert platform: fans join live shows and interact in real time.', ar: 'أول منصة حفلات تفاعلية عبر الإنترنت في المنطقة: يحضر المعجبون العروض مباشرة ويتفاعلون لحظياً.' },
         impact: { en: '~60,000 fans live', ar: 'نحو 60 ألف معجب مباشرة' },
-        role: { en: 'Web front-end · events back-office revamp', ar: 'واجهة الويب · تطوير إدارة الفعاليات' },
+        role: { en: 'Web front-end · events back-office revamp', ar: 'واجهة الويب · تطوير لوحة إدارة الفعاليات' },
         points: [
           { en: 'Delivered the web front-end that about 60,000 fans used to watch live.', ar: 'سلّمت واجهة الويب التي تابع من خلالها نحو 60 ألف معجب العرض مباشرة.' },
           { en: 'Revamped how admins run events in the back office (event data and chat management), starting from where their workflow got stuck.', ar: 'أعدت تصميم طريقة إدارة المشرفين للفعاليات في لوحة التحكم (بيانات الفعاليات وإدارة المحادثات)، بدءاً من النقطة التي كان يتعطل عندها عملهم.' },
@@ -551,7 +551,7 @@ const SKILLS = [
   { group: { en: 'Cloud & DevOps', ar: 'السحابة وDevOps' }, items: ['AWS Lambda', 'ECS', 'SQS', 'Cognito', 'S3', 'CloudFront', 'Docker', 'Terraform', 'GitHub Actions'] },
   { group: { en: 'Architecture & testing', ar: 'البنية والاختبار' }, items: ['System design', 'White-label / multi-tenant', 'Nx monorepo', 'Headless CMS', 'Server-driven UI', 'Pact', 'Jest', 'Cypress', 'Playwright'] },
   { group: { en: 'AI', ar: 'الذكاء الاصطناعي' }, items: ['OpenAI API', 'Arabic/English LLMs', 'Human in the loop', 'Claude Code', 'MCP', 'AI agents'] },
-  { group: { en: 'Product & leadership', ar: 'المنتج والقيادة' }, items: [{ en: 'Product ownership', ar: 'ملكية المنتج' }, { en: 'Working directly with clients', ar: 'العمل المباشر مع العملاء' }, { en: 'Back-office & admin UX', ar: 'تجربة لوحات التحكم' }, { en: 'Squad leadership', ar: 'قيادة الفريق' }, { en: 'Client requirements', ar: 'متطلبات العملاء' }, { en: 'Sprint planning', ar: 'تخطيط السبرنت' }, { en: '1:1s & mentoring', ar: 'الاجتماعات الفردية والإرشاد' }, { en: 'Hiring interviews', ar: 'مقابلات التوظيف' }] },
+  { group: { en: 'Product & leadership', ar: 'المنتج والقيادة' }, items: [{ en: 'Product ownership', ar: 'امتلاك المنتج وإدارته' }, { en: 'Working directly with clients', ar: 'العمل المباشر مع العملاء' }, { en: 'Back-office & admin UX', ar: 'تجربة لوحات التحكم' }, { en: 'Squad leadership', ar: 'قيادة الفريق' }, { en: 'Client requirements', ar: 'متطلبات العملاء' }, { en: 'Sprint planning', ar: 'تخطيط السبرنت' }, { en: '1:1s & mentoring', ar: 'الاجتماعات الفردية والإرشاد' }, { en: 'Hiring interviews', ar: 'مقابلات التوظيف' }] },
 ];
 
 
