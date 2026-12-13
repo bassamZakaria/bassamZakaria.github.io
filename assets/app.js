@@ -83,7 +83,7 @@ const UI = {
     fan: { en: 'Fan sends a message', ar: 'معجب يرسل رسالة' }, api: { en: 'WebSocket API', ar: 'واجهة WebSocket' },
     lambda: { en: 'Moderation Lambda', ar: 'Lambda الإشراف' }, model: { en: 'GPT + AR/EN model', ar: 'GPT + نموذج عربي/إنجليزي' },
     admin: { en: 'Admin reviews flag', ar: 'مشرف يراجع' }, decide: { en: 'Allow or block', ar: 'سماح أو حظر' },
-    room: { en: 'Chat room', ar: 'غرفة المحادثة' }, learns: { en: 'learns from the decision', ar: 'يتعلم من القرار' },
+    room: { en: 'Chat room', ar: 'غرفة المحادثة' }
   },
 };
 
@@ -356,8 +356,6 @@ function flowDiagram() {
   return `<div class="flowd" role="img" aria-label="${t(f.fan)} → ${t(f.api)} → ${t(f.lambda)} → ${t(f.model)} → ${t(f.admin)} → ${t(f.decide)} → ${t(f.room)}">
     <svg viewBox="0 0 640 200" direction="ltr">
       <path id="fp" class="e" d="M146 40 H170 M302 40 H326 M458 40 H482 M548 60 V130 M482 150 H458 M326 150 H302 M170 150 H80 V60"/>
-      <path class="e" d="M392 130 C392 110 392 85 392 60" style="stroke:var(--signal)"/>
-      <text x="400" y="100" style="font-size:11px;fill:var(--muted)">${t(f.learns)}</text>
       ${n(14, 20, f.fan)}${n(170, 20, f.api)}${n(326, 20, f.lambda)}${n(482, 20, f.model)}
       ${n(482, 130, f.admin)}${n(326, 130, f.decide)}${n(170, 130, f.room)}
       <circle class="pkt" r="6"><animateMotion dur="7s" repeatCount="indefinite" path="M80 40 H548 V150 H80 Z"/></circle>
