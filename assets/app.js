@@ -8,10 +8,10 @@ const UI = {
   photoAlt: { en: 'Photo of Bassam Zakaria', ar: 'صورة بسام زكريا' },
   playVideo: { en: 'Play video', ar: 'تشغيل الفيديو' },
   name: { en: 'Bassam Zakaria', ar: 'بسام زكريا' },
-  role: { en: 'Senior Software Engineer & Squad Lead · Full-Stack Developer (Frontend & Backend)', ar: 'مهندس برمجيات أول وقائد فريق · مطوّر Full-Stack (واجهات وخلفية)' },
+  role: { en: 'Full-Stack Engineer · Squad Lead · Product Engineer · web, back-end, mobile & cloud', ar: 'مهندس Full-Stack · قائد فريق · مهندس منتج · الويب والخلفية والموبايل والسحابة' },
   seekingK: { en: 'Looking for', ar: 'أبحث عن' },
   seeking: { en: 'Senior, Staff or Lead engineering roles, including Product Engineer and Forward Deployed Engineer.', ar: 'أدوار هندسية بمستوى Senior أو Staff أو قيادية، ومنها Product Engineer وForward Deployed Engineer.' },
-  pitch: { en: 'I build web and mobile products and lead the teams that ship them. 9+ years, from the systems behind Hollywood’s localization to a real-estate platform that runs three developer brands from one codebase. Today I lead a squad at Minly.', ar: 'أبني منتجات الويب والموبايل وأقود الفرق التي تطلقها. أكثر من 9 سنوات، من الأنظمة التي تدير ترجمة أعمال هوليوود إلى منصة عقارية تخدم ثلاث علامات من قاعدة كود واحدة. أقود اليوم فريقاً في Minly.' },
+  pitch: { en: 'I build products end to end (front-end, back-end, mobile and cloud) and work directly with clients to decide what to build. 10 years, from Minly Live, MENA’s first interactive concert platform (~60,000 fans), to a white-label real-estate platform that runs three developer brands from one codebase, and before that the systems behind Hollywood deliveries to Netflix, Disney and Sony. Today I lead a squad at Minly and own the real-estate website.', ar: 'أبني المنتجات من البداية للنهاية (الواجهات والخلفية والموبايل والسحابة) وأعمل مباشرة مع العملاء لتحديد ما نبنيه. 10 سنوات، من Minly Live، أول منصة حفلات تفاعلية في المنطقة (نحو 60 ألف معجب)، إلى منصة عقارية تخدم ثلاث علامات من قاعدة كود واحدة، وقبل ذلك الأنظمة التي سلّمت أعمال هوليوود إلى Netflix وDisney وSony. أقود اليوم فريقاً في Minly وأنا مسؤول عن الموقع العقاري.' },
   langBtn: { en: 'عربي', ar: 'English' },
   views: { [View.RECRUITER]: { en: 'Recruiter', ar: 'التوظيف' }, [View.ENGINEER]: { en: 'Engineer', ar: 'المهندسون' }, [View.GAME]: { en: 'Game', ar: 'اللعبة' } },
   themeToDark: { en: 'Switch to dark theme', ar: 'التبديل إلى الوضع الداكن' },
@@ -74,7 +74,6 @@ const UI = {
   mergeP: { en: 'Merging is blocked: waiting for a review from you. Approving opens an email to me.', ar: 'الدمج متوقف: بانتظار مراجعتك. الموافقة تفتح رسالة بريد إليّ.' },
   mergeBtn: { en: 'Approve & merge', ar: 'موافقة ودمج' },
   footer: { en: 'Plain HTML, CSS and JS on GitHub Pages. No frameworks were harmed.', ar: 'HTML وCSS وJS على GitHub Pages، بلا أطر عمل.' },
-  hireFor: { en: 'Hire me for', ar: 'وظّفني في' },
   ask: { en: 'Ask me about my work', ar: 'اسألني عن عملي' },
   askShort: { en: 'Ask me', ar: 'اسألني' },
   askHint: { en: 'Pick a question; the page jumps to where it happened.', ar: 'اختر سؤالاً وستنتقل الصفحة إلى مكانه.' },
@@ -145,7 +144,7 @@ function renderBar() {
   }
 }
 
-const footHtml = () => `<div class="wrap"><nav class="hire" aria-label="${t(UI.hireFor)}"><b>${t(UI.hireFor)}:</b> ${HIRE_LINKS.map(l => `<a href="${l.href}">${t(l.label)}</a>`).join('')}</nav><p>© Bassam Zakaria · ${t(UI.footer)}</p></div>`;
+const footHtml = () => `<div class="wrap"><p>© Bassam Zakaria · ${t(UI.footer)}</p></div>`;
 
 /* ---------- why this game exists (game view only) ---------- */
 function renderFun() {
@@ -223,7 +222,7 @@ function renderHero() {
   const left = `<div class="rv">
       ${isEng() ? `<div class="badges">
         <span class="badge"><span>build</span><span>passing</span></span>
-        <span class="badge b"><span>experience</span><span>9+ years</span></span>
+        <span class="badge b"><span>experience</span><span>10 years</span></span>
         <span class="badge y"><span>brands</span><span>3 · 1 repo</span></span>
         <span class="badge p"><span>license</span><span>hire-me</span></span>
       </div>
@@ -646,8 +645,8 @@ function render() {
   observe();
 }
 const HEAD = {
-  en: { url: 'https://bassamzakaria.github.io/', title: 'Bassam Zakaria · Senior React & Node.js Engineer, Squad Lead', desc: 'Bassam Zakaria, senior React, Next.js and Node.js engineer and squad lead in Cairo. 9+ years in web, mobile, media software and ERP. Open to on-site, hybrid and remote roles.' },
-  ar: { url: 'https://bassamzakaria.github.io/?lang=ar', title: 'بسام زكريا · مهندس برمجيات أول وقائد فريق', desc: 'بسام زكريا، مهندس برمجيات أول وقائد فريق في القاهرة، بخبرة تزيد على 9 سنوات في بناء منتجات الويب والموبايل باستخدام React وNext.js وReact Native وNestJS.' },
+  en: { url: 'https://bassamzakaria.github.io/', title: 'Bassam Zakaria · Full-Stack Engineer, Squad Lead & Product Engineer', desc: 'Bassam Zakaria, full-stack engineer, squad lead and product engineer in Cairo: web, back-end, mobile and cloud, working directly with clients. 10 years. Open to on-site, hybrid and remote roles.' },
+  ar: { url: 'https://bassamzakaria.github.io/?lang=ar', title: 'بسام زكريا · مهندس Full-Stack، قائد فريق ومهندس منتج', desc: 'بسام زكريا، مهندس Full-Stack ومهندس منتج وقائد فريق في القاهرة: الويب والخلفية والموبايل والسحابة، ويعمل مباشرة مع العملاء. خبرة 10 سنوات.' },
 };
 function syncHead() {
   const h = HEAD[lang] || HEAD.en;

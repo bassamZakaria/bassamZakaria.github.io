@@ -1,6 +1,6 @@
 # Bassam Zakaria
 
-> Senior Software Engineer & Squad Lead at Minly (Cairo, Egypt). 9+ years building web and mobile products with React, Next.js, React Native, native iOS/Android (Java, Kotlin), NestJS, TypeScript and AWS. Headless CMS and Salesforce CRM integration on a white-label real-estate platform.
+> Full-Stack Engineer, Squad Lead and Product Engineer at Minly (Cairo, Egypt). 10 years building products end to end: web, back-end, mobile and cloud, working directly with clients. Main work: Minly Live (MENA's first interactive online concert platform, ~60,000 fans; web front-end and the events back office), Olympus (white-label real-estate platform for three developer brands; owns its website) and, at Pixelogic, the media systems behind deliveries to Netflix, Disney, Sony Pictures, Amazon and Apple. Stack: React, Next.js, React Native, native iOS/Android, NestJS, Node.js, TypeScript, AWS.
 
 ## Links
 - [Portfolio](https://bassamzakaria.github.io/): companies and projects
@@ -15,14 +15,6 @@
 ## About
 - From Alexandria, lives in Cairo. Arabic (native), English (fluent). Loves getting to know a client's or internal team's real problem and improving their workflow from the product side (e.g. revamping how Minly's internal team handles event data and chat management; the Olympus website). Big believer in gamification, especially for learning.
 - Off the clock: football, PlayStation, detective shows and anime.
-
-## Skill pages
-- [React & Next.js](https://bassamzakaria.github.io/react-nextjs-developer/)
-- [Node.js & NestJS](https://bassamzakaria.github.io/nodejs-nestjs-developer/)
-- [React Native & mobile](https://bassamzakaria.github.io/react-native-mobile-developer/)
-- [Media software](https://bassamzakaria.github.io/media-entertainment-software-engineer/)
-- [ERP & business software](https://bassamzakaria.github.io/erp-business-software-developer/)
-- [Real-estate software](https://bassamzakaria.github.io/real-estate-software-engineer/)
 
 ## Experience
 - Minly (2021 – present): squad lead on Olympus, a white-label real-estate platform for Grova, Noor Khuzam and ORA Developers; Minly Live (~60,000 fans, and its first concert broadcast live in cinemas across Saudi Arabia); AI chat moderation; native iOS and Android apps (100K+ installs); Video Shoutouts; Minly Learn; Flow.

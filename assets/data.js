@@ -22,7 +22,7 @@ const CATS = [
 ];
 
 const STATS = [
-  { n: 9, suffix: '+', label: { en: 'years shipping products', ar: 'سنوات من إطلاق المنتجات' } },
+  { n: 10, suffix: '', label: { en: 'years shipping products', ar: 'سنوات من إطلاق المنتجات' } },
   { n: 3, suffix: '', label: { en: 'developer brands on one codebase', ar: 'علامات عقارية على قاعدة كود واحدة' } },
   { n: 60, suffix: 'K', prefix: '~', label: { en: 'fans at Minly Live', ar: 'معجب في Minly Live' } },
   { n: 100, suffix: 'K+', label: { en: 'Android installs', ar: 'تثبيت على أندرويد' } },
@@ -77,7 +77,7 @@ const COMPANIES = [
         name: { en: 'Olympus: white-label real-estate platform', ar: 'Olympus: منصة عقارية متعددة العلامات' },
         tagline: { en: 'One platform for property developers in Egypt and Saudi Arabia: Grova, Noor Khuzam and ORA Developers each get their own branded website and app.', ar: 'منصة واحدة لشركات التطوير العقاري في مصر والسعودية: لكلٍّ من Grova ونور خزام وORA Developers موقعها وتطبيقها بعلامتها الخاصة.' },
         impact: { en: '3 brands · 1 codebase', ar: '3 علامات · كود واحد' },
-        role: { en: 'Squad lead · client & product work', ar: 'قائد الفريق · العمل مع العملاء والمنتج' },
+        role: { en: 'Squad lead · website owner · client & product work', ar: 'قائد الفريق · مسؤول الموقع · العمل مع العملاء والمنتج' },
         points: [
           { en: 'Lead a 3-person cross-functional squad (front-end, back-end, DevOps, testing): sprint planning, 1:1s, mentoring and delivery with the platform’s other squads.', ar: 'أقود فريقاً متعدد التخصصات من 3 أشخاص (واجهات، خلفية، DevOps، اختبار): تخطيط السبرنت، والاجتماعات الفردية، والإرشاد، والتنسيق مع بقية فرق المنصة.' },
           { en: 'Work directly with each client’s team: learn the real problem behind each request, find a product-side fix that makes their workflow easier, then scope it and ship it.', ar: 'أعمل مباشرة مع فريق كل عميل: أفهم المشكلة الحقيقية وراء كل طلب، وأجد حلاً من منظور المنتج يسهّل سير عملهم، ثم أحدد نطاقه وأطلقه.' },
@@ -95,11 +95,12 @@ const COMPANIES = [
       {
         id: 'sdui', group: WorkGroup.SAAS, cats: [Cat.WEB, Cat.BACK], sha: '7c0d4e8',
         commit: 'feat(cms): admins build pages, devs go home on time',
-        name: { en: 'Backend-driven website', ar: 'موقع تقوده الخلفية' },
+        name: { en: 'The real-estate website', ar: 'الموقع العقاري' },
         tagline: { en: 'The Olympus websites render from reusable sections that admins arrange in the admin panel, so a client can redesign a page without a release.', ar: 'مواقع Olympus تُبنى من أقسام قابلة لإعادة الاستخدام يرتبها المشرفون من لوحة التحكم، فيعيد العميل تصميم الصفحة دون إصدار جديد.' },
         impact: { en: '0 releases per page change', ar: 'بلا إصدار لتعديل الصفحة' },
-        role: { en: 'Built the front-end', ar: 'بنيت الواجهة' },
+        role: { en: 'Owned it', ar: 'المسؤول عنه' },
         points: [
+          { en: 'Owned the website for the developer brands: shaped it with each client around what their brand needed, then built and shipped it.', ar: 'مسؤول عن موقع علامات التطوير العقاري: شكّلته مع كل عميل حسب ما تحتاجه علامته، ثم بنيته وأطلقته.' },
           { en: 'Pages are a list of sections configured in the admin panel and served by the back-end; the front-end renders whatever it receives.', ar: 'الصفحة قائمة أقسام تُضبط في لوحة التحكم وتُرسلها الخلفية، والواجهة تعرض ما يصلها.' },
           { en: 'Client admins compose and fully customize pages with no code change, on a section-based headless CMS.', ar: 'يركّب مشرفو العميل صفحاتهم ويخصصونها بالكامل دون تعديل في الكود، عبر نظام إدارة محتوى قائم على الأقسام.' },
         ],
@@ -133,6 +134,22 @@ const COMPANIES = [
         links: [{ label: { en: 'App Store', ar: 'App Store' }, href: 'https://apps.apple.com/app/id6756376478' }],
       },
       {
+        id: 'live', group: WorkGroup.PRODUCTS, cats: [Cat.WEB, Cat.BACK], sha: 'c9f00d2',
+        commit: 'feat(live): one stage, ~60K fans, no pressure',
+        name: { en: 'Minly Live', ar: 'Minly Live' },
+        tagline: { en: 'MENA’s first interactive online concert platform: fans join live shows and interact in real time.', ar: 'أول منصة حفلات تفاعلية عبر الإنترنت في المنطقة: يحضر المعجبون العروض مباشرة ويتفاعلون لحظياً.' },
+        impact: { en: '~60,000 fans live', ar: 'نحو 60 ألف معجب مباشرة' },
+        role: { en: 'Web front-end · events back office', ar: 'واجهة الويب · لوحة إدارة الفعاليات' },
+        points: [
+          { en: 'Delivered the web front-end that about 60,000 fans used to watch live.', ar: 'سلّمت واجهة الويب التي تابع من خلالها نحو 60 ألف معجب العرض مباشرة.' },
+          { en: 'Revamped how admins run events in the back office (event data and chat management), starting from where their workflow got stuck.', ar: 'أعدت تصميم طريقة إدارة المشرفين للفعاليات في لوحة التحكم (بيانات الفعاليات وإدارة المحادثات)، بدءاً من النقطة التي كان يتعطل عندها عملهم.' },
+          { en: 'Set up the live broadcast of our first online concert in multiple cinemas across Saudi Arabia, so fans could watch it on the big screen.', ar: 'جهّزت البث المباشر لأول حفلة أونلاين لنا في عدة دور سينما في السعودية، ليشاهدها الجمهور على الشاشة الكبيرة.' },
+        ],
+        stack: 'Web front-end · real-time · back office',
+        videos: [{ id: 'dzO1g6EixRA', title: { en: 'Minly Live: bringing the front row to you', ar: 'Minly Live: الصف الأول يأتي إليك' } }],
+        links: [{ label: { en: 'Minly on YouTube', ar: 'Minly على YouTube' }, href: 'https://www.youtube.com/@Minly' }],
+      },
+      {
         id: 'apps', group: WorkGroup.PRODUCTS, cats: [Cat.MOBILE], sha: '5d2c9b1',
         commit: 'feat(apps): native iOS + Android, Java and Kotlin welcome',
         name: { en: 'Minly apps: native iOS & Android', ar: 'تطبيقات Minly: iOS وأندرويد' },
@@ -158,21 +175,6 @@ const COMPANIES = [
         ],
         stack: 'Web · back-end · mobile',
         links: [{ label: { en: 'Compare: Cameo', ar: 'للمقارنة: Cameo' }, href: 'https://www.cameo.com/' }],
-      },
-      {
-        id: 'live', group: WorkGroup.PRODUCTS, cats: [Cat.WEB], sha: 'c9f00d2',
-        commit: 'feat(live): one stage, ~60K fans, no pressure',
-        name: { en: 'Minly Live', ar: 'Minly Live' },
-        tagline: { en: 'MENA’s first interactive online concert platform: fans join live shows and interact in real time.', ar: 'أول منصة حفلات تفاعلية عبر الإنترنت في المنطقة: يحضر المعجبون العروض مباشرة ويتفاعلون لحظياً.' },
-        impact: { en: '~60,000 fans live', ar: 'نحو 60 ألف معجب مباشرة' },
-        role: { en: 'Delivered the web front-end', ar: 'سلّمت واجهة الويب' },
-        points: [
-          { en: 'Delivered the web front-end that about 60,000 fans used to watch live.', ar: 'سلّمت واجهة الويب التي تابع من خلالها نحو 60 ألف معجب العرض مباشرة.' },
-          { en: 'Set up the live broadcast of our first online concert in multiple cinemas across Saudi Arabia, so fans could watch it on the big screen.', ar: 'جهّزت البث المباشر لأول حفلة أونلاين لنا في عدة دور سينما في السعودية، ليشاهدها الجمهور على الشاشة الكبيرة.' },
-        ],
-        stack: 'Web front-end · real-time',
-        videos: [{ id: 'dzO1g6EixRA', title: { en: 'Minly Live: bringing the front row to you', ar: 'Minly Live: الصف الأول يأتي إليك' } }],
-        links: [{ label: { en: 'Minly on YouTube', ar: 'Minly على YouTube' }, href: 'https://www.youtube.com/@Minly' }],
       },
       {
         id: 'moderation', group: WorkGroup.PRODUCTS, cats: [Cat.AI, Cat.BACK], sha: 'f3e8a77', flow: true,
@@ -549,17 +551,9 @@ const SKILLS = [
   { group: { en: 'Cloud & DevOps', ar: 'السحابة وDevOps' }, items: ['AWS Lambda', 'ECS', 'SQS', 'Cognito', 'S3', 'CloudFront', 'Docker', 'Terraform', 'GitHub Actions'] },
   { group: { en: 'Architecture & testing', ar: 'البنية والاختبار' }, items: ['System design', 'White-label / multi-tenant', 'Nx monorepo', 'Headless CMS', 'Server-driven UI', 'Pact', 'Jest', 'Cypress', 'Playwright'] },
   { group: { en: 'AI', ar: 'الذكاء الاصطناعي' }, items: ['OpenAI API', 'Arabic/English LLMs', 'Human in the loop', 'Claude Code', 'MCP', 'AI agents'] },
-  { group: { en: 'Leadership', ar: 'القيادة' }, items: [{ en: 'Squad leadership', ar: 'قيادة الفريق' }, { en: 'Client requirements', ar: 'متطلبات العملاء' }, { en: 'Sprint planning', ar: 'تخطيط السبرنت' }, { en: '1:1s & mentoring', ar: 'الاجتماعات الفردية والإرشاد' }, { en: 'Hiring interviews', ar: 'مقابلات التوظيف' }] },
+  { group: { en: 'Product & leadership', ar: 'المنتج والقيادة' }, items: [{ en: 'Product ownership', ar: 'ملكية المنتج' }, { en: 'Working directly with clients', ar: 'العمل المباشر مع العملاء' }, { en: 'Back-office & admin UX', ar: 'تجربة لوحات التحكم' }, { en: 'Squad leadership', ar: 'قيادة الفريق' }, { en: 'Client requirements', ar: 'متطلبات العملاء' }, { en: 'Sprint planning', ar: 'تخطيط السبرنت' }, { en: '1:1s & mentoring', ar: 'الاجتماعات الفردية والإرشاد' }, { en: 'Hiring interviews', ar: 'مقابلات التوظيف' }] },
 ];
 
-const HIRE_LINKS = [
-  { href: '/react-nextjs-developer/', label: { en: 'React & Next.js', ar: 'React وNext.js' } },
-  { href: '/nodejs-nestjs-developer/', label: { en: 'Node.js & NestJS', ar: 'Node.js وNestJS' } },
-  { href: '/react-native-mobile-developer/', label: { en: 'React Native & mobile', ar: 'React Native والموبايل' } },
-  { href: '/media-entertainment-software-engineer/', label: { en: 'Media software', ar: 'برمجيات الإعلام' } },
-  { href: '/erp-business-software-developer/', label: { en: 'ERP & business software', ar: 'أنظمة ERP والأعمال' } },
-  { href: '/real-estate-software-engineer/', label: { en: 'Real-estate software', ar: 'برمجيات العقارات' } },
-];
 
 // "About me": the personal intro under the hero (every view).
 const ABOUT = {
@@ -567,14 +561,14 @@ const ABOUT = {
   hEng: { en: 'README.md', ar: 'README.md' },
   hGame: { en: 'Player profile', ar: 'ملف اللاعب' },
   paras: [
-    { en: 'I’m a senior software engineer from Alexandria, living in Cairo. For 9+ years I’ve turned real-world problems into products people use every day: the systems that moved Hollywood films and series to cinemas and streamers, a concert platform that ~60,000 fans joined live, and a real-estate platform that runs three developer brands from one codebase.', ar: 'أنا مهندس برمجيات أول من الإسكندرية، وأعيش في القاهرة. منذ أكثر من 9 سنوات أحوّل مشكلات حقيقية إلى منتجات يستخدمها الناس كل يوم: أنظمة نقلت أفلام ومسلسلات هوليوود إلى دور السينما ومنصات البث، ومنصة حفلات انضم إليها نحو 60 ألف معجب مباشرة، ومنصة عقارية تخدم ثلاث علامات من قاعدة كود واحدة.' },
+    { en: 'I’m a full-stack and product engineer from Alexandria, living in Cairo. For 10 years I’ve turned real-world problems into products people use every day, across web, back-end, mobile and cloud: a concert platform that ~60,000 fans joined live, a real-estate platform that runs three developer brands from one codebase, and the systems that moved Hollywood films and series to cinemas and streamers.', ar: 'أنا مهندس Full-Stack ومهندس منتج من الإسكندرية، وأعيش في القاهرة. منذ 10 سنوات أحوّل مشكلات حقيقية إلى منتجات يستخدمها الناس كل يوم، في الويب والخلفية والموبايل والسحابة: منصة حفلات انضم إليها نحو 60 ألف معجب مباشرة، ومنصة عقارية تخدم ثلاث علامات من قاعدة كود واحدة، وأنظمة نقلت أفلام ومسلسلات هوليوود إلى دور السينما ومنصات البث.' },
     { en: 'The part of the job I love most comes before the code: getting to know the real problem. With a client or with one of our own internal teams, I sit with the people doing the work, find where their day gets stuck, and look for a fix from the product side, not just the ticket. I’ve done it many times, from revamping how our internal team handles event data and chat management to shaping the Olympus website around what each developer brand needed. My deepest roots are in the front-end (React, Next.js, React Native), and I’m just as at home in NestJS, Spring Boot and AWS.', ar: 'أكثر ما أحبه في عملي يأتي قبل الكود: أن أفهم المشكلة الحقيقية. سواء مع عميل أو مع أحد فرقنا الداخلية، أجلس مع من يقومون بالعمل، وأجد أين يتعطل يومهم، وأبحث عن حل من منظور المنتج لا من التذكرة فقط. فعلت ذلك مرات كثيرة، من إعادة تصميم طريقة تعامل فريقنا الداخلي مع بيانات الفعاليات وإدارة المحادثات، إلى تشكيل موقع Olympus حول ما تحتاجه كل علامة عقارية. جذوري الأعمق في الواجهات (React وNext.js وReact Native)، وأعمل بالراحة نفسها في NestJS وSpring Boot وAWS.' },
     { en: 'Lately I’ve been rethinking how teams ship with AI agents: I built Flow, which became the base of Minly’s internal SDLC platform, and Mezan, an ERP built with Claude Code agents. And I’m a big believer in gamification. That’s why this page has a game mode.', ar: 'مؤخراً أعيد التفكير في طريقة إطلاق الفرق للمنتجات مع وكلاء الذكاء الاصطناعي: بنيت Flow الذي أصبح أساس منصة إدارة دورة التطوير الداخلية في Minly، وميزان، نظام ERP بُني بوكلاء Claude Code. وأنا مؤمن كبير بالتلعيب، ولهذا في هذه الصفحة وضع للعبة.' },
   ],
   factsH: { en: 'Quick facts', ar: 'معلومات سريعة' },
   facts: [
     { icon: '📍', k: { en: 'Based in', ar: 'أقيم في' }, v: { en: 'Cairo, Egypt (from Alexandria)', ar: 'القاهرة، مصر (من الإسكندرية)' } },
-    { icon: '🧭', k: { en: 'Experience', ar: 'الخبرة' }, v: { en: '9+ years, since 2017', ar: 'أكثر من 9 سنوات، منذ 2017' } },
+    { icon: '🧭', k: { en: 'Experience', ar: 'الخبرة' }, v: { en: '10 years, since 2017', ar: '10 سنوات، منذ 2017' } },
     { icon: '🗣️', k: { en: 'Languages', ar: 'اللغات' }, v: { en: 'Arabic (native), English (fluent)', ar: 'العربية (الأم)، الإنجليزية (بطلاقة)' } },
     { icon: '✈️', k: { en: 'Open to', ar: 'متاح لـ' }, v: { en: 'On-site or hybrid in Egypt · remote · relocation · EU Blue Card eligible · part-time & freelance too', ar: 'حضوري أو هجين في مصر · عن بُعد · الانتقال · مؤهل للبطاقة الزرقاء الأوروبية · ودوام جزئي وعمل مستقل أيضاً' } },
   ],
@@ -624,7 +618,7 @@ const GAMIFY = {
 // "Ask me about my work": target is the element id the page scrolls to.
 const QA = [
   { target: 'p-valeo', game: 'fun', q: { en: 'Why is there a game mode?', ar: 'لماذا يوجد وضع اللعبة؟' }, a: { en: 'Because I love gamification. Clear goals, quick feedback and visible progress help with almost everything, learning most of all. My graduation project with Valeo Egypt was a game that helps employees level up their skills.', ar: 'لأنني أحب التلعيب. الأهداف الواضحة والتغذية الراجعة السريعة والتقدّم المرئي تساعد في كل شيء تقريباً، والتعلّم قبل كل شيء. كان مشروع تخرجي مع Valeo مصر لعبة تساعد الموظفين على رفع مستوى مهاراتهم.' } },
-  { target: 'co-minly', q: { en: 'What do you do now?', ar: 'ماذا تعمل حالياً؟' }, a: { en: 'I’m a senior engineer and squad lead at Minly. My squad is part of the team building Olympus, a white-label real-estate platform for three property developers in Egypt and Saudi Arabia, and I work directly with the clients.', ar: 'أعمل مهندساً أول وقائد فريق في Minly. فريقي جزء من الفريق الذي يبني Olympus، منصة عقارية متعددة العلامات لثلاث شركات تطوير في مصر والسعودية، وأعمل مباشرة مع العملاء.' } },
+  { target: 'co-minly', q: { en: 'What do you do now?', ar: 'ماذا تعمل حالياً؟' }, a: { en: 'I’m a full-stack engineer and squad lead at Minly. My squad is part of the team building Olympus, a white-label real-estate platform for three property developers in Egypt and Saudi Arabia. I own its website and work directly with the clients.', ar: 'أعمل مهندس Full-Stack وقائد فريق في Minly. فريقي جزء من الفريق الذي يبني Olympus، منصة عقارية متعددة العلامات لثلاث شركات تطوير في مصر والسعودية. أنا مسؤول عن موقعها وأعمل مباشرة مع العملاء.' } },
   { target: 'co-minly', q: { en: 'What is Minly?', ar: 'ما هي Minly؟' }, a: { en: 'Think Cameo for the Middle East: fans book personalized video messages from their favorite stars. Minly also builds products for its sister companies, like the real-estate platform where I lead the website squad.', ar: 'تخيّل Cameo للشرق الأوسط: يطلب المعجبون رسائل فيديو مخصصة من نجومهم المفضلين. وتبني Minly أيضاً منتجات لشركاتها الشقيقة، مثل المنصة العقارية التي أقود فريق المواقع فيها.' } },
   { target: 'contact', q: { en: 'What role are you looking for?', ar: 'ما الدور الذي تبحث عنه؟' }, a: { en: 'A full-time Senior, Staff or Lead role where I own architecture and delivery, including Product Engineer and Forward Deployed Engineer roles. On-site or hybrid in Cairo or Alexandria, remote, or with relocation (Gulf, EU and beyond; EU Blue Card eligible); part-time and freelance work too.', ar: 'دور بدوام كامل بمستوى Senior أو Staff أو قيادي أتولى فيه البنية والتسليم، ومنها أدوار Product Engineer وForward Deployed Engineer. حضوري أو هجين في القاهرة أو الإسكندرية، أو عن بُعد، أو مع الانتقال (الخليج وأوروبا وغيرهما؛ مؤهل للبطاقة الزرقاء الأوروبية)، ودوام جزئي وعمل مستقل أيضاً.' } },
   { target: 'p-olympus', q: { en: 'Have you led a team?', ar: 'هل قدت فريقاً؟' }, a: { en: 'Yes. I lead a 3-person cross-functional squad: sprint planning, 1:1s, mentoring and coordinating with the platform’s other squads.', ar: 'نعم، أقود فريقاً متعدد التخصصات من 3 أشخاص: تخطيط السبرنت والاجتماعات الفردية والإرشاد والتنسيق مع بقية الفرق.' } },
