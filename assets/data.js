@@ -33,9 +33,9 @@ const COMPANIES = [
   {
     id: 'minly', kind: Kind.NOW, pr: 2021,
     groups: [
-      { id: WorkGroup.PRODUCTS, title: { en: 'Minly products', ar: 'منتجات Minly' }, intro: { en: 'The apps and features fans and stars use every day.', ar: 'التطبيقات والميزات التي يستخدمها المعجبون والنجوم يومياً.' } },
       { id: WorkGroup.SAAS, part: SOFTWARE_HOUSE, title: { en: 'SaaS platform', ar: 'منصة SaaS' }, intro: { en: 'Olympus, the white-label real-estate platform Minly builds and runs for property developers.', ar: 'Olympus، المنصة العقارية متعددة العلامات التي تبنيها Minly وتديرها لشركات التطوير العقاري.' } },
       { id: WorkGroup.SISTER, part: SOFTWARE_HOUSE, title: { en: 'Sister companies', ar: 'الشركات الشقيقة' }, intro: { en: 'Work for companies in the same group.', ar: 'أعمال لشركات ضمن المجموعة نفسها.' } },
+      { id: WorkGroup.PRODUCTS, title: { en: 'Minly products', ar: 'منتجات Minly' }, intro: { en: 'The apps and features fans and stars use every day.', ar: 'التطبيقات والميزات التي يستخدمها المعجبون والنجوم يومياً.' } },
       { id: WorkGroup.TEAM, title: { en: 'Engineering & leadership', ar: 'الهندسة والقيادة' }, intro: { en: 'How the team builds, and the people I help grow.', ar: 'كيف يبني الفريق، والأشخاص الذين أساعدهم على النمو.' } },
     ],
     org: { en: 'Minly', ar: 'Minly' },
