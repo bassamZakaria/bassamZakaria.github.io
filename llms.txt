@@ -1,6 +1,6 @@
 # Bassam Zakaria
 
-> Full-Stack Engineer, Squad Lead and Product Engineer at Minly (Cairo, Egypt). 9+ years building products end to end: web, back-end, mobile and cloud, working directly with clients. Main work: Minly Live (MENA's first interactive online concert platform, ~60,000 fans; part of the team: built the real-time player and revamped the events back office), Olympus (white-label real-estate platform for three developer brands; owns its website) and, at Pixelogic, the media systems behind deliveries for Netflix, Disney, Sony Pictures, Amazon and Apple. Stack: React, Next.js, React Native, native iOS/Android, NestJS, Node.js, TypeScript, AWS.
+> Full-Stack Engineer, Squad Lead and Product Engineer at Minly (Cairo, Egypt). 9+ years building products end to end: web, back-end, mobile and cloud, working directly with clients. Main work: Minly Live (MENA's first interactive online concert platform, ~60,000 fans; built the real-time player with the team and revamped the events back office), Olympus (white-label real-estate platform for three developer brands; owns its website) and, at Pixelogic, the media systems behind deliveries for Netflix, Disney, Sony Pictures, Amazon and Apple. Stack: React, Next.js, React Native, native iOS/Android, NestJS, Node.js, TypeScript, AWS.
 
 ## Links
 - [Portfolio](https://bassamzakaria.github.io/): companies and projects
@@ -17,7 +17,7 @@
 - Off the clock: football, PlayStation, detective shows and anime.
 
 ## Experience
-- Minly (2021 – present): Minly Live (~60,000 fans; part of the team: real-time player, events back-office revamp, first concert broadcast live in cinemas across Saudi Arabia); squad lead and website owner on Olympus, a white-label real-estate platform for Grova, Noor Khuzam and ORA Developers; AI chat moderation; native iOS and Android apps (100K+ installs); Video Shoutouts; Minly Learn; Flow.
+- Minly (2021 – present): Minly Live (~60,000 fans; built the real-time player with the team, revamped the events back office, set up the first concert's live broadcast in cinemas across Saudi Arabia); squad lead and website owner on Olympus, a white-label real-estate platform for Grova, Noor Khuzam and ORA Developers; AI chat moderation; native iOS and Android apps (100K+ installs); Video Shoutouts; Minly Learn; Flow.
 - Crossworkers (2020 – 2021): Senior Software Engineer on MyAmesto, a Norwegian client. Owned the React front-end as the team’s only front-end engineer, and built Spring Boot back-end features.
 - Pixelogic Media (2017 – 2020): Operation Manager, Digital Cinema, DCKM, ITV integration and Blu-ray authoring tools for major Hollywood studios.
 - AAST (2011 – 2016): graduation project with Valeo Egypt (Unity 3D, C#).

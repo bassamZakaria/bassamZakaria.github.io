@@ -81,7 +81,7 @@ const UI = {
   close: { en: 'Close', ar: 'إغلاق' },
   flow: {
     fan: { en: 'Fan sends a message', ar: 'معجب يرسل رسالة' }, api: { en: 'WebSocket API', ar: 'واجهة WebSocket' },
-    lambda: { en: 'Moderation Lambda', ar: 'Lambda الإشراف' }, model: { en: 'GPT + AR/EN model', ar: 'GPT + نموذج عربي/إنجليزي' },
+    lambda: { en: 'Moderation Lambda', ar: 'Lambda الإشراف' }, model: { en: 'OpenAI GPT', ar: 'OpenAI GPT' },
     admin: { en: 'Admin reviews flag', ar: 'مشرف يراجع' }, decide: { en: 'Allow or block', ar: 'سماح أو حظر' },
     room: { en: 'Chat room', ar: 'غرفة المحادثة' }
   },
