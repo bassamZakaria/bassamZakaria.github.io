@@ -14,7 +14,7 @@
 </header>
 
 <h2>PROFESSIONAL SUMMARY</h2>
-<p><b>Full-stack engineer, squad lead and product engineer</b> with <b>9+ years</b> building products end to end (web, back-end, mobile and cloud), including <b>distributed, event-driven</b> services. Works <b>directly with clients</b> from the product side: learns the problem behind each request and how their people work, shapes a fix that improves their workflow, then scopes and ships it. At Minly, was part of the team behind <b>Minly Live</b>, MENA’s first interactive online concert platform (<b>~60,000 fans</b> live), building its real-time player, and revamped how admins run events in the back office. Now leads a squad and <b>owns the website</b> on a <b>white-label real-estate platform</b> for property developers in Egypt and Saudi Arabia. Uses AI agents (Claude Code) in daily delivery and built <b>Flow</b>, an SDLC tool whose features were merged into Minly’s SDLC platform. Earlier, built the media lifecycle systems behind deliveries for <b>Netflix, Disney, Sony Pictures, Amazon and Apple</b>.</p>
+<p><b>Full-stack engineer, squad lead and product engineer</b> with <b>9+ years</b> building products across web, back-end, mobile and cloud. Works <b>directly with clients</b>: learns the problem behind each request, shapes a fix with them and ships it. At Minly, was part of the team behind <b>Minly Live</b>, MENA’s first interactive online concert platform (<b>~60,000 fans</b> live), and built its real-time player and chat moderation console. Now leads the squad on a <b>white-label real-estate platform</b> he designed, where one codebase serves 3 developer brands in Egypt and Saudi Arabia. Earlier, built the media systems behind deliveries for <b>Netflix, Disney, Sony Pictures, Amazon and Apple</b>.</p>
 
 <h2>SKILLS</h2>
 <div class="skills">
@@ -40,20 +40,23 @@
     <li><b>Designed and set up the white-label platform</b>: wrote the multi-tenant design and bootstrapped an <b>Nx monorepo</b> with a shared <b>NestJS</b> core, per-brand config, APIs and databases, integrated with <b>Salesforce CRM</b>, so one codebase serves <b>3 client brands</b>, plus the shared admin-panel monorepo (React, Vite) with a shared admin core and an app per brand.</li>
     <li>Built the website as a <b>server-driven front-end</b> on the team’s section-based <b>headless CMS</b>: pages are built from sections configured in the admin panel, so client admins customize any page with no release.</li>
     <li>Made the website fast and searchable: fixed Lighthouse findings, deferred tracking scripts, added <b>SEO</b> (hreflang, structured data, sitemaps, redirects) and layered ISR with <b>CloudFront edge caching</b> and targeted purges; Salesforce changes refresh the site through <b>HMAC-signed revalidation</b> reachable only inside the VPC; wrote <b>Terraform</b> for a media re-encoding Lambda, Slack alarms and back-end WAF rules.</li>
-    <li>Part of the team behind the ORA Developers residents app in <b>React Native (Expo)</b>, English/Arabic: built News, unit service requests, My Requests and the <b>server-driven home screen</b>, and worked on startup time (prefetching, caching).</li>
-    <li>Built the <b>notifications pipeline</b> with the team: <b>Firebase</b> push through <b>AWS Lambda and SQS</b> (Terraform), Salesforce triggers for installments, receipts and cases, an admin campaigns screen, and built customer messaging: Salesforce events (Arabic templates, opt-out) to a Lambda sending SMS (<b>Twilio</b>) and <b>WhatsApp</b> (Cloud API).</li>
+    <li>Top committer on the team behind the ORA Developers residents app in <b>React Native (Expo)</b>, English/Arabic: built unit service requests, My Requests and the <b>server-driven home screen</b> and worked on startup time.</li>
+    <li>Built <b>News</b> on the app side: screens (categories, listing, details, galleries) and the app-facing APIs; with the team, push notifications for news targeted by audience.</li>
+    <li>With the team, built <b>guest mode</b>: started the back-end’s public APIs and built the guest profile, sign-up/login header, guest and resident push topics, and a logout that clears cached data and device tokens.</li>
+    <li>Built the <b>notifications pipeline</b> with the team: <b>Firebase</b> push through <b>AWS Lambda and SQS</b> (Terraform), Salesforce triggers for installments, receipts and cases, and an admin campaigns screen. Built customer messaging: Salesforce events (Arabic templates, opt-out) to a Lambda sending SMS (<b>Twilio</b>) and <b>WhatsApp</b> (Cloud API).</li>
     <li>Run the squad’s quality checks (story-readiness reviews, code reviews, Lighthouse); <b>introduced Pact contract testing</b> (250+ contract interactions between the ORA app and back-end, verified in CI) and <b>Storybook</b> (160+ stories with brand and RTL switching) hosted on AWS S3 and CloudFront.</li>
     <li>Introduced <b>AI agents</b> into squad delivery with <b>Claude Code</b>: built custom skills for code review, security review, story readiness checks and Figma-to-React scaffolding, multi-agent reviews and an <b>AI pull-request review bot</b> in CI.</li>
   </ul>
   <div class="sub">Minly products and team</div>
   <ul>
-    <li>Part of the team that built <b>Minly Live</b>, MENA’s first interactive online concert platform, which drew <b>~60,000 fans</b> live: built its real-time player over <b>WebSockets</b> (one session per viewer, watch logging) and set up the live broadcast of its first online concert in multiple <b>cinemas across Saudi Arabia</b>.</li>
-    <li>With the team, built the first <b>live polls</b> (timed, in a desktop sidebar and mobile drawer); built their launch from the back office.</li>
+    <li>Part of the team that built <b>Minly Live</b>, MENA’s first interactive online concert platform, which drew <b>~60,000 fans</b> live: built its real-time player over <b>WebSockets</b> (one session per viewer, keep-alive, watch-time logging) and set up the live broadcast of its first online concert in multiple <b>cinemas across Saudi Arabia</b>.</li>
+    <li>Started the <b>interactive venue</b> fans watch in (reception, lounges, backstage, sidebar), which a teammate then led; built the first <b>live polls</b> with the team and the back-office screen that launches them.</li>
     <li>Built the <b>live chat moderation console</b> admins use during events (slow mode, message states, bans, banned-user list).</li>
-    <li><b>Revamped how admins run events in the back office</b> (event info, streams, tickets, lounges, reception, chat), starting where admins got stuck.</li>
-    <li>With the team, built <b>ticketing and pricing</b> (season, upgrade and freemium tickets, prices per country, promo codes) and event ratings on an SQS-fed Lambda.</li>
-    <li>Part of the team that built <b>event-driven AWS services</b> (Lambda, SQS, Cognito passwordless login), including real-time <b>AI chat moderation</b> (<b>OpenAI GPT</b>, Arabic/English) that flags harmful messages and blocks abusive users.</li>
-    <li>Made one Next.js codebase serve a second brand, <b>BeLive</b>, by domain: an early white-label build.</li>
+    <li><b>Started and led the events back-office revamp</b> (event info, streams, tickets, lounges, reception, quick actions), beginning where admins got stuck.</li>
+    <li>With the team, built <b>ticketing and pricing</b>: season, upgrade and freemium tickets, price tiers per country (Egypt, Saudi Arabia, UAE) and promo codes.</li>
+    <li>Built <b>event ratings</b> end to end: database tables, an <b>SQS-fed Lambda</b> with a dead-letter queue and alarms, and rating reasons in the back office.</li>
+    <li>Built <b>passwordless login</b> for in-app web views on <b>Cognito</b> custom-auth Lambdas; part of the team behind real-time <b>AI chat moderation</b> (<b>OpenAI GPT</b>, Arabic/English) that flags harmful messages and blocks abusive users.</li>
+    <li>Built the prizes and seasons features, and made one Next.js codebase serve a second brand, <b>BeLive</b>, by domain: an early white-label build.</li>
     <li>Worked on Minly’s <b>native iOS and Android</b> fan apps (iOS in <b>Swift</b>; Android in <b>Java and Kotlin</b>; <b>100K+ Android installs</b>).</li>
     <li>Worked on <b>Video Shoutouts</b> (personalized celebrity videos, Minly’s core product), built <b>Minly Learn</b> (MasterClass-style courses) with the team, and built the <b>Minly Business</b> website.</li>
     <li>Reviewed and merged <b>370+ teammates’ pull requests</b> across Minly’s web, back-end and back-office code.</li>
@@ -66,8 +69,8 @@
   <div class="role">Senior Software Engineer</div>
   <div class="what">Danish software offshoring company</div>
   <ul>
-    <li>Built <b>MyAmesto</b> (Norwegian client), a microservices platform for employee-customer communication and data sharing, with automated workflows that generate tasks, in a Scrum team across Egypt and Norway.</li>
-    <li>As the only engineer on the team with front-end skills, owned the <b>React and Material UI front-end</b> (Jest, React Testing Library, Cypress), and also built <b>back-end</b> features in its <b>Java/Spring Boot microservices</b>, which talk over Azure Service Bus and use SQL, RethinkDB and Redis.</li>
+    <li>Built <b>MyAmesto</b> (Norwegian client), a microservices platform for employee-customer communication and data sharing, in a Scrum team across Egypt and Norway.</li>
+    <li>As the only engineer on the team with front-end skills, owned the <b>React and Material UI front-end</b> (Jest, React Testing Library, Cypress), and also built <b>back-end</b> features in its <b>Java/Spring Boot microservices</b> (Azure Service Bus, SQL, Redis).</li>
   </ul>
 </div>
 <div class="job">
@@ -75,9 +78,8 @@
   <div class="role">Software Engineer</div>
   <div class="what">US localization and post-production company serving Hollywood studios</div>
   <ul>
-    <li><b>Operation Manager:</b> built the task- and asset-distribution system that ran the company’s whole media lifecycle. Project managers and translators used it from receiving studio assets, through creating and tracking localization and dubbing tasks, to delivery, with progress visible to <b>Netflix, Disney, Sony Pictures, Amazon and Apple</b> (React, Java/Spring Boot, RabbitMQ, PostgreSQL, Ant Design; JUnit, Jest, React Testing Library).</li>
-    <li><b>Digital Cinema:</b> built the system that digitized the delivery of movie packages from studios such as <b>Sony Pictures and Disney</b> to cinemas (Java/Spring Boot, AngularJS, RabbitMQ, PostgreSQL).</li>
-    <li><b>DCKM:</b> handled and created the certificates for packages delivered to cinemas (React, Java/Spring Boot, RabbitMQ, PostgreSQL, Ant Design; Jest, Enzyme, JUnit).</li>
+    <li><b>Operation Manager:</b> built the task and asset system that project managers and translators used from studio intake through localization and dubbing to delivery, with progress visible to <b>Netflix, Disney, Sony Pictures, Amazon and Apple</b> (React, Java/Spring Boot, RabbitMQ, PostgreSQL; JUnit, Jest).</li>
+    <li><b>Digital Cinema and DCKM:</b> built the system that digitized movie-package delivery from studios such as <b>Sony Pictures and Disney</b> to cinemas, and the service that creates the packages’ certificates (React, AngularJS, Java/Spring Boot, RabbitMQ, PostgreSQL).</li>
     <li><b>ITV integration:</b> automated the onboarding of content packages and their updates from ITV, the UK broadcaster (Java/Spring Boot, RabbitMQ, Quickbase, Pact contract testing).</li>
     <li><b>Blu-ray:</b> built and optimized the tools that author Blu-ray disc menus and set up disc lifecycles for <b>FOX, Disney, Sony Pictures, Universal, Paramount, Lionsgate and Warner Bros.</b> (Java, C#).</li>
   </ul>
@@ -98,7 +100,6 @@
 </ul>
 
 <h2>ADDITIONAL INFORMATION</h2>
-<p><b>Languages:</b> Arabic (native), English (fluent)</p>
-<p><b>Activities:</b> ACM ECPC 2012 · ACM Alexandria CPC 2012–2013 · Member and mentor, AAST ACM student chapter</p>
+<p><b>Languages:</b> Arabic (native), English (fluent) · <b>Activities:</b> ACM ECPC 2012 · ACM Alexandria CPC 2012–2013 · AAST ACM mentor</p>
 </body>
 </html>
