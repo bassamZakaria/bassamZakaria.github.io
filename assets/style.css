@@ -543,7 +543,7 @@ footer { padding: 36px 0 110px; color: var(--muted); font-size: 14px; }
 [data-view="engineer"] .fun-idea h3::before { content: "## "; color: var(--muted); font-family: var(--mono); font-size: 13px; }
 @media (max-width: 560px) { .fun-ideas { grid-template-columns: 1fr 1fr; gap: 10px; } .fun-idea { padding: 14px; } .fun-idea p { font-size: 13.5px; } .fun-intro { font-size: 16.5px; } }
 
-/* footer: skill pages */
+/* footer */
 footer p { margin: 0; }
 
 /* the plain-text profile is for crawlers and no-JS visitors; the script draws the real hero */

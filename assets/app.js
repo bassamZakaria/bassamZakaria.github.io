@@ -645,7 +645,7 @@ function render() {
   observe();
 }
 const HEAD = {
-  en: { url: 'https://bassamzakaria.github.io/', title: 'Bassam Zakaria · Full-Stack Engineer, Squad Lead & Product Engineer', desc: 'Bassam Zakaria, full-stack engineer, squad lead and product engineer in Cairo: web, back-end, mobile and cloud, working directly with clients. 10 years. Open to on-site, hybrid and remote roles.' },
+  en: { url: 'https://bassamzakaria.github.io/', title: 'Bassam Zakaria · Full-Stack Engineer, Squad Lead & Product Engineer', desc: 'Full-stack engineer, squad lead and product engineer in Cairo. 10 years across web, back-end, mobile and cloud, working directly with clients.' },
   ar: { url: 'https://bassamzakaria.github.io/?lang=ar', title: 'بسام زكريا · مهندس Full-Stack، قائد فريق ومهندس منتج', desc: 'بسام زكريا، مهندس Full-Stack ومهندس منتج وقائد فريق في القاهرة: الويب والخلفية والموبايل والسحابة، ويعمل مباشرة مع العملاء. خبرة 10 سنوات.' },
 };
 function syncHead() {
