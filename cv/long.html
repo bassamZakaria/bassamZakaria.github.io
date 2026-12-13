@@ -35,7 +35,7 @@
   <div class="sub">Real-estate platform and residents’ community app for <a href="https://grovadevelopments.com/">Grova</a>, Noor Khuzam and <a href="https://apps.apple.com/app/id6756376478">ORA Developers</a></div>
   <ul>
     <li><b>Architected and own the website</b> for the developer brands: one <b>Next.js 16 / React 19</b> codebase with a shared design system, so each brand gets its own look and full English/Arabic (RTL) support without duplicated code.</li>
-    <li>Worked <b>directly with each client’s team</b>: learned the problem behind each request and how their people work, found a product-side fix that improved their workflow, then scoped and shipped it on the shared platform.</li>
+    <li>Worked <b>directly with each client’s team</b>: learned the problem behind each request and how their people work, then scoped and shipped a product-side fix on the shared platform.</li>
     <li>Lead a <b>3-person cross-functional squad</b> (front-end, back-end, DevOps, testing): run sprint planning and 1:1s, mentor engineers and coordinate delivery with the platform’s other squads.</li>
     <li><b>Designed and set up the white-label platform</b>: wrote the multi-tenant design and built the shared <b>NestJS</b> core in an <b>Nx monorepo</b>, so a new developer brand is added with config, its own API and its own database. One codebase now serves <b>3 client brands</b>, integrated with <b>Salesforce CRM</b>, with a shared admin panel.</li>
     <li>Built the website as a <b>server-driven front-end</b> on the team’s section-based <b>headless CMS</b>: client admins assemble and change any page from the admin panel, with no release.</li>
@@ -44,7 +44,8 @@
     <li>Built <b>unit services</b> in the app: a resident picks their unit, browses service categories with prices and discounts, books a date within working hours and attaches photos or files, then follows the request and its comments in My Requests.</li>
     <li>Built <b>News</b> in the app (categories, listing, details, galleries) with its APIs; with the team, push notifications that reach only the audience a story is meant for.</li>
     <li>With the team, built <b>guest mode</b> so people can explore the app before signing up: started the back-end’s public APIs and built the guest profile and sign-up prompts.</li>
-    <li><b>Own the notifications pipeline end to end</b>: residents get a push when an installment is due, a receipt is issued or a case changes, triggered from Salesforce through <b>AWS Lambda and SQS</b> (Firebase, Terraform). Built customer messaging that sends SMS (<b>Twilio</b>) and <b>WhatsApp</b> from Salesforce events, with Arabic templates and opt-out.</li>
+    <li><b>Own the notifications pipeline end to end</b>, built around <b>targeted notifications</b>: admins send a campaign to a custom audience (by project, building or unit, and by resident, guest or club member). Each audience maps to a <b>Firebase</b> topic, and devices join and leave topics through <b>AWS Lambda and SQS</b> as a user’s status changes. Salesforce triggers automatic pushes when an installment is due, a receipt is issued or a case changes.</li>
+    <li>Built customer messaging that sends SMS (<b>Twilio</b>) and <b>WhatsApp</b> from Salesforce events (Arabic templates, opt-out).</li>
     <li>Run the squad’s quality checks (story-readiness reviews, code reviews, Lighthouse); <b>introduced Pact contract testing</b>, which checked the app and back-end against each other in CI, and <b>Storybook</b>, a component library with brand and Arabic/RTL switching.</li>
     <li>Introduced <b>AI agents</b> into squad delivery with <b>Claude Code</b>: built custom skills for code review, security review, story readiness checks and Figma-to-React scaffolding, multi-agent reviews and an <b>AI pull-request review bot</b> in CI.</li>
   </ul>
@@ -87,7 +88,7 @@
 
 <h2>PROJECTS</h2>
 <ul>
-  <li><b>Flow:</b> started and <b>single-handedly built</b> a configurable SDLC tool where each team defines its own lifecycle, with an MCP server for AI agents, as a proof of concept that AI could help a small team build much bigger products. Its features were later <b>merged into Minly’s SDLC platform</b>.</li>
+  <li><b>Flow:</b> started and <b>single-handedly built</b> a configurable SDLC tool where each team defines its own lifecycle, with an MCP server for AI agents. Its features were later <b>merged into Minly’s SDLC platform</b>.</li>
   <li><b>Mezan ERP:</b> Arabic-first accounting and ERP for small businesses; one TypeScript codebase runs as a cloud web app and an offline Electron desktop app, built with Claude Code agents; <b>sold to CYAG</b> for use with its clients.</li>
   <li><b><a href="https://github.com/bassamZakaria/unitfinder">UnitFinder</a>:</b> open-source monorepo with a <b>Python (FastAPI, SQLAlchemy)</b> API and a React/TypeScript front-end for real-estate unit search. The front-end’s typed client is generated from the API’s OpenAPI schema, lead registration is idempotent, the UI supports Arabic/RTL, and CI runs pytest, Vitest and contract-drift checks.</li>
   <li><b>Masareef:</b> offline expense tracker for Egypt that turns English and Arabic bank SMS alerts into a ledger with budgets and insights (React Native, Expo, Kotlin, Swift, SQLite).</li>
