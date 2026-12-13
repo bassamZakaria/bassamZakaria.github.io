@@ -68,7 +68,7 @@ const COMPANIES = [
     ],
     comments: [
       { who: 'rtl-linter', en: 'Scanned 3 brands in Arabic and English. No left-to-right regressions found. ←✓', ar: 'فحصت 3 علامات بالعربية والإنجليزية. لا أخطاء في الاتجاه. ←✓' },
-      { who: 'pact-bot', en: 'Front-end and back-end still agree on every contract. Nobody had to “just check prod”.', ar: 'الواجهة والخلفية ما زالتا متفقتين على كل العقود. لم يضطر أحد إلى “تجربة الإنتاج”.' },
+      { who: 'pact-bot', en: 'The app and back-end agreed on every contract. Nobody had to “just check prod”.', ar: 'التطبيق والخلفية اتفقا على كل العقود. لم يضطر أحد إلى “تجربة الإنتاج”.' },
     ],
     projects: [
       {
@@ -83,7 +83,7 @@ const COMPANIES = [
           { en: 'Work directly with each client’s team: learn the real problem behind each request, find a product-side fix that makes their workflow easier, then scope it and ship it.', ar: 'أعمل مباشرة مع فريق كل عميل: أفهم المشكلة الحقيقية وراء كل طلب، وأجد حلاً من منظور المنتج يسهّل سير عملهم، ثم أحدد نطاقه وأطلقه.' },
           { en: 'Set up the white-label platform: an Nx monorepo with a shared NestJS core and per-brand config, branded Next.js front-ends and Salesforce as the CRM. Each brand has its own theme and full Arabic/RTL support.', ar: 'أعددت المنصة متعددة العلامات: مستودع Nx بنواة NestJS مشتركة وإعدادات لكل علامة، وواجهات Next.js لكل علامة، وSalesforce كنظام لإدارة العملاء. لكل علامة هويتها ودعم كامل للعربية.' },
           { en: 'Reviewed and merged 240+ of my teammates’ pull requests across the platform.', ar: 'راجعت ودمجت أكثر من 240 طلب دمج لزملائي على المنصة.' },
-          { en: 'Introduced Pact contract testing (250+ contract interactions between the ORA app and back-end, verified in CI) and Storybook (160+ stories with brand and RTL switching, hosted on AWS S3 and CloudFront).', ar: 'أدخلت اختبارات العقود Pact (أكثر من 250 تفاعلاً تعاقدياً بين تطبيق ORA والخلفية، يُتحقق منها في CI) وStorybook (أكثر من 160 قصة مع التبديل بين العلامات والاتجاه، مستضاف على AWS S3 وCloudFront).' },
+          { en: 'Introduced Pact contract testing (250+ contract interactions between the ORA app and back-end, which were verified in CI) and Storybook (160+ stories with brand and RTL switching, hosted on AWS S3 and CloudFront).', ar: 'أدخلت اختبارات العقود Pact (أكثر من 250 تفاعلاً تعاقدياً بين تطبيق ORA والخلفية، كان يُتحقق منها في CI) وStorybook (أكثر من 160 قصة مع التبديل بين العلامات والاتجاه، مستضاف على AWS S3 وCloudFront).' },
           { en: 'Run the squad’s quality checks: story-readiness reviews, code reviews and Lighthouse.', ar: 'أدير فحوص الجودة في الفريق: مراجعة جاهزية المهام ومراجعة الكود وفحوص Lighthouse.' },
         ],
         stack: 'Next.js · NestJS · Nx · TypeScript · MUI · Salesforce · Pact · Storybook · AWS',
@@ -113,7 +113,7 @@ const COMPANIES = [
         id: 'notify', group: WorkGroup.SAAS, cats: [Cat.BACK, Cat.MOBILE], sha: '19be7aa',
         commit: 'feat(notify): push, SMS and WhatsApp (but only the useful ones)',
         name: { en: 'Notifications module', ar: 'وحدة الإشعارات' },
-        tagline: { en: 'Push notifications plus SMS and WhatsApp messages across the platform, automated from Salesforce or sent by an admin.', ar: 'إشعارات فورية ورسائل SMS وواتساب على المنصة، تلقائياً من Salesforce أو يرسلها المشرف.' },
+        tagline: { en: 'Push notifications plus SMS and WhatsApp messages across the platform, automated from Salesforce, plus push campaigns sent by admins.', ar: 'إشعارات فورية ورسائل SMS وواتساب على المنصة، تلقائياً من Salesforce، إلى جانب حملات إشعارات يرسلها المشرفون.' },
         impact: { en: 'Push · SMS · WhatsApp', ar: 'إشعارات · SMS · واتساب' },
         role: { en: 'Built it with the team', ar: 'بنيتها مع الفريق' },
         points: [
@@ -186,12 +186,12 @@ const COMPANIES = [
         id: 'moderation', group: WorkGroup.PRODUCTS, cats: [Cat.AI, Cat.BACK], sha: 'f3e8a77', flow: true,
         commit: 'feat(chat): AI that knows what “not nice” means in two languages',
         name: { en: 'AI chat moderation', ar: 'إشراف على المحادثات بالذكاء الاصطناعي' },
-        tagline: { en: 'Real-time moderation for Minly’s live chat in Arabic and English, with admins in the loop.', ar: 'إشراف فوري على محادثات Minly المباشرة بالعربية والإنجليزية، والقرار النهائي للمشرفين.' },
+        tagline: { en: 'Real-time moderation for Minly’s live chat in Arabic and English, with admins in the loop.', ar: 'إشراف فوري على محادثات Minly المباشرة بالعربية والإنجليزية، مع مراجعة المشرفين.' },
         impact: { en: 'Human in the loop', ar: 'الإنسان جزء من القرار' },
         role: { en: 'Part of the team that built it', ar: 'ضمن الفريق الذي بناه' },
         points: [
           { en: 'Runs on AWS Lambda with OpenAI GPT, in Arabic and English.', ar: 'يعمل على AWS Lambda مع OpenAI GPT، بالعربية والإنجليزية.' },
-          { en: 'Flags harmful messages and words and blocks abusive users; admins approve the flags or blocks.', ar: 'يرصد الرسائل والكلمات المسيئة ويحظر المستخدمين المسيئين، ويوافق المشرفون على ذلك.' },
+          { en: 'Flags harmful messages and blocks abusive users; admins review what gets flagged.', ar: 'يرصد الرسائل المسيئة ويحظر المستخدمين المسيئين، ويراجع المشرفون ما يُرصد.' },
         ],
         stack: 'AWS Lambda · API Gateway WebSocket · SQS · Redis · DynamoDB · OpenAI',
       },
@@ -629,7 +629,7 @@ const QA = [
   { target: 'p-olympus', q: { en: 'Have you led a team?', ar: 'هل قدت فريقاً؟' }, a: { en: 'Yes. I lead a 3-person cross-functional squad: sprint planning, 1:1s, mentoring and coordinating with the platform’s other squads.', ar: 'نعم، أقود فريقاً متعدد التخصصات من 3 أشخاص: تخطيط السبرنت والاجتماعات الفردية والإرشاد والتنسيق مع بقية الفرق.' } },
   { target: 'p-apps', q: { en: 'Do you build mobile apps?', ar: 'هل تبني تطبيقات موبايل؟' }, a: { en: 'Yes, both kinds. I work on Minly’s native iOS and Android apps (Android in Java and Kotlin, 100K+ installs), and I’m on the React Native squad for the ORA residents app.', ar: 'نعم، بالنوعين. أعمل على تطبيقات Minly لـ iOS وأندرويد (أندرويد بـ Java وKotlin، أكثر من 100 ألف تثبيت)، وأنا ضمن فريق React Native لتطبيق سكان ORA.' } },
   { target: 'co-pixelogic', q: { en: 'Have you worked with big clients?', ar: 'هل عملت مع عملاء كبار؟' }, a: { en: 'Yes. At Pixelogic I built Operation Manager, which ran localization and dubbing for Netflix, Disney, Sony Pictures, Amazon and Apple, plus digital-cinema tools for Sony and Disney and Blu-ray tools for FOX, Disney, Sony and Warner Bros.', ar: 'نعم. في Pixelogic بنيت Operation Manager الذي أدار الترجمة والدبلجة لـ Netflix وDisney وSony Pictures وAmazon وApple، إلى جانب أدوات السينما الرقمية لـ Sony وDisney وأدوات Blu-ray لـ FOX وDisney وSony وWarner Bros.' } },
-  { target: 'p-moderation', q: { en: 'Have you shipped AI features?', ar: 'هل أطلقت ميزات ذكاء اصطناعي؟' }, a: { en: 'Yes. I was part of the team that built real-time chat moderation with OpenAI GPT and an Arabic/English model, with admins in the loop. I also built Flow, a project tool AI agents connect to.', ar: 'نعم، كنت ضمن الفريق الذي بنى الإشراف الفوري على المحادثات بـ OpenAI GPT ونموذج عربي/إنجليزي، والقرار للمشرفين. وبنيت أيضاً Flow، أداة إدارة مشاريع يتصل بها وكلاء الذكاء الاصطناعي.' } },
+  { target: 'p-moderation', q: { en: 'Have you shipped AI features?', ar: 'هل أطلقت ميزات ذكاء اصطناعي؟' }, a: { en: 'Yes. I was part of the team that built real-time chat moderation with OpenAI GPT, with admins in the loop. I also built Flow, a project tool AI agents connect to.', ar: 'نعم، كنت ضمن الفريق الذي بنى الإشراف الفوري على المحادثات بـ OpenAI GPT، والقرار للمشرفين. وبنيت أيضاً Flow، أداة إدارة مشاريع يتصل بها وكلاء الذكاء الاصطناعي.' } },
   { target: 'skills', q: { en: 'Front-end or back-end?', ar: 'واجهات أم خلفية؟' }, a: { en: 'Both, deepest on the front-end: React, Next.js and React Native. On the back-end, NestJS, Python (FastAPI) and Spring Boot with PostgreSQL, DynamoDB, Redis and RabbitMQ, on AWS.', ar: 'الاثنان، والأعمق في الواجهات: React وNext.js وReact Native. وفي الخلفية NestJS وPython (FastAPI) وSpring Boot مع PostgreSQL وDynamoDB وRedis وRabbitMQ على AWS.' } },
   { target: 'about', q: { en: 'Who are you, in a nutshell?', ar: 'من أنت باختصار؟' }, a: { en: 'A senior engineer from Alexandria, living in Cairo. What I love most is getting to know a client’s or team’s real problem and fixing their workflow from the product side. Deepest on the front-end, comfortable across the stack.', ar: 'مهندس أول من الإسكندرية يعيش في القاهرة. أكثر ما أحبه أن أفهم المشكلة الحقيقية لعميل أو فريق وأحسّن سير عمله من منظور المنتج. الأعمق في الواجهات، ومرتاح في كل طبقات النظام.' } },
   { target: 'life', q: { en: 'What do you do outside work?', ar: 'ماذا تفعل خارج العمل؟' }, a: { en: 'Football, PlayStation and detective shows or anime: Detective Conan is a favorite. And I turn almost anything into a game.', ar: 'كرة القدم والبلايستيشن والمسلسلات البوليسية والأنمي، والمحقق كونان من المفضلين. وأحوّل كل شيء تقريباً إلى لعبة.' } },
