@@ -24,3 +24,9 @@ li { margin-bottom: .6pt; }
 .long li { margin-bottom: 1.5pt; }
 .long .job { break-inside: auto; }
 .long li { break-inside: avoid; }
+.meta { text-align: center; padding-bottom: 4pt; border-bottom: 2pt solid var(--navy); margin-bottom: 4pt; }
+h1 { font-size: 24pt; letter-spacing: .5pt; }
+.headline { color: var(--accent); }
+:root { --accent: #2E75B6; }
+.row span:first-child { color: var(--navy); }
+.sub { color: var(--accent); }
