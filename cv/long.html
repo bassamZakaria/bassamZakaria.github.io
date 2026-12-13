@@ -32,7 +32,7 @@
   <div class="row"><span>Minly, Cairo, Egypt</span><span>06/2021 – Present</span></div>
   <div class="role">Senior Software Engineer &amp; Squad Lead</div>
   <div class="what">MENA’s celebrity-fan platform (personalized celebrity videos, like Cameo), also building products for sister companies</div>
-  <div class="sub">Real-estate (proptech) platform for <a href="https://grovadevelopments.com/">Grova</a>, Noor Khuzam and <a href="https://apps.apple.com/app/id6756376478">ORA Developers</a></div>
+  <div class="sub">Real-estate platform and residents’ community app for <a href="https://grovadevelopments.com/">Grova</a>, Noor Khuzam and <a href="https://apps.apple.com/app/id6756376478">ORA Developers</a></div>
   <ul>
     <li><b>Architected and own the website</b> for the developer brands: one <b>Next.js 16 / React 19</b> codebase with a shared design system, so each brand gets its own look and full English/Arabic (RTL) support without duplicated code.</li>
     <li>Worked <b>directly with each client’s team</b>: learned the problem behind each request and how their people work, found a product-side fix that improved their workflow, then scoped and shipped it on the shared platform.</li>
@@ -40,9 +40,10 @@
     <li><b>Designed and set up the white-label platform</b>: wrote the multi-tenant design and built the shared <b>NestJS</b> core in an <b>Nx monorepo</b>, so a new developer brand is added with config, its own API and its own database. One codebase now serves <b>3 client brands</b>, integrated with <b>Salesforce CRM</b>, with a shared admin panel.</li>
     <li>Built the website as a <b>server-driven front-end</b> on the team’s section-based <b>headless CMS</b>: client admins assemble and change any page from the admin panel, with no release.</li>
     <li>Made the website fast and easy to find: fixed Lighthouse findings, added <b>SEO</b> (hreflang, structured data, sitemaps, redirects) and cached pages at the edge with <b>CloudFront</b>. When a project changes in Salesforce, the site refreshes itself through <b>HMAC-signed revalidation</b> reachable only inside the VPC.</li>
-    <li>On the ORA Developers residents app (<b>React Native, Expo</b>, English/Arabic), built how residents request services for their unit and follow each request, and the <b>server-driven home screen</b> that admins rearrange with no app release.</li>
+    <li>On ORA Developers’ <b>community app</b> for residents (<b>React Native, Expo</b>, English/Arabic), where people manage their unit, payments, gate passes and club, built the <b>server-driven home screen</b> that admins rearrange with no app release.</li>
+    <li>Built <b>unit services</b> in the app: a resident picks their unit, browses service categories with prices and discounts, books a date within working hours and attaches photos or files, then follows the request and its comments in My Requests.</li>
     <li>Built <b>News</b> in the app (categories, listing, details, galleries) with its APIs; with the team, push notifications that reach only the audience a story is meant for.</li>
-    <li>With the team, built <b>guest mode</b> so people can explore the app before signing up: started the back-end’s public APIs and built the guest profile, sign-up prompts and a logout that clears cached data and device tokens.</li>
+    <li>With the team, built <b>guest mode</b> so people can explore the app before signing up: started the back-end’s public APIs and built the guest profile and sign-up prompts.</li>
     <li><b>Own the notifications pipeline end to end</b>: residents get a push when an installment is due, a receipt is issued or a case changes, triggered from Salesforce through <b>AWS Lambda and SQS</b> (Firebase, Terraform). Built customer messaging that sends SMS (<b>Twilio</b>) and <b>WhatsApp</b> from Salesforce events, with Arabic templates and opt-out.</li>
     <li>Run the squad’s quality checks (story-readiness reviews, code reviews, Lighthouse); <b>introduced Pact contract testing</b>, which checked the app and back-end against each other in CI, and <b>Storybook</b>, a component library with brand and Arabic/RTL switching.</li>
     <li>Introduced <b>AI agents</b> into squad delivery with <b>Claude Code</b>: built custom skills for code review, security review, story readiness checks and Figma-to-React scaffolding, multi-agent reviews and an <b>AI pull-request review bot</b> in CI.</li>
@@ -51,15 +52,15 @@
   <ul>
     <li>Part of the team that built <b>Minly Live</b>, MENA’s first interactive online concert platform, which drew <b>~60,000 fans</b> live: built its real-time player over <b>WebSockets</b>, which keeps each ticket to one viewer at a time and logs watch time, and set up the live broadcast of its first online concert in <b>cinemas across Saudi Arabia</b>.</li>
     <li>Started the <b>interactive venue</b> fans move through during a show (reception, lounges, backstage, sidebar), which a teammate then led; built the first <b>live polls</b> with the team and the back-office screen that launches them.</li>
-    <li>Built the <b>live chat moderation console</b> admins use during events: slow mode when chat floods, message states, bans and a banned-user list.</li>
+    <li>Built the <b>live chat moderation console</b> admins use during events: slow mode when chat floods, message states and user bans.</li>
     <li><b>Started and led the events back-office revamp</b> (event info, streams, tickets, lounges, reception, quick actions), beginning where admins got stuck.</li>
-    <li>With the team, built <b>ticketing and pricing</b>: season, upgrade and freemium tickets, price tiers per country (Egypt, Saudi Arabia, UAE) and promo codes.</li>
+    <li>With the team, built <b>ticketing and pricing</b>: season, upgrade and freemium tickets, price tiers per country and promo codes.</li>
     <li>Built <b>event ratings</b> end to end: database tables, an <b>SQS-fed Lambda</b> with a dead-letter queue and alarms, and rating reasons in the back office.</li>
     <li>Built <b>passwordless login</b> for in-app web views on <b>Cognito</b> custom-auth Lambdas; part of the team behind real-time <b>AI chat moderation</b> (<b>OpenAI GPT</b>, Arabic/English) that flags harmful messages and blocks abusive users.</li>
     <li>Built the prizes and seasons features, and made one Next.js codebase serve a second brand, <b>BeLive</b>, by domain: an early white-label build.</li>
     <li>Worked on Minly’s <b>native iOS and Android</b> fan apps (iOS in <b>Swift</b>; Android in <b>Java and Kotlin</b>; <b>100K+ Android installs</b>).</li>
     <li>Worked on <b>Video Shoutouts</b> (personalized celebrity videos, Minly’s core product), built <b>Minly Learn</b> (MasterClass-style courses) with the team, and built the <b>Minly Business</b> website.</li>
-    <li>For sister companies, helped build <b>Nawy Shares</b>, Egypt’s first fractional real-estate investment app (back-end, CMS), and the admin panel used to launch <b>Kenzz TV</b>, the video-shopping feature inside the Kenzz e-commerce app.</li>
+    <li>For sister companies, helped build <b>Nawy Shares</b>, Egypt’s first fractional real-estate investment app, and the admin panel behind <b>Kenzz TV</b> video shopping.</li>
     <li><b>Led one of Minly’s internship programs</b>, which ended in a hire, and co-ran most of the others.</li>
   </ul>
 </div>
