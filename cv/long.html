@@ -18,13 +18,13 @@
 
 <h2>SKILLS</h2>
 <div class="skills">
-  <p><b>Languages:</b> TypeScript, JavaScript, Java, Kotlin, Swift, SQL, Python</p>
-  <p><b>Front-end &amp; mobile:</b> React, React Native (Expo), native iOS &amp; Android, Next.js (App Router), Material UI, Redux, React Query, Storybook, Firebase, Arabic/RTL, SEO</p>
-  <p><b>Back-end:</b> Node.js, NestJS, Python (FastAPI, SQLAlchemy), Spring Boot, REST APIs, WebSockets, PostgreSQL, DynamoDB, Redis, RabbitMQ, Salesforce CRM integration</p>
-  <p><b>Architecture &amp; testing:</b> System design, distributed systems, microservices, event-driven architecture, white-label / multi-tenant, Nx monorepo, headless CMS, server-driven UI, Jest, pytest, Pact</p>
+  <p><b>Languages:</b> TypeScript, JavaScript, Java, Kotlin, Swift, C#, SQL, Python</p>
+  <p><b>Front-end &amp; mobile:</b> React, React Native (Expo), native iOS &amp; Android, Next.js (App Router), AngularJS, Material UI, Ant Design, Redux, React Query, Storybook, Firebase, Arabic/RTL, SEO</p>
+  <p><b>Back-end:</b> Node.js, NestJS, Express, Python (FastAPI, SQLAlchemy), Spring Boot, REST APIs, WebSockets, PostgreSQL, DynamoDB, RethinkDB, Redis, RabbitMQ, Azure Service Bus, Twilio, Salesforce CRM integration</p>
+  <p><b>Architecture &amp; testing:</b> System design, distributed systems, microservices, event-driven architecture, white-label / multi-tenant, Nx monorepo, headless CMS, server-driven UI, Jest, React Testing Library, Cypress, JUnit, pytest, Pact</p>
   <p><b>Cloud &amp; DevOps:</b> AWS (Lambda, API Gateway, SQS, ECS, Cognito, CloudWatch, S3, CloudFront), GitHub Actions, Docker, Terraform, CI/CD</p>
   <p><b>AI tools:</b> Claude Code, MCP, AI agents, OpenAI API, Arabic/English LLM moderation (human-in-the-loop)</p>
-  <p><b>Product &amp; leadership:</b> Product ownership, client discovery, back-office and admin UX, squad leadership, Agile/Scrum, stakeholder management, client requirements, hiring interviews, mentoring</p>
+  <p><b>Product &amp; leadership:</b> Product ownership, client discovery, back-office and admin UX, squad leadership, Agile/Scrum, stakeholder management, hiring interviews, mentoring</p>
   </div>
 
 <h2>WORK EXPERIENCE</h2>
@@ -42,11 +42,11 @@
     <li>Made the website fast and easy to find: fixed Lighthouse findings, added <b>SEO</b> (hreflang, structured data, sitemaps, redirects) and cached pages at the edge with <b>CloudFront</b>. When a project changes in Salesforce, the site refreshes itself through <b>HMAC-signed revalidation</b> reachable only inside the VPC.</li>
     <li>On ORA Developers’ <b>community app</b> for residents (<b>React Native, Expo</b>, English/Arabic), where people manage their unit, payments, gate passes and club, built the <b>server-driven home screen</b> that admins rearrange with no app release.</li>
     <li>Built <b>unit services</b> in the app: a resident picks their unit, browses service categories with prices and discounts, books a date within working hours and attaches photos or files, then follows the request and its comments in My Requests.</li>
-    <li>Built <b>News</b> in the app (categories, listing, details, galleries) with its APIs; with the team, push notifications that reach only the audience a story is meant for.</li>
+    <li>Built <b>News</b> in the app (categories, listing, details, galleries) with its APIs; with the team, push notifications that reach only each story’s audience.</li>
     <li>With the team, built <b>guest mode</b> so people can explore the app before signing up: started the back-end’s public APIs and built the guest profile and sign-up prompts.</li>
     <li><b>Own the notifications pipeline end to end</b>, built around <b>targeted notifications</b>: admins send a campaign to a custom audience (by project, building or unit, and by resident, guest or club member). Each audience maps to a <b>Firebase</b> topic, and devices join and leave topics through <b>AWS Lambda and SQS</b> as a user’s status changes. Salesforce triggers automatic pushes when an installment is due, a receipt is issued or a case changes.</li>
     <li>Built customer messaging that sends SMS (<b>Twilio</b>) and <b>WhatsApp</b> from Salesforce events (Arabic templates, opt-out).</li>
-    <li>Run the squad’s quality checks (story-readiness reviews, code reviews, Lighthouse); <b>introduced Pact contract testing</b>, which checked the app and back-end against each other in CI, and <b>Storybook</b>, a component library with brand and Arabic/RTL switching.</li>
+    <li>Run the squad’s quality checks (story-readiness reviews, code reviews, Lighthouse); <b>introduced Pact contract testing</b>, which checked the app and back-end against each other in CI, and <b>Storybook</b>, a component library with brand and RTL switching.</li>
     <li>Introduced <b>AI agents</b> into squad delivery with <b>Claude Code</b>: built custom skills for code review, security review, story readiness checks and Figma-to-React scaffolding, multi-agent reviews and an <b>AI pull-request review bot</b> in CI.</li>
   </ul>
   <div class="sub">Minly products and team</div>
@@ -56,7 +56,7 @@
     <li>Built the <b>live chat moderation console</b> admins use during events: slow mode when chat floods, message states and user bans.</li>
     <li><b>Started and led the events back-office revamp</b> (event info, streams, tickets, lounges, reception, quick actions), beginning where admins got stuck.</li>
     <li>With the team, built <b>ticketing and pricing</b>: season, upgrade and freemium tickets, price tiers per country and promo codes.</li>
-    <li>Built <b>event ratings</b> end to end: database tables, an <b>SQS-fed Lambda</b> with a dead-letter queue and alarms, and rating reasons in the back office.</li>
+    <li>Built <b>event ratings</b> end to end: database tables, an <b>SQS-fed Lambda</b> with a dead-letter queue and alarms, and back-office rating reasons.</li>
     <li>Built <b>passwordless login</b> for in-app web views on <b>Cognito</b> custom-auth Lambdas; part of the team behind real-time <b>AI chat moderation</b> (<b>OpenAI GPT</b>, Arabic/English) that flags harmful messages and blocks abusive users.</li>
     <li>Built the prizes and seasons features, and made one Next.js codebase serve a second brand, <b>BeLive</b>, by domain: an early white-label build.</li>
     <li>Worked on Minly’s <b>native iOS and Android</b> fan apps (iOS in <b>Swift</b>; Android in <b>Java and Kotlin</b>; <b>100K+ Android installs</b>).</li>
@@ -64,6 +64,7 @@
     <li>For sister companies, helped build <b>Nawy Shares</b>, Egypt’s first fractional real-estate investment app, and the admin panel behind <b>Kenzz TV</b> video shopping.</li>
     <li><b>Led one of Minly’s internship programs</b>, which ended in a hire, and co-ran most of the others.</li>
   </ul>
+  <p class="stack"><b>Stack:</b> TypeScript, React, Next.js, React Native (Expo), NestJS, Express, PostgreSQL, DynamoDB, AWS, Terraform, Firebase, Salesforce, Swift, Kotlin</p>
 </div>
 <div class="job">
   <div class="row"><span>Crossworkers, Cairo, Egypt</span><span>03/2020 – 06/2021</span></div>
@@ -71,19 +72,21 @@
   <div class="what">Danish software offshoring company</div>
   <ul>
     <li>Built <b>MyAmesto</b> (Norwegian client), a microservices platform for employee-customer communication and data sharing, in a Scrum team across Egypt and Norway.</li>
-    <li>As the only engineer on the team with front-end skills, owned the <b>React and Material UI front-end</b> (Jest, React Testing Library, Cypress), and also built <b>back-end</b> features in its <b>Java/Spring Boot microservices</b> (Azure Service Bus, SQL, Redis).</li>
+    <li>As the only engineer on the team with front-end skills, owned the <b>React and Material UI front-end</b>, and also built <b>back-end</b> features in its <b>Java/Spring Boot microservices</b>.</li>
   </ul>
+  <p class="stack"><b>Stack:</b> React, Material UI, Jest, React Testing Library, Cypress, Java, Spring Boot, Azure Service Bus, SQL, RethinkDB, Redis</p>
 </div>
 <div class="job">
   <div class="row"><span>Pixelogic Media, Cairo, Egypt</span><span>01/2017 – 03/2020</span></div>
   <div class="role">Software Engineer</div>
   <div class="what">US localization and post-production company serving Hollywood studios</div>
   <ul>
-    <li><b>Operation Manager:</b> built the task and asset system that project managers and translators used from studio intake through localization and dubbing to delivery, with progress visible to <b>Netflix, Disney, Sony Pictures, Amazon and Apple</b> (React, Java/Spring Boot, RabbitMQ, PostgreSQL; JUnit, Jest).</li>
-    <li><b>Digital Cinema and DCKM:</b> built the system that digitized movie-package delivery from studios such as <b>Sony Pictures and Disney</b> to cinemas, and the service that creates the packages’ certificates (React, AngularJS, Java/Spring Boot, RabbitMQ, PostgreSQL).</li>
-    <li><b>ITV integration:</b> automated the onboarding of content packages and their updates from ITV, the UK broadcaster (Java/Spring Boot, RabbitMQ, Quickbase, Pact contract testing).</li>
-    <li><b>Blu-ray:</b> built and optimized the tools that author Blu-ray disc menus and set up disc lifecycles for <b>FOX, Disney, Sony Pictures, Universal, Paramount, Lionsgate and Warner Bros.</b> (Java, C#).</li>
+    <li><b>Operation Manager:</b> built the task and asset system that project managers and translators used from studio intake through localization and dubbing to delivery, with progress visible to <b>Netflix, Disney, Sony Pictures, Amazon and Apple</b>.</li>
+    <li><b>Digital Cinema and DCKM:</b> built the system that digitized movie-package delivery from studios such as <b>Sony Pictures and Disney</b> to cinemas, and the service that creates the packages’ certificates.</li>
+    <li><b>ITV integration:</b> automated the onboarding of content packages and their updates from ITV, the UK broadcaster.</li>
+    <li><b>Blu-ray:</b> built and optimized the tools that author Blu-ray disc menus and set up disc lifecycles for <b>FOX, Disney, Sony Pictures, Universal, Paramount, Lionsgate and Warner Bros.</b></li>
   </ul>
+  <p class="stack"><b>Stack:</b> Java, Spring Boot, React, AngularJS, Ant Design, RabbitMQ, PostgreSQL, JUnit, Jest, Pact, C#</p>
 </div>
 
 <h2>PROJECTS</h2>
@@ -97,7 +100,7 @@
 <h2>EDUCATION</h2>
 <div class="row"><span>B.Sc. Computer Engineering<span style="font-weight:400">, Arab Academy for Science, Technology &amp; Maritime Transport, Alexandria, Egypt</span></span><span>2011 – 2016</span></div>
 <ul>
-  <li><b>Gamification graduation project, supervised by Valeo Egypt:</b> Gamification of Progress-Controlled Systems for Industry Application, a third-person Unity 3D (C#) game where employees level up their skills by answering questions and solving algorithm-based levels. Grade: Excellent.</li>
+  <li><b>Gamification graduation project, supervised by Valeo Egypt:</b> a third-person Unity 3D (C#) game where employees level up their skills by solving algorithm-based levels. Grade: Excellent.</li>
 </ul>
 
 <h2>ADDITIONAL INFORMATION</h2>

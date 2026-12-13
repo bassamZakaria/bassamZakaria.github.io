@@ -30,3 +30,4 @@ h1 { font-size: 24pt; letter-spacing: .5pt; }
 :root { --accent: #2E75B6; }
 .row span:first-child { color: var(--navy); }
 .sub { color: var(--accent); }
+.stack { margin: 0 0 1pt; color: #333; }
