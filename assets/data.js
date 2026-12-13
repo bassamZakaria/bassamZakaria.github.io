@@ -134,12 +134,12 @@ const COMPANIES = [
         links: [{ label: { en: 'App Store', ar: 'App Store' }, href: 'https://apps.apple.com/app/id6756376478' }],
       },
       {
-        id: 'live', group: WorkGroup.PRODUCTS, cats: [Cat.WEB, Cat.BACK], sha: 'c9f00d2',
+        id: 'live', group: WorkGroup.PRODUCTS, cats: [Cat.WEB], sha: 'c9f00d2',
         commit: 'feat(live): one stage, ~60K fans, no pressure',
         name: { en: 'Minly Live', ar: 'Minly Live' },
         tagline: { en: 'MENA’s first interactive online concert platform: fans join live shows and interact in real time.', ar: 'أول منصة حفلات تفاعلية عبر الإنترنت في المنطقة: يحضر المعجبون العروض مباشرة ويتفاعلون لحظياً.' },
         impact: { en: '~60,000 fans live', ar: 'نحو 60 ألف معجب مباشرة' },
-        role: { en: 'Web front-end · events back office', ar: 'واجهة الويب · لوحة إدارة الفعاليات' },
+        role: { en: 'Web front-end · events back-office revamp', ar: 'واجهة الويب · تطوير إدارة الفعاليات' },
         points: [
           { en: 'Delivered the web front-end that about 60,000 fans used to watch live.', ar: 'سلّمت واجهة الويب التي تابع من خلالها نحو 60 ألف معجب العرض مباشرة.' },
           { en: 'Revamped how admins run events in the back office (event data and chat management), starting from where their workflow got stuck.', ar: 'أعدت تصميم طريقة إدارة المشرفين للفعاليات في لوحة التحكم (بيانات الفعاليات وإدارة المحادثات)، بدءاً من النقطة التي كان يتعطل عندها عملهم.' },
