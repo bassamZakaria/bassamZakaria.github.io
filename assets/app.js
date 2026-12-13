@@ -11,7 +11,7 @@ const UI = {
   role: { en: 'Full-Stack Engineer · Squad Lead · Product Engineer · web, back-end, mobile & cloud', ar: 'مهندس Full-Stack · قائد فريق · مهندس منتج · الويب والخلفية والموبايل والسحابة' },
   seekingK: { en: 'Looking for', ar: 'أبحث عن' },
   seeking: { en: 'Senior, Staff or Lead engineering roles, including Product Engineer and Forward Deployed Engineer.', ar: 'أدوار هندسية بمستوى Senior أو Staff أو قيادية، ومنها Product Engineer وForward Deployed Engineer.' },
-  pitch: { en: 'I build products end to end and work directly with clients to find the problem behind each request. 10 years, from Minly Live, MENA’s first interactive online concert platform (~60,000 fans), to a white-label real-estate platform that runs three developer brands from one codebase, and before that the media systems behind deliveries for Netflix, Disney and Sony Pictures. Today I lead a squad at Minly and own the real-estate website.', ar: 'أبني المنتجات من البداية للنهاية وأعمل مباشرة مع العملاء لفهم المشكلة وراء كل طلب. 10 سنوات، من Minly Live، أول منصة حفلات تفاعلية عبر الإنترنت في المنطقة (نحو 60 ألف معجب)، إلى منصة عقارية تخدم ثلاث علامات من قاعدة كود واحدة، وقبل ذلك الأنظمة التي تقف وراء عمليات التسليم لـ Netflix وDisney وSony Pictures. أقود اليوم فريقاً في Minly وأنا مسؤول عن الموقع العقاري.' },
+  pitch: { en: 'I build products end to end and work directly with clients to find the problem behind each request. 9+ years, from Minly Live, MENA’s first interactive online concert platform (~60,000 fans), to a white-label real-estate platform that runs three developer brands from one codebase, and before that the media systems behind deliveries for Netflix, Disney and Sony Pictures. Today I lead a squad at Minly and own the real-estate website.', ar: 'أبني المنتجات من البداية للنهاية وأعمل مباشرة مع العملاء لفهم المشكلة وراء كل طلب. أكثر من 9 سنوات، من Minly Live، أول منصة حفلات تفاعلية عبر الإنترنت في المنطقة (نحو 60 ألف معجب)، إلى منصة عقارية تخدم ثلاث علامات من قاعدة كود واحدة، وقبل ذلك الأنظمة التي تقف وراء عمليات التسليم لـ Netflix وDisney وSony Pictures. أقود اليوم فريقاً في Minly وأنا مسؤول عن الموقع العقاري.' },
   langBtn: { en: 'عربي', ar: 'English' },
   views: { [View.RECRUITER]: { en: 'Recruiter', ar: 'التوظيف' }, [View.ENGINEER]: { en: 'Engineer', ar: 'المهندسون' }, [View.GAME]: { en: 'Game', ar: 'اللعبة' } },
   themeToDark: { en: 'Switch to dark theme', ar: 'التبديل إلى الوضع الداكن' },
@@ -222,7 +222,7 @@ function renderHero() {
   const left = `<div class="rv">
       ${isEng() ? `<div class="badges">
         <span class="badge"><span>build</span><span>passing</span></span>
-        <span class="badge b"><span>experience</span><span>10 years</span></span>
+        <span class="badge b"><span>experience</span><span>9+ years</span></span>
         <span class="badge y"><span>brands</span><span>3 · 1 repo</span></span>
         <span class="badge p"><span>license</span><span>hire-me</span></span>
       </div>
@@ -645,8 +645,8 @@ function render() {
   observe();
 }
 const HEAD = {
-  en: { url: 'https://bassamzakaria.github.io/', title: 'Bassam Zakaria · Full-Stack Engineer, Squad Lead & Product Engineer', desc: 'Full-stack engineer, squad lead and product engineer in Cairo. 10 years across web, back-end, mobile and cloud, working directly with clients.' },
-  ar: { url: 'https://bassamzakaria.github.io/?lang=ar', title: 'بسام زكريا · مهندس Full-Stack، قائد فريق ومهندس منتج', desc: 'بسام زكريا، مهندس Full-Stack ومهندس منتج وقائد فريق في القاهرة: الويب والخلفية والموبايل والسحابة، ويعمل مباشرة مع العملاء. خبرة 10 سنوات.' },
+  en: { url: 'https://bassamzakaria.github.io/', title: 'Bassam Zakaria · Full-Stack Engineer, Squad Lead & Product Engineer', desc: 'Full-stack engineer, squad lead and product engineer in Cairo. 9+ years across web, back-end, mobile and cloud, working directly with clients.' },
+  ar: { url: 'https://bassamzakaria.github.io/?lang=ar', title: 'بسام زكريا · مهندس Full-Stack، قائد فريق ومهندس منتج', desc: 'بسام زكريا، مهندس Full-Stack ومهندس منتج وقائد فريق في القاهرة: الويب والخلفية والموبايل والسحابة، ويعمل مباشرة مع العملاء. خبرة تزيد على 9 سنوات.' },
 };
 function syncHead() {
   const h = HEAD[lang] || HEAD.en;

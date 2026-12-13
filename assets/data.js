@@ -22,7 +22,7 @@ const CATS = [
 ];
 
 const STATS = [
-  { n: 10, suffix: '', label: { en: 'years shipping products', ar: 'سنوات من إطلاق المنتجات' } },
+  { n: 9, suffix: '+', label: { en: 'years shipping products', ar: 'سنوات من إطلاق المنتجات' } },
   { n: 3, suffix: '', label: { en: 'developer brands on one codebase', ar: 'علامات عقارية على قاعدة كود واحدة' } },
   { n: 60, suffix: 'K', prefix: '~', label: { en: 'fans at Minly Live', ar: 'معجب في Minly Live' } },
   { n: 100, suffix: 'K+', label: { en: 'Android installs', ar: 'تثبيت على أندرويد' } },
@@ -561,14 +561,14 @@ const ABOUT = {
   hEng: { en: 'README.md', ar: 'README.md' },
   hGame: { en: 'Player profile', ar: 'ملف اللاعب' },
   paras: [
-    { en: 'I’m a full-stack and product engineer from Alexandria, living in Cairo. For 10 years I’ve turned real-world problems into products people use every day, across web, back-end, mobile and cloud: a concert platform that ~60,000 fans joined live, a real-estate platform that runs three developer brands from one codebase, and the systems that moved Hollywood films and series to cinemas and streamers.', ar: 'أنا مهندس Full-Stack ومهندس منتج من الإسكندرية، وأعيش في القاهرة. منذ 10 سنوات أحوّل مشكلات حقيقية إلى منتجات يستخدمها الناس كل يوم، في الويب والخلفية والموبايل والسحابة: منصة حفلات انضم إليها نحو 60 ألف معجب مباشرة، ومنصة عقارية تخدم ثلاث علامات من قاعدة كود واحدة، وأنظمة نقلت أفلام ومسلسلات هوليوود إلى دور السينما ومنصات البث.' },
+    { en: 'I’m a full-stack and product engineer from Alexandria, living in Cairo. For 9+ years I’ve turned real-world problems into products people use every day, across web, back-end, mobile and cloud: a concert platform that ~60,000 fans joined live, a real-estate platform that runs three developer brands from one codebase, and the systems that moved Hollywood films and series to cinemas and streamers.', ar: 'أنا مهندس Full-Stack ومهندس منتج من الإسكندرية، وأعيش في القاهرة. منذ أكثر من 9 سنوات أحوّل مشكلات حقيقية إلى منتجات يستخدمها الناس كل يوم، في الويب والخلفية والموبايل والسحابة: منصة حفلات انضم إليها نحو 60 ألف معجب مباشرة، ومنصة عقارية تخدم ثلاث علامات من قاعدة كود واحدة، وأنظمة نقلت أفلام ومسلسلات هوليوود إلى دور السينما ومنصات البث.' },
     { en: 'The part of the job I love most comes before the code: getting to know the real problem. With a client or with one of our own internal teams, I sit with the people doing the work, find where their day gets stuck, and look for a fix from the product side, not just the ticket. I’ve done it many times, from revamping how admins run events in the back office (event data and chat management) to shaping the Olympus website around what each developer brand needed. My deepest roots are in the front-end (React, Next.js, React Native), and I’m just as at home in NestJS, Spring Boot and AWS.', ar: 'أكثر ما أحبه في عملي يأتي قبل الكود: أن أفهم المشكلة الحقيقية. سواء مع عميل أو مع أحد فرقنا الداخلية، أجلس مع من يقومون بالعمل، وأجد أين يتعطل يومهم، وأبحث عن حل من منظور المنتج لا من التذكرة فقط. فعلت ذلك مرات كثيرة، من إعادة تصميم طريقة إدارة المشرفين للفعاليات في لوحة التحكم (بيانات الفعاليات وإدارة المحادثات)، إلى تشكيل موقع Olympus حول ما تحتاجه كل علامة عقارية. جذوري الأعمق في الواجهات (React وNext.js وReact Native)، وأعمل بالراحة نفسها في NestJS وSpring Boot وAWS.' },
     { en: 'Lately I’ve been rethinking how teams ship with AI agents: I built Flow, which became the base of Minly’s internal SDLC platform, and Mezan, an ERP built with Claude Code agents. And I’m a big believer in gamification. That’s why this page has a game mode.', ar: 'مؤخراً أعيد التفكير في طريقة إطلاق الفرق للمنتجات مع وكلاء الذكاء الاصطناعي: بنيت Flow الذي أصبح أساس منصة إدارة دورة التطوير الداخلية في Minly، وميزان، نظام ERP بُني بوكلاء Claude Code. وأنا مؤمن كبير بالتلعيب، ولهذا في هذه الصفحة وضع للعبة.' },
   ],
   factsH: { en: 'Quick facts', ar: 'معلومات سريعة' },
   facts: [
     { icon: '📍', k: { en: 'Based in', ar: 'أقيم في' }, v: { en: 'Cairo, Egypt (from Alexandria)', ar: 'القاهرة، مصر (من الإسكندرية)' } },
-    { icon: '🧭', k: { en: 'Experience', ar: 'الخبرة' }, v: { en: '10 years, since 2017', ar: '10 سنوات، منذ 2017' } },
+    { icon: '🧭', k: { en: 'Experience', ar: 'الخبرة' }, v: { en: '9+ years, since 2017', ar: 'أكثر من 9 سنوات، منذ 2017' } },
     { icon: '🗣️', k: { en: 'Languages', ar: 'اللغات' }, v: { en: 'Arabic (native), English (fluent)', ar: 'العربية (الأم)، الإنجليزية (بطلاقة)' } },
     { icon: '✈️', k: { en: 'Open to', ar: 'متاح لـ' }, v: { en: 'On-site or hybrid in Egypt · remote · relocation · EU Blue Card eligible · part-time & freelance too', ar: 'حضوري أو هجين في مصر · عن بُعد · الانتقال · مؤهل للبطاقة الزرقاء الأوروبية · ودوام جزئي وعمل مستقل أيضاً' } },
   ],
