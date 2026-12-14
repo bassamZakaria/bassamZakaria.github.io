@@ -62,7 +62,7 @@ const COMPANIES = [
       { en: 'Minly Live: ~60K fans', ar: 'Minly Live: نحو 60 ألف معجب' },
       { en: 'Olympus × 3 brands', ar: 'Olympus × 3 علامات' },
       { en: 'Arabic / RTL', ar: 'العربية / من اليمين لليسار' },
-      { en: '100K+ Android installs', ar: 'أكثر من 100 ألف تثبيت' },
+      { en: '100K+ installs (iOS and Android)', ar: 'أكثر من 100 ألف تثبيت' },
       { en: 'AI moderation', ar: 'إشراف بالذكاء الاصطناعي' },
       { en: 'Next stage: your team', ar: 'المرحلة التالية: فريقك' },
     ],
@@ -164,7 +164,7 @@ const COMPANIES = [
         commit: 'feat(apps): native iOS + Android, Java and Kotlin welcome',
         name: { en: 'Minly apps: native iOS & Android', ar: 'تطبيقات Minly: iOS وأندرويد' },
         tagline: { en: 'The app fans use to find stars and book personalized videos, in Arabic and English.', ar: 'التطبيق الذي يستخدمه المعجبون للعثور على النجوم وطلب الفيديوهات المخصصة، بالعربية والإنجليزية.' },
-        impact: { en: '100K+ Android installs', ar: 'أكثر من 100 ألف تثبيت' },
+        impact: { en: '100K+ installs (iOS and Android)', ar: 'أكثر من 100 ألف تثبيت' },
         role: { en: 'Native iOS and Android', ar: 'تطوير iOS وأندرويد' },
         points: [
           { en: 'Work on Minly’s native iOS and Android apps, with the Android app in Java and Kotlin.', ar: 'أعمل على تطبيقات Minly لـ iOS وأندرويد، وتطبيق أندرويد مكتوب بـ Java وKotlin.' },
