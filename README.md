@@ -11,7 +11,7 @@ Static files, no framework and no build step. English and Arabic (`?lang=ar`), a
 ## Files
 
 - `index.html`: page shell (bump the `?v=` number on the asset links after each change, so browsers fetch the new files), meta tags, structured data (JSON-LD) and a plain-text profile that the script replaces.
-- `robots.txt`, `sitemap.xml`, `llms.txt`, `favicon.svg`: for search engines and AI tools.
+- `robots.txt`, `sitemap.xml`, `llms.txt`: for search engines and AI tools. `favicon.svg` (BZ monogram source), `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`: site icons.
 - `assets/data.js`: all content. Edit here.
 - `assets/app.js`: rendering, the recruiter and engineer views, animations and the "Ask me about my work" panel.
 - `assets/game.js`: the game view.
