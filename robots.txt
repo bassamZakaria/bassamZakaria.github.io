@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bassamzakaria.github.io/sitemap.xml
+Sitemap: https://bassamzakaria.vercel.app/sitemap.xml

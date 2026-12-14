@@ -1,6 +1,6 @@
 # bassamzakaria.github.io
 
-Personal portfolio of Bassam Zakaria, served by GitHub Pages at https://bassamzakaria.github.io.
+Personal portfolio of Bassam Zakaria: **https://bassamzakaria.vercel.app** (Vercel, the main address). GitHub Pages still serves a copy at https://bassamzakaria.github.io, which points search engines and visitors to Vercel.
 
 Static files, no framework and no build step. English and Arabic (`?lang=ar`), and three views of the same content:
 
