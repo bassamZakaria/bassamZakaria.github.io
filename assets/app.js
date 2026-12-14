@@ -104,13 +104,18 @@ const LOGO = '<svg class="logo" viewBox="0 0 30 30" aria-hidden="true"><rect x="
 const TRUCK = '<svg viewBox="0 0 46 40" aria-hidden="true"><rect x="2" y="8" width="26" height="20" rx="3" fill="#F2B705" stroke="#13203A" stroke-width="2"/><path d="M28 14h8l7 7v7H28z" fill="#E8ECF2" stroke="#13203A" stroke-width="2" stroke-linejoin="round"/><circle cx="11" cy="31" r="4" fill="#13203A"/><circle cx="35" cy="31" r="4" fill="#13203A"/><path d="M8 14h10" stroke="#13203A" stroke-width="2"/></svg>';
 
 const HOME = 'https://bassamzakaria.vercel.app';
+function movedHref() {
+  const u = new URL(location.pathname + location.search + location.hash, HOME);
+  [...u.searchParams.keys()].filter(k => k.startsWith('utm_')).forEach(k => u.searchParams.delete(k));
+  lang === Lang.AR ? u.searchParams.set('lang', 'ar') : u.searchParams.delete('lang');
+  u.searchParams.set('utm_source', 'github_pages');
+  return u.href;
+}
 function renderMoved() {
   const a = $('moved');
   if (!location.hostname.endsWith('.github.io')) return;
-  const u = new URL(location.pathname + location.search + location.hash, HOME);
-  [...u.searchParams.keys()].filter(k => k.startsWith('utm_')).forEach(k => u.searchParams.delete(k));
-  u.searchParams.set('utm_source', 'github_pages');
-  a.href = u.href;
+  a.href = movedHref();
+  a.onclick = () => { a.href = movedHref(); };
   a.innerHTML = `<span>${t(UI.moved)}</span><b aria-hidden="true">${lang === Lang.AR ? '←' : '→'}</b><small dir="ltr">bassamzakaria.vercel.app</small>`;
   a.hidden = false;
 }
