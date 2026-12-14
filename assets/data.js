@@ -549,7 +549,7 @@ const SIDE = [
     tagline: { en: 'My career as a playable quest: a world map, quests that earn XP, achievements, a skill tree, two arcade mini-games and a final boss.', ar: 'مسيرتي كمغامرة قابلة للعب: خريطة عالم ومهام تمنح نقاط خبرة وإنجازات وشجرة مهارات ولعبتان صغيرتان وزعيم أخير.' },
     points: [{ en: 'Plain HTML, CSS and JavaScript, no framework and no build step, in English and Arabic.', ar: 'HTML وCSS وJavaScript فقط، بلا إطار عمل ولا خطوة بناء، بالعربية والإنجليزية.' }],
     stack: 'JavaScript · HTML · CSS',
-    live: 'https://bassamzakaria.github.io/?view=game',
+    live: 'https://bassamzakaria.vercel.app/?view=game',
   },
 ];
 

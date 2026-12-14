@@ -4,6 +4,7 @@ const Theme = Object.freeze({ LIGHT: 'light', DARK: 'dark' });
 
 const UI = {
   skip: { en: 'Skip to work', ar: 'انتقل إلى الخبرة' },
+  moved: { en: 'This portfolio has moved. Open the new site', ar: 'انتقل هذا الموقع. افتح الموقع الجديد' },
   kicker: { en: 'Cairo · On-site · Remote · Relocation', ar: 'القاهرة · حضوري · عن بُعد · انتقال' },
   photoAlt: { en: 'Photo of Bassam Zakaria', ar: 'صورة بسام زكريا' },
   playVideo: { en: 'Play video', ar: 'تشغيل الفيديو' },
@@ -101,6 +102,22 @@ const store = { get: k => { try { return localStorage.getItem(k); } catch { retu
 
 const LOGO = '<svg class="logo" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="5" width="26" height="22" rx="3" fill="#F2B705" stroke="#13203A" stroke-width="2"/><path d="M2 12h26" stroke="#13203A" stroke-width="2"/><rect x="12" y="5" width="6" height="7" fill="#13203A"/></svg>';
 const TRUCK = '<svg viewBox="0 0 46 40" aria-hidden="true"><rect x="2" y="8" width="26" height="20" rx="3" fill="#F2B705" stroke="#13203A" stroke-width="2"/><path d="M28 14h8l7 7v7H28z" fill="#E8ECF2" stroke="#13203A" stroke-width="2" stroke-linejoin="round"/><circle cx="11" cy="31" r="4" fill="#13203A"/><circle cx="35" cy="31" r="4" fill="#13203A"/><path d="M8 14h10" stroke="#13203A" stroke-width="2"/></svg>';
+
+const HOME = 'https://bassamzakaria.vercel.app';
+function movedHref() {
+  const u = new URL(location.pathname + location.search + location.hash, HOME);
+  [...u.searchParams.keys()].filter(k => k.startsWith('utm_')).forEach(k => u.searchParams.delete(k));
+  u.searchParams.set('lang', lang);
+  u.searchParams.set('utm_source', 'github_pages');
+  return u.href;
+}
+function renderMoved() {
+  const a = $('moved');
+  if (!location.hostname.endsWith('.github.io')) return;
+  a.href = movedHref();
+  a.innerHTML = `<span>${t(UI.moved)}</span><b aria-hidden="true">${lang === Lang.AR ? '←' : '→'}</b><small dir="ltr">bassamzakaria.vercel.app</small>`;
+  a.hidden = false;
+}
 
 /* ---------- bar ---------- */
 const NAV_KEYS = ['about', 'route', 'work', 'side', 'contact'];
@@ -639,12 +656,12 @@ function render() {
   syncHead();
   document.documentElement.dataset.view = view;
   document.querySelector('.skip').textContent = t(UI.skip);
-  renderBar(); renderModes(); renderHero(); renderAbout(); renderRoute(); renderWork(); renderSide(); renderArcade(); renderFun(); renderSkills(); renderLife(); renderContact(); renderAsk();
+  renderMoved(); renderBar(); renderModes(); renderHero(); renderAbout(); renderRoute(); renderWork(); renderSide(); renderArcade(); renderFun(); renderSkills(); renderLife(); renderContact(); renderAsk();
   observe();
 }
 const HEAD = {
-  en: { url: 'https://bassamzakaria.github.io/', title: 'Bassam Zakaria · Senior Software Engineer, Squad Lead, Full-Stack & Product Engineer', desc: 'Senior software engineer and squad lead, full-stack and product engineer in Cairo. 9+ years building products across web, back-end, mobile and cloud, working directly with clients.' },
-  ar: { url: 'https://bassamzakaria.github.io/?lang=ar', title: 'بسام زكريا · مهندس برمجيات أول وقائد فريق ومهندس Full-Stack ومهندس منتج', desc: 'بسام زكريا، مهندس برمجيات أول وقائد فريق ومهندس Full-Stack ومهندس منتج في القاهرة، يبني منتجات للويب والخلفية والموبايل والسحابة، ويعمل مباشرة مع العملاء. خبرة تزيد على 9 سنوات.' },
+  en: { url: 'https://bassamzakaria.vercel.app/', title: 'Bassam Zakaria · Senior Software Engineer, Squad Lead, Full-Stack & Product Engineer', desc: 'Senior software engineer and squad lead, full-stack and product engineer in Cairo. 9+ years building products across web, back-end, mobile and cloud, working directly with clients.' },
+  ar: { url: 'https://bassamzakaria.vercel.app/?lang=ar', title: 'بسام زكريا · مهندس برمجيات أول وقائد فريق ومهندس Full-Stack ومهندس منتج', desc: 'بسام زكريا، مهندس برمجيات أول وقائد فريق ومهندس Full-Stack ومهندس منتج في القاهرة، يبني منتجات للويب والخلفية والموبايل والسحابة، ويعمل مباشرة مع العملاء. خبرة تزيد على 9 سنوات.' },
 };
 function syncHead() {
   const h = HEAD[lang] || HEAD.en;
@@ -672,5 +689,6 @@ view = Object.values(View).includes(params.get('view')) ? params.get('view') : V
 askBtn.onclick = () => setPanel(panel.hidden);
 $('close').onclick = () => { setPanel(false); askBtn.focus(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { setPanel(false); askBtn.focus(); } });
+addEventListener('hashchange', () => { if (!$('moved').hidden) $('moved').href = movedHref(); });
 addEventListener('resize', () => { const tr = $('track'); if (tr?.classList.contains('in')) moveTruck([...tr.querySelectorAll('.stop')].findIndex(s => s.classList.contains('on'))); });
 render();
