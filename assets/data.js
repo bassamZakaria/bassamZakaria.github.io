@@ -59,7 +59,7 @@ const COMPANIES = [
       { id: 'dzO1g6EixRA', title: { en: 'Minly Live: bringing the front row to you', ar: 'Minly Live: الصف الأول يأتي إليك' } },
     ],
     checks: [
-      { en: 'Minly Live: ~60K fans', ar: 'Minly Live: نحو 60 ألف معجب' },
+      { en: 'Minly Live: 80K+ viewers', ar: 'Minly Live: أكثر من 80 ألف مشاهد' },
       { en: 'Olympus × 3 brands', ar: 'Olympus × 3 علامات' },
       { en: 'Arabic / RTL', ar: 'العربية / من اليمين لليسار' },
       { en: '100K+ installs (iOS and Android)', ar: 'أكثر من 100 ألف تثبيت' },
@@ -141,13 +141,13 @@ const COMPANIES = [
       },
       {
         id: 'live', group: WorkGroup.PRODUCTS, cats: [Cat.WEB], sha: 'c9f00d2',
-        commit: 'feat(live): one stage, ~60K fans, no pressure',
+        commit: 'feat(live): one stage, 60K+ concurrent, no pressure',
         name: { en: 'Minly Live', ar: 'Minly Live' },
         tagline: { en: 'MENA’s first interactive online concert platform: fans join live shows and interact in real time.', ar: 'أول منصة حفلات تفاعلية عبر الإنترنت في المنطقة: يحضر المعجبون العروض مباشرة ويتفاعلون لحظياً.' },
-        impact: { en: '~60,000 fans live', ar: 'نحو 60 ألف معجب مباشرة' },
+        impact: { en: '80,000+ viewers, 60,000+ concurrent', ar: 'أكثر من 80 ألف مشاهد، منهم أكثر من 60 ألفاً في آنٍ واحد' },
         role: { en: 'Real-time player · chat moderation console · events back office', ar: 'مشغّل البث المباشر · لوحة الإشراف على المحادثات · لوحة إدارة الفعاليات' },
         points: [
-          { en: 'Part of the team that built it: I built the real-time player over WebSockets, which keeps each ticket to one viewer at a time, that about 60,000 fans used to watch live.', ar: 'كنت ضمن الفريق الذي بناها: بنيت مشغّل البث المباشر عبر WebSockets بمشاهد واحد لكل تذكرة في الوقت نفسه، الذي تابع من خلاله نحو 60 ألف معجب العرض مباشرة.' },
+          { en: 'Part of the team that built it: I built the real-time player over WebSockets (one viewer per ticket at a time) that carried 80,000+ viewers in one concert, 60,000+ at once.', ar: 'كنت ضمن الفريق الذي بناها: بنيت مشغّل البث المباشر عبر WebSockets بمشاهد واحد لكل تذكرة في الوقت نفسه، الذي تابع من خلاله أكثر من 80 ألف مشاهد حفلاً واحداً، منهم أكثر من 60 ألفاً في آنٍ واحد.' },
           { en: 'Started the interactive venue fans move through during a show (reception, lounges, backstage), which a teammate then led; built the first live polls with the team.', ar: 'بدأت بناء القاعة التفاعلية التي يتنقل فيها المعجبون أثناء العرض (الاستقبال والصالات والكواليس) ثم قادها زميل لي، وبنيت مع الفريق أول استطلاعات الرأي المباشرة.' },
           { en: 'Built the live chat moderation console admins use during events: slow mode when chat floods, message states and user bans.', ar: 'بنيت لوحة الإشراف على المحادثات المباشرة التي يستخدمها المشرفون أثناء الفعاليات: الوضع البطيء عند ازدحام المحادثة، وحالات الرسائل، وحظر المستخدمين.' },
           { en: 'Revamped how admins run events in the back office (event info, streams, tickets, lounges, reception and chat), starting from where their workflow got stuck.', ar: 'أعدت تصميم طريقة إدارة المشرفين للفعاليات في لوحة التحكم (بيانات الفعالية والبث والتذاكر والصالات والاستقبال والمحادثات)، بدءاً من النقطة التي كان يتعطل عندها عملهم.' },
@@ -570,7 +570,7 @@ const ABOUT = {
   hEng: { en: 'README.md', ar: 'README.md' },
   hGame: { en: 'Player profile', ar: 'ملف اللاعب' },
   paras: [
-    { en: 'I’m a senior software engineer and squad lead, full-stack and product engineer from Alexandria, living in Cairo. For 9+ years I’ve turned real-world problems into products people use every day, across web, back-end, mobile and cloud: a concert platform that ~60,000 fans joined live, a real-estate platform that runs three developer brands from one codebase, and the systems that moved Hollywood films and series to cinemas and streamers.', ar: 'أنا مهندس برمجيات أول وقائد فريق ومهندس Full-Stack ومهندس منتج من الإسكندرية، وأعيش في القاهرة. منذ أكثر من 9 سنوات أحوّل مشكلات حقيقية إلى منتجات يستخدمها الناس كل يوم، في الويب والخلفية والموبايل والسحابة: منصة حفلات انضم إليها نحو 60 ألف معجب مباشرة، ومنصة عقارية تخدم ثلاث علامات من قاعدة كود واحدة، وأنظمة نقلت أفلام ومسلسلات هوليوود إلى دور السينما ومنصات البث.' },
+    { en: 'I’m a senior software engineer and squad lead, full-stack and product engineer from Alexandria, living in Cairo. For 9+ years I’ve turned real-world problems into products people use every day, across web, back-end, mobile and cloud: a concert platform that carried 80,000+ viewers at a single show, a real-estate platform that runs three developer brands from one codebase, and the systems that moved Hollywood films and series to cinemas and streamers.', ar: 'أنا مهندس برمجيات أول وقائد فريق ومهندس Full-Stack ومهندس منتج من الإسكندرية، وأعيش في القاهرة. منذ أكثر من 9 سنوات أحوّل مشكلات حقيقية إلى منتجات يستخدمها الناس كل يوم، في الويب والخلفية والموبايل والسحابة: منصة حفلات تابعها أكثر من 80 ألف مشاهد في حفل واحد، ومنصة عقارية تخدم ثلاث علامات من قاعدة كود واحدة، وأنظمة نقلت أفلام ومسلسلات هوليوود إلى دور السينما ومنصات البث.' },
     { en: 'The part of the job I love most comes before the code: getting to know the real problem. With a client or with one of our own internal teams, I sit with the people doing the work, find where their day gets stuck, and look for a fix from the product side, not just the ticket. I’ve done it many times, from revamping how admins run events in the back office (events, tickets and chat) to shaping the Olympus website around what each developer brand needed. My deepest roots are in the front-end (React, Next.js, React Native), and I’m just as at home in NestJS, Spring Boot and AWS.', ar: 'أكثر ما أحبه في عملي يأتي قبل الكود: أن أفهم المشكلة الحقيقية. سواء مع عميل أو مع أحد فرقنا الداخلية، أجلس مع من يقومون بالعمل، وأجد أين يتعطل يومهم، وأبحث عن حل من منظور المنتج لا من التذكرة فقط. فعلت ذلك مرات كثيرة، من إعادة تصميم طريقة إدارة المشرفين للفعاليات في لوحة التحكم (الفعاليات والتذاكر والمحادثات)، إلى تشكيل موقع Olympus حول ما تحتاجه كل علامة عقارية. جذوري الأعمق في الواجهات (React وNext.js وReact Native)، وأعمل بالراحة نفسها في NestJS وSpring Boot وAWS.' },
     { en: 'Lately I’ve been rethinking how teams ship with AI agents: I built Flow, whose features were merged into Minly’s internal SDLC platform, and Mezan, an ERP built with Claude Code agents. And I’m a big believer in gamification. That’s why this page has a game mode.', ar: 'مؤخراً أعيد التفكير في طريقة إطلاق الفرق للمنتجات مع وكلاء الذكاء الاصطناعي: بنيت Flow التي دُمجت ميزاتها في منصة إدارة دورة التطوير الداخلية في Minly، وميزان، نظام ERP بُني بوكلاء Claude Code. وأنا مؤمن كبير بالتلعيب، ولهذا في هذه الصفحة وضع للعبة.' },
   ],
