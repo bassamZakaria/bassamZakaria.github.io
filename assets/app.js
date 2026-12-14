@@ -108,6 +108,7 @@ function renderMoved() {
   const a = $('moved');
   if (!location.hostname.endsWith('.github.io')) return;
   const u = new URL(location.pathname + location.search + location.hash, HOME);
+  [...u.searchParams.keys()].filter(k => k.startsWith('utm_')).forEach(k => u.searchParams.delete(k));
   u.searchParams.set('utm_source', 'github_pages');
   a.href = u.href;
   a.innerHTML = `<span>${t(UI.moved)}</span><b aria-hidden="true">${lang === Lang.AR ? '←' : '→'}</b><small dir="ltr">bassamzakaria.vercel.app</small>`;
