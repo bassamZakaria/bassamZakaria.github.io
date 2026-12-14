@@ -50,7 +50,7 @@
 
   gtag('set', { came_from: cameFrom, visitor_type: visitor });
   gtag('js', new Date());
-  gtag('config', ID, { page_location: location.href, linker: { domains: ['bassamzakaria.github.io', 'bassamzakaria.vercel.app'] } });
+  gtag('config', ID, { page_location: location.href });
 
   if (visitor === 'unverified') {
     var t0 = Date.now(), done = false;

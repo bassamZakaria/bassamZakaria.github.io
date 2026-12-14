@@ -107,7 +107,7 @@ const HOME = 'https://bassamzakaria.vercel.app';
 function movedHref() {
   const u = new URL(location.pathname + location.search + location.hash, HOME);
   [...u.searchParams.keys()].filter(k => k.startsWith('utm_')).forEach(k => u.searchParams.delete(k));
-  lang === Lang.AR ? u.searchParams.set('lang', 'ar') : u.searchParams.delete('lang');
+  u.searchParams.set('lang', lang);
   u.searchParams.set('utm_source', 'github_pages');
   return u.href;
 }
@@ -115,7 +115,6 @@ function renderMoved() {
   const a = $('moved');
   if (!location.hostname.endsWith('.github.io')) return;
   a.href = movedHref();
-  a.onclick = () => { a.href = movedHref(); };
   a.innerHTML = `<span>${t(UI.moved)}</span><b aria-hidden="true">${lang === Lang.AR ? '←' : '→'}</b><small dir="ltr">bassamzakaria.vercel.app</small>`;
   a.hidden = false;
 }
@@ -690,5 +689,6 @@ view = Object.values(View).includes(params.get('view')) ? params.get('view') : V
 askBtn.onclick = () => setPanel(panel.hidden);
 $('close').onclick = () => { setPanel(false); askBtn.focus(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { setPanel(false); askBtn.focus(); } });
+addEventListener('hashchange', () => { if (!$('moved').hidden) $('moved').href = movedHref(); });
 addEventListener('resize', () => { const tr = $('track'); if (tr?.classList.contains('in')) moveTruck([...tr.querySelectorAll('.stop')].findIndex(s => s.classList.contains('on'))); });
 render();
