@@ -1,6 +1,6 @@
 # bassamzakaria.github.io
 
-Personal portfolio of Bassam Zakaria: **https://bassamzakaria.vercel.app** (Vercel, the main address). GitHub Pages still serves a copy at https://bassamzakaria.github.io, which points search engines and visitors to Vercel. Every push to `main` deploys to both (Vercel through its GitHub integration).
+Personal portfolio of Bassam Zakaria: **https://bassamzakaria.vercel.app** (Vercel, the main address). GitHub Pages still serves a copy at https://bassamzakaria.github.io, which points search engines to Vercel. Every push to `main` deploys to both (Vercel through its GitHub integration).
 
 Static files, no framework and no build step. English and Arabic (`?lang=ar`), and three views of the same content:
 
