@@ -8,7 +8,7 @@ const UI = {
   photoAlt: { en: 'Photo of Bassam Zakaria', ar: 'صورة بسام زكريا' },
   playVideo: { en: 'Play video', ar: 'تشغيل الفيديو' },
   name: { en: 'Bassam Zakaria', ar: 'بسام زكريا' },
-  role: { en: 'Senior Software Engineer · Squad Lead · Full-Stack Engineer · Product Engineer · web, back-end, mobile & cloud', ar: 'مهندس برمجيات أول · قائد فريق · مهندس Full-Stack · مهندس منتج · الويب والخلفية والموبايل والسحابة' },
+  role: { en: 'Senior Software Engineer · Squad Lead · Fullstack Engineer · Product Engineer · web, back-end, mobile & cloud', ar: 'مهندس برمجيات أول · قائد فريق · مهندس Fullstack · مهندس منتج · الويب والخلفية والموبايل والسحابة' },
   seekingK: { en: 'Looking for', ar: 'أبحث عن' },
   seeking: { en: 'Senior, Staff or Lead engineering roles, including Product Engineer and Forward Deployed Engineer.', ar: 'أدوار هندسية بمستوى Senior أو Staff أو قيادية، ومنها Product Engineer وForward Deployed Engineer.' },
   pitch: { en: 'I build products end to end and work directly with clients to find the problem behind each request. 9+ years, from Minly Live, MENA’s first interactive online concert platform (80,000+ viewers in one concert, 60,000+ concurrent), to a white-label real-estate platform that runs three developer brands from one codebase, and before that the media systems behind deliveries for Netflix, Disney and Sony Pictures. Today I lead a squad at Minly and own the real-estate website.', ar: 'أبني المنتجات من البداية للنهاية وأعمل مباشرة مع العملاء لفهم المشكلة وراء كل طلب. أكثر من 9 سنوات، من Minly Live، أول منصة حفلات تفاعلية عبر الإنترنت في المنطقة (أكثر من 80 ألف مشاهد في حفل واحد، منهم أكثر من 60 ألفاً في الوقت نفسه)، إلى منصة عقارية تخدم ثلاث علامات من قاعدة كود واحدة، وقبل ذلك الأنظمة التي تقف وراء عمليات التسليم لـ Netflix وDisney وSony Pictures. أقود اليوم فريقاً في Minly وأنا مسؤول عن الموقع العقاري.' },
@@ -28,7 +28,6 @@ const UI = {
   book: { en: 'Book a call', ar: 'احجز مكالمة' },
   cv: { en: 'Download CV', ar: 'تحميل السيرة الذاتية' },
   cvShort: { en: 'CV (1 page)', ar: 'السيرة الذاتية (صفحة)' },
-  cvLong: { en: 'Detailed CV (2 pages)', ar: 'السيرة المفصّلة (صفحتان)' },
   label: { en: 'Shipping label', ar: 'ملصق الشحنة' },
   tracking: { en: 'Tracking no.', ar: 'رقم التتبع' },
   from: { en: 'From', ar: 'من' }, fromV: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
@@ -214,7 +213,7 @@ function renderModes() {
 }
 
 /* ---------- hero ---------- */
-const cvBtns = () => `<a class="btn" href="${CV_SHORT}" download>${t(UI.cvShort)}</a><a class="btn" href="${CV_LONG}" download>${t(UI.cvLong)}</a>`;
+const cvBtns = () => `<a class="btn" href="${CV_SHORT}" download>${t(UI.cvShort)}</a>`;
 const contactBtns = () => `<a class="btn primary" href="mailto:${EMAIL}">${t(UI.email)}</a><a class="btn" ${ext(BOOK)}>${ICON.calendar}${t(UI.book)}</a><a class="btn" ${ext(LINKEDIN)}>LinkedIn</a><a class="btn" ${ext(GITHUB)}>GitHub</a>`;
 
 function renderHero() {
@@ -643,8 +642,8 @@ function render() {
   observe();
 }
 const HEAD = {
-  en: { url: 'https://bassamzakaria.vercel.app/', title: 'Bassam Zakaria · Senior Software Engineer, Squad Lead, Full-Stack & Product Engineer', desc: 'Senior software engineer and squad lead, full-stack and product engineer in Cairo. 9+ years building products across web, back-end, mobile and cloud, working directly with clients.' },
-  ar: { url: 'https://bassamzakaria.vercel.app/?lang=ar', title: 'بسام زكريا · مهندس برمجيات أول وقائد فريق ومهندس Full-Stack ومهندس منتج', desc: 'بسام زكريا، مهندس برمجيات أول وقائد فريق ومهندس Full-Stack ومهندس منتج في القاهرة، يبني منتجات للويب والخلفية والموبايل والسحابة، ويعمل مباشرة مع العملاء. خبرة تزيد على 9 سنوات.' },
+  en: { url: 'https://bassamzakaria.vercel.app/', title: 'Bassam Zakaria · Senior Software Engineer, Squad Lead, Fullstack & Product Engineer', desc: 'Senior software engineer and squad lead, fullstack and product engineer in Cairo. 9+ years building products across web, back-end, mobile and cloud, working directly with clients.' },
+  ar: { url: 'https://bassamzakaria.vercel.app/?lang=ar', title: 'بسام زكريا · مهندس برمجيات أول وقائد فريق ومهندس Fullstack ومهندس منتج', desc: 'بسام زكريا، مهندس برمجيات أول وقائد فريق ومهندس Fullstack ومهندس منتج في القاهرة، يبني منتجات للويب والخلفية والموبايل والسحابة، ويعمل مباشرة مع العملاء. خبرة تزيد على 9 سنوات.' },
 };
 function syncHead() {
   const h = HEAD[lang] || HEAD.en;

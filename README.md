@@ -40,13 +40,12 @@ Then open http://localhost:8000 (or `?view=engineer`, `?lang=ar`).
 
 ## CVs
 
-`cv/short.html` (1 page) and `cv/long.html` (2 pages) are the CV sources; both use `cv/cv.css`. After editing, re-export the PDFs and check the short one is still one page:
+`cv/short.html` is the 1-page CV source and uses `cv/cv.css`. After editing, re-export the PDF and check it is still one page:
 
 ```sh
 cd cv
 C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 "$C" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$PWD/Bassam_Zakaria.pdf" "file://$PWD/short.html"
-"$C" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$PWD/Bassam_Zakaria_Detailed.pdf" "file://$PWD/long.html"
 ```
 
 ## Analytics: how I measure this site
@@ -62,7 +61,7 @@ I treat this portfolio like any product I ship: if I can't see how people use it
 
 **How sources are attributed**
 
-Links I control carry a `utm_source` tag, so their visits are labelled even when the browser hides where they came from: the portfolio link in both CV PDFs (`utm_source=cv`, campaign `cv-short` or `cv-detailed`) and every link on my GitHub profile (`utm_source=github`). For a job application I can send a link of its own, like `?utm_source=company-name`, and see when someone from that application opens it. Everything else falls back to the referring site.
+Links I control carry a `utm_source` tag, so their visits are labelled even when the browser hides where they came from: the portfolio link in the CV PDF (`utm_source=cv`, campaign `cv-short`) and every link on my GitHub profile (`utm_source=github`). For a job application I can send a link of its own, like `?utm_source=company-name`, and see when someone from that application opens it. Everything else falls back to the referring site.
 
 **How human, bot or AI agent is decided**
 
