@@ -1,5 +1,5 @@
 const Lang = Object.freeze({ EN: 'en', AR: 'ar' });
-const View = Object.freeze({ RECRUITER: 'recruiter', ENGINEER: 'engineer', GAME: 'game' });
+const View = Object.freeze({ RECRUITER: 'recruiter', ENGINEER: 'engineer', STORY: 'story' });
 const Theme = Object.freeze({ LIGHT: 'light', DARK: 'dark' });
 
 const UI = {
@@ -13,14 +13,13 @@ const UI = {
   seeking: { en: 'Senior, Staff or Lead engineering roles, including Product Engineer and Forward Deployed Engineer.', ar: 'أدوار هندسية بمستوى Senior أو Staff أو قيادية، ومنها Product Engineer وForward Deployed Engineer.' },
   pitch: { en: 'I build products end to end and work directly with clients to find the problem behind each request. 9+ years, from Minly Live, MENA’s first interactive online concert platform (80,000+ viewers in one concert, 60,000+ concurrent), to a white-label real-estate platform that runs three developer brands from one codebase, and before that the media systems behind deliveries for Netflix, Disney and Sony Pictures. Today I lead a squad at Minly and own the real-estate website.', ar: 'أبني المنتجات من البداية للنهاية وأعمل مباشرة مع العملاء لفهم المشكلة وراء كل طلب. أكثر من 9 سنوات، من Minly Live، أول منصة حفلات تفاعلية عبر الإنترنت في المنطقة (أكثر من 80 ألف مشاهد في حفل واحد، منهم أكثر من 60 ألفاً في الوقت نفسه)، إلى منصة عقارية تخدم ثلاث علامات من قاعدة كود واحدة، وقبل ذلك الأنظمة التي تقف وراء عمليات التسليم لـ Netflix وDisney وSony Pictures. أقود اليوم فريقاً في Minly وأنا مسؤول عن الموقع العقاري.' },
   langBtn: { en: 'عربي', ar: 'English' },
-  views: { [View.RECRUITER]: { en: 'Recruiter', ar: 'التوظيف' }, [View.ENGINEER]: { en: 'Engineer', ar: 'المهندسون' }, [View.GAME]: { en: 'Game', ar: 'اللعبة' } },
+  views: { [View.RECRUITER]: { en: 'Recruiter', ar: 'التوظيف' }, [View.ENGINEER]: { en: 'Engineer', ar: 'المهندسون' }, [View.STORY]: { en: 'Story', ar: 'القصة' } },
   themeToDark: { en: 'Switch to dark theme', ar: 'التبديل إلى الوضع الداكن' },
   themeToLight: { en: 'Switch to light theme', ar: 'التبديل إلى الوضع الفاتح' },
   viewLabel: { en: 'Choose a view', ar: 'اختر طريقة العرض' },
   viewBtn: { en: 'View', ar: 'العرض' },
-  viewNotes: { [View.RECRUITER]: { en: 'The clear, quick version', ar: 'النسخة الواضحة والسريعة' }, [View.ENGINEER]: { en: 'PRs, pipelines and commits', ar: 'طلبات الدمج وخطوط الإنتاج' }, [View.GAME]: { en: 'Just for fun: play my career', ar: 'للمتعة فقط: العب مسيرتي' } },
+  viewNotes: { [View.RECRUITER]: { en: 'The clear, quick version', ar: 'النسخة الواضحة والسريعة' }, [View.ENGINEER]: { en: 'PRs, pipelines and commits', ar: 'طلبات الدمج وخطوط الإنتاج' }, [View.STORY]: { en: 'My career as a slideshow', ar: 'مسيرتي كعرض شرائح' } },
   menu: { en: 'Sections', ar: 'الأقسام' },
-  wip: { en: 'In progress', ar: 'قيد التطوير' },
   modesH: { en: 'Three ways to read this page', ar: 'ثلاث طرق لقراءة هذه الصفحة' },
   nav: { about: { en: 'About', ar: 'عنّي' }, route: { en: 'Career', ar: 'المسيرة' }, work: { en: 'Work', ar: 'الخبرة' }, side: { en: 'Projects', ar: 'المشاريع' }, skills: { en: 'Skills', ar: 'المهارات' }, contact: { en: 'Contact', ar: 'تواصل' } },
   navEng: { about: { en: 'README', ar: 'README' }, route: { en: 'Pipeline', ar: 'خط الإنتاج' }, work: { en: 'Pull requests', ar: 'طلبات الدمج' }, side: { en: 'Repos', ar: 'المستودعات' }, skills: { en: 'package.json', ar: 'package.json' }, contact: { en: 'Merge', ar: 'الدمج' } },
@@ -95,7 +94,7 @@ const t = v => (v == null ? '' : typeof v === 'string' ? v : v[lang] ?? v.en);
 const ext = href => `href="${href}" target="_blank" rel="noopener"`;
 const $ = id => document.getElementById(id);
 const isEng = () => view === View.ENGINEER;
-const isGame = () => view === View.GAME;
+const isStory = () => view === View.STORY;
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 
 const LOGO = '<svg class="logo" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="5" width="26" height="22" rx="3" fill="#F2B705" stroke="#13203A" stroke-width="2"/><path d="M2 12h26" stroke="#13203A" stroke-width="2"/><rect x="12" y="5" width="6" height="7" fill="#13203A"/></svg>';
@@ -104,9 +103,11 @@ const TRUCK = '<svg viewBox="0 0 46 40" aria-hidden="true"><rect x="2" y="8" wid
 /* ---------- bar ---------- */
 const NAV_KEYS = ['about', 'route', 'work', 'side', 'contact'];
 function renderBar() {
-  const n = isGame() ? GUI.nav : isEng() ? UI.navEng : UI.nav;
+  const n = isEng() ? UI.navEng : UI.nav;
   const themeLabel = t(theme() === Theme.DARK ? UI.themeToLight : UI.themeToDark);
-  const links = (isGame() ? ['route', 'work', 'arcade', 'side', 'contact'] : NAV_KEYS).map(k => `<a href="#${k}">${t(n[k])}</a>`).join('');
+  const links = isStory()
+    ? [['about', n.about], [`co-${COMPANIES[0].id}`, n.work], ['side', n.side], ['arcade', GUI.arcadeH], ['contact', n.contact]].map(([k, l]) => `<a href="#s-${k}" data-jump="${k}">${t(l)}</a>`).join('')
+    : NAV_KEYS.map(k => `<a href="#${k}">${t(n[k])}</a>`).join('');
   const views = Object.values(View).map(v => `<button type="button" role="menuitemradio" aria-checked="${v === view}" data-view-btn="${v}">
       <b>${t(UI.views[v])}</b><small>${t(UI.viewNotes[v])}</small></button>`).join('');
   $('bar').innerHTML = `<div class="wrap">
@@ -118,7 +119,7 @@ function renderBar() {
       <div class="pop-menu views-menu" role="menu" hidden>${views}</div>
     </div>
     <div class="tools">
-      <button class="tool" id="theme" type="button" aria-label="${themeLabel}" title="${themeLabel}">${theme() === Theme.DARK ? '☀' : '☾'}</button>
+      ${isStory() ? '' : `<button class="tool" id="theme" type="button" aria-label="${themeLabel}" title="${themeLabel}">${theme() === Theme.DARK ? '☀' : '☾'}</button>`}
       <button class="tool" id="lang" type="button" lang="${lang === Lang.EN ? 'ar' : 'en'}">${t(UI.langBtn)}</button>
     </div>
     <div class="pop menu-pop" data-pop="nav">
@@ -135,7 +136,7 @@ function renderBar() {
   });
   bar.querySelectorAll('[data-view-btn]').forEach(b => b.onclick = () => setView(b.dataset.viewBtn));
   $('lang').onclick = () => setLang(lang === Lang.EN ? Lang.AR : Lang.EN);
-  $('theme').onclick = () => setTheme(theme() === Theme.DARK ? Theme.LIGHT : Theme.DARK);
+  if ($('theme')) $('theme').onclick = () => setTheme(theme() === Theme.DARK ? Theme.LIGHT : Theme.DARK);
   if (!bar.dataset.wired) {
     bar.dataset.wired = '1';
     document.addEventListener('click', e => { if (!e.target.closest('.pop')) close(); });
@@ -145,27 +146,8 @@ function renderBar() {
 
 const footHtml = () => `<div class="wrap"><p>© Bassam Zakaria · ${t(UI.footer)}</p></div>`;
 
-/* ---------- why this game exists (game view only) ---------- */
-function renderFun() {
-  $('fun').hidden = !isGame();
-  if (!isGame()) { $('fun').innerHTML = ''; return; }
-  const used = GAMIFY.used.map(u => {
-    const action = u.view ? `<span class="fun-now">▶ ${t(GAMIFY.playing)}</span>` : `<a class="btn" href="#${u.target}" data-jump="${u.target}">${t(GAMIFY.open)}</a>`;
-    return `<div class="fun-used rv${u.highlight ? ' hl' : ''}">${u.highlight ? `<span class="impact">${t(u.highlight)}</span>` : ''}<h4>${t(u.h)}</h4><p>${t(u.p)}</p>${action}</div>`;
-  }).join('');
-  $('fun').innerHTML = `<div class="wrap">
-    <h2 class="pix">${t(GAMIFY.hGame)}</h2>
-    <p class="wip-banner" role="note"><b>${t(UI.wip)}</b> ${t(GUI.wipNote)}</p>
-    <p class="intro fun-intro">${t(GAMIFY.intro)}</p>
-    <div class="fun-ideas">${GAMIFY.ideas.map(x => `<div class="fun-idea rv"><span class="fi" aria-hidden="true">${x.icon}</span><h3>${t(x.h)}</h3><p>${t(x.p)}</p></div>`).join('')}</div>
-    <h3 class="fun-sub">${t(GAMIFY.usedH)}</h3>
-    <div class="fun-uses">${used}</div>
-    <p class="fun-outro">${t(GAMIFY.outro)}</p>
-  </div>`;
-}
-
 /* ---------- about me + off the clock (all views) ---------- */
-const sectionH = o => `<h2${isGame() ? ' class="pix"' : ''}>${t(isGame() ? o.hGame : isEng() ? o.hEng : o.h)}</h2>`;
+const sectionH = o => `<h2>${t(isEng() ? o.hEng : o.h)}</h2>`;
 const cardsHtml = list => `<div class="fun-ideas">${list.map(x => `<div class="fun-idea rv"><span class="fi" aria-hidden="true">${x.icon}</span><h3>${t(x.h)}</h3><p>${t(x.p)}</p></div>`).join('')}</div>`;
 function renderAbout() {
   $('about').innerHTML = `<div class="wrap">
@@ -193,10 +175,10 @@ function renderLife() {
 const ICON = Object.freeze({
   package: '<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8M7.5 5.5l9 5"/></svg>',
   terminal: '<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>',
-  gamepad: '<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.96 3.43l-.86 6.04A2.7 2.7 0 0 0 6.5 16.9L8 15h8l1.5 1.9a2.7 2.7 0 0 0 4.62-2.43l-.86-6.04A4 4 0 0 0 17.3 5Z"/></svg>',
+  slides: '<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="m10 8 4 2.5-4 2.5Z"/><path d="M7 21h10M12 17v4"/></svg>',
   calendar: '<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
 });
-const VIEW_ICON = { [View.RECRUITER]: ICON.package, [View.ENGINEER]: ICON.terminal, [View.GAME]: ICON.gamepad };
+const VIEW_ICON = { [View.RECRUITER]: ICON.package, [View.ENGINEER]: ICON.terminal, [View.STORY]: ICON.slides };
 function renderModes() {
   $('modes').innerHTML = `<div class="modes" role="group" aria-label="${t(UI.modesH)}">
     <span class="modes-h">${t(UI.modesH)}</span>
@@ -217,7 +199,6 @@ const cvBtns = () => `<a class="btn" href="${CV_SHORT}" download>${t(UI.cvShort)
 const contactBtns = () => `<a class="btn primary" href="mailto:${EMAIL}">${t(UI.email)}</a><a class="btn" ${ext(BOOK)}>${ICON.calendar}${t(UI.book)}</a><a class="btn" ${ext(LINKEDIN)}>LinkedIn</a><a class="btn" ${ext(GITHUB)}>GitHub</a>`;
 
 function renderHero() {
-  if (isGame()) return gameHero();
   const left = `<div class="rv">
       ${isEng() ? `<div class="badges">
         <span class="badge"><span>build</span><span>passing</span></span>
@@ -284,7 +265,6 @@ function nodeIcon(s) {
   return { school: '✓', done: '✓', now: '●', next: lang === Lang.AR ? '←' : '→' }[s.kind];
 }
 function renderRoute() {
-  if (isGame()) return gameRoute();
   const stops = routeStops();
   $('route').innerHTML = `<div class="wrap">
     <h2 id="route-h">${t(isEng() ? UI.routeHEng : UI.routeH)}</h2>
@@ -466,7 +446,6 @@ function companyEngineer(c) {
 }
 
 function renderWork() {
-  if (isGame()) return gameWork();
   $('work').innerHTML = `<div class="wrap">
     <h2>${t(isEng() ? UI.workHEng : UI.workH)}</h2>
     <p class="intro">${t(isEng() ? UI.workIntroEng : UI.workIntro)}</p>
@@ -481,21 +460,20 @@ function renderWork() {
 /* ---------- side projects ---------- */
 const groupedList = (groups, items, list, hTag) => {
   const sub = hTag === 'h3' ? 'h4' : 'h5';
-  const block = (g, tag) => `<div class="pgroup"><${tag} class="pg-h${isGame() ? ' pix' : ''}">${t(g.title)}</${tag}><p class="pg-intro">${t(g.intro)}</p>${list(items.filter(p => p.group === g.id))}</div>`;
+  const block = (g, tag) => `<div class="pgroup"><${tag} class="pg-h">${t(g.title)}</${tag}><p class="pg-intro">${t(g.intro)}</p>${list(items.filter(p => p.group === g.id))}</div>`;
   const used = groups.filter(g => items.some(p => p.group === g.id));
   console.assert(items.every(p => groups.some(g => g.id === p.group)), 'project without a known group');
   return used.map((g, i) => {
     if (!g.part) return block(g, hTag);
     if (used.findIndex(x => x.part === g.part) !== i) return '';
     const kids = used.filter(x => x.part === g.part).map(x => block(x, sub)).join('');
-    return `<div class="pgroup ppart"><${hTag} class="pg-h${isGame() ? ' pix' : ''}">${t(g.part.title)}</${hTag}><p class="pg-intro">${t(g.part.intro)}</p>${kids}</div>`;
+    return `<div class="pgroup ppart"><${hTag} class="pg-h">${t(g.part.title)}</${hTag}><p class="pg-intro">${t(g.part.intro)}</p>${kids}</div>`;
   }).join('');
 };
 const sideGroups = list => groupedList(SIDE_GROUPS, SIDE, list, 'h3');
 const cardTag = (c, p) => !c?.groups ? 'h4' : c.groups.find(g => g.id === p.group)?.part ? 'h6' : 'h5';
 const projectList = (c, list) => c.groups ? groupedList(c.groups, c.projects, list, 'h4') : list(c.projects);
 function renderSide() {
-  if (isGame()) return gameSide();
   const codeLink = p => p.private ? `<span class="private">${t(UI.private)}</span>` : `<a ${ext(`${GITHUB}/${p.repo}`)}>${t(UI.viewCode)}</a>`;
   const live = p => p.live ? `<a ${ext(p.live)}>${t(UI.liveSite)}</a>` : '';
   const list = items => isEng()
@@ -512,7 +490,6 @@ function renderSide() {
 
 /* ---------- skills ---------- */
 function renderSkills() {
-  if (isGame()) return gameSkills();
   if (isEng()) {
     const esc = s => s.replace(/"/g, '\\"');
     const groups = SKILLS.map(g => `    <span class="k">"${esc(t(g.group))}"</span>: [${g.items.map(i => `<span class="s">"${esc(t(i))}"</span>`).join(', ')}]`).join(',\n');
@@ -535,7 +512,6 @@ ${groups}
 
 /* ---------- contact ---------- */
 function renderContact() {
-  if (isGame()) return gameContact();
   const inner = isEng()
     ? `<div class="merge-box rv"><span class="big" aria-hidden="true">✓</span><div>
         <h3>${t(UI.mergeH)}</h3><p>${t(UI.mergeP)}</p></div>
@@ -579,18 +555,19 @@ function renderAsk() {
     b.onclick = () => answer(item, b); qs.appendChild(b);
   });
 }
-function setPanel(open) { panel.hidden = !open; askBtn.setAttribute('aria-expanded', String(open)); if (open) qs.querySelector('.q')?.focus(); }
+function setPanel(open) { if (open && isStory()) setPlaying(false); panel.hidden = !open; askBtn.setAttribute('aria-expanded', String(open)); if (open) qs.querySelector('.q')?.focus(); }
 function answer(item, btn) {
   if (typing) return;
   btn.classList.add('seen');
   answerEl.innerHTML = `<p class="aq"></p><p class="typing"></p>`;
   answerEl.querySelector('.aq').textContent = t(item.q);
   const m = answerEl.querySelector('.typing'), text = t(item.a);
-  const done = () => { clearInterval(typing); typing = null; m.textContent = text; m.classList.remove('typing'); setTimeout(() => jump(isGame() && item.game ? item.game : item.target), 400); };
+  const done = () => { clearInterval(typing); typing = null; m.textContent = text; m.classList.remove('typing'); setTimeout(() => jump(item.target), 400); };
   if (reduceMotion.matches) return done();
   let i = 0; typing = setInterval(() => { i += 3; m.textContent = text.slice(0, i); if (i >= text.length) done(); }, 16);
 }
 function jump(id) {
+  if (isStory()) return storyJump(id);
   const el = $(id); if (!el) return;
   const co = el.closest('.company'); if (co && collapsed[co.id.slice(3)]) setCollapsed(co.id.slice(3), false);
   if (el.tagName === 'DETAILS') el.open = true;
@@ -632,13 +609,23 @@ function countUp(el) {
 }
 
 /* ---------- state ---------- */
+const PAGE_IDS = ['modes', 'hero', 'about', 'route', 'work', 'side', 'skills', 'life', 'contact', 'foot'];
 function render() {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === Lang.AR ? 'rtl' : 'ltr';
   syncHead();
   document.documentElement.dataset.view = view;
   document.querySelector('.skip').textContent = t(UI.skip);
-  renderBar(); renderModes(); renderHero(); renderAbout(); renderRoute(); renderWork(); renderSide(); renderArcade(); renderFun(); renderSkills(); renderLife(); renderContact(); renderAsk();
+  document.querySelector('.skip').href = isStory() ? '#deck' : '#work';
+  renderBar();
+  if (isStory()) {
+    PAGE_IDS.forEach(id => { $(id).innerHTML = ''; });
+    renderStory();
+  } else {
+    clearStory();
+    renderModes(); renderHero(); renderAbout(); renderRoute(); renderWork(); renderSide(); renderSkills(); renderLife(); renderContact();
+  }
+  renderAsk();
   observe();
 }
 const HEAD = {
@@ -667,7 +654,10 @@ function setLang(l) { lang = l; store.set('lang', l); syncUrl(); render(); }
 
 const params = new URLSearchParams(location.search);
 lang = params.get('lang') === 'ar' ? Lang.AR : params.has('lang') ? Lang.EN : (store.get('lang') === 'ar' ? Lang.AR : Lang.EN);
-view = Object.values(View).includes(params.get('view')) ? params.get('view') : View.RECRUITER;
+const LEGACY_GAME_VIEW = 'game';
+const viewParam = params.get('view') === LEGACY_GAME_VIEW ? View.STORY : params.get('view');
+view = Object.values(View).includes(viewParam) ? viewParam : View.RECRUITER;
+if (params.get('view') === LEGACY_GAME_VIEW) syncUrl();
 askBtn.onclick = () => setPanel(panel.hidden);
 $('close').onclick = () => { setPanel(false); askBtn.focus(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { setPanel(false); askBtn.focus(); } });

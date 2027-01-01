@@ -6,7 +6,7 @@ Static files, no framework and no build step. English and Arabic (`?lang=ar`), a
 
 - **Recruiter** (default): the career as a shipment route, company intros and project cards.
 - **Engineer** (`?view=engineer`): the career as pull requests, commits, CI checks and a `package.json`.
-- **Game** (`?view=game`): just for fun. The career as a walkable world map with quests, XP and levels, an arcade with two mini-games based on real projects (Chat Guard for the bilingual AI chat moderation, Delivery Rush for the Hollywood delivery system), a four-round boss fight with questions about my work, sound effects (off by default) and one secret.
+- **Story** (`?view=story`; old `?view=game` links land here): the career as a full-screen slideshow, always dark. One chapter per company (oldest first), project tiles that open a details sheet, a chapter scrubber, optional autoplay, arrow keys and swipe (flipped in Arabic), `#s-<slide>` deep links, and an arcade slide with two mini-games based on real projects (Chat Guard for the bilingual AI chat moderation, Delivery Rush for the Hollywood delivery system).
 
 ## Files
 
@@ -14,9 +14,10 @@ Static files, no framework and no build step. English and Arabic (`?lang=ar`), a
 - `robots.txt`, `sitemap.xml`, `llms.txt`: for search engines and AI tools. `favicon.svg` (BZ monogram source), `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`: site icons.
 - `assets/data.js`: all content. Edit here.
 - `assets/app.js`: rendering, the recruiter and engineer views, animations and the "Ask me about my work" panel.
-- `assets/game.js`: the game view.
+- `assets/story.js`: the story view (slides, player controls, details sheet).
+- `assets/arcade.js`: the two arcade mini-games shown on the story view's arcade slide.
 - `assets/analytics.js`: visit analytics (see [Analytics](#analytics-how-i-measure-this-site)).
-- `assets/style.css`: styles for all three views, in light and dark themes.
+- `assets/style.css`: styles for all three views; recruiter and engineer in light and dark themes, story always dark.
 
 ## Edit content
 
@@ -26,7 +27,6 @@ Everything lives in `assets/data.js`. Every text field has `en` and `ar`.
 - `SIDE`: projects outside work. `group` (a `SideGroup` member, required) picks the subheading from `SIDE_GROUPS` (Side, Showcase, Fun). `repo` links to `github.com/bassamZakaria/<repo>`; `live` adds a live-site link; `private: true` shows a note instead of a code link.
 - `assets/bassam.jpg`: the photo on the shipping label and the engineer-view avatar.
 - `ABOUT`: the "Hi, I'm Bassam" intro under the hero (paragraphs, quick facts, "How I work" cards). `LIFE`: the "Off the clock" hobbies section above Contact. Both show in every view.
-- `GAMIFY`: the "Why this game exists" section, shown only in the game view, right under the hero.
 - `STATS`, `SKILLS`, `QA` (the "Ask me" answers; `target` is the element id to scroll to: `co-<company>` or `p-<project>`).
 - To add a job: add it at the top of `COMPANIES` with `kind: Kind.NOW`, and change the previous one to `Kind.DONE`.
 
@@ -36,7 +36,7 @@ Everything lives in `assets/data.js`. Every text field has `en` and `ar`.
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000 (or `?view=engineer`, `?lang=ar`).
+Then open http://localhost:8000 (or `?view=engineer`, `?view=story`, `?lang=ar`).
 
 ## CVs
 
@@ -56,7 +56,7 @@ I treat this portfolio like any product I ship: if I can't see how people use it
 
 - **Is anyone visiting, and when?** Visits per day and hour, reported in Cairo time.
 - **Where did they come from?** Every visit gets a `came_from` value: `cv`, `linkedin`, `github`, `search`, `ai` (ChatGPT, Perplexity, Claude, Gemini and similar), `email`, another site's name, or `direct`.
-- **Which source leads to real interest?** Page views alone don't tell me much, so I also track the actions that matter: CV downloads, email clicks, LinkedIn and GitHub clicks, arcade plays and beating the final boss. That shows which source sends people who actually engage.
+- **Which source leads to real interest?** Page views alone don't tell me much, so I also track the actions that matter: CV downloads, email clicks, LinkedIn and GitHub clicks, and arcade plays. That shows which source sends people who actually engage.
 - **Was it a person, a bot or an AI agent?** Every visit gets a `visitor_type` value (below).
 
 **How sources are attributed**
@@ -83,4 +83,4 @@ Links I control carry a `utm_source` tag, so their visits are labelled even when
 
 **Setup**
 
-`assets/analytics.js` loads Google Analytics 4 (ID `G-HV3TK151Q0`, reporting in Egypt time) on the home page and the skill pages. Events: `page_view`, `file_download` (CV PDFs), `click` (outbound links), `email_click`, `human_check`, `arcade_play` and `boss_beaten`. `came_from` and `visitor_type` are registered as custom dimensions, so any report can be split by them.
+`assets/analytics.js` loads Google Analytics 4 (ID `G-HV3TK151Q0`, reporting in Egypt time) on the home page and the skill pages. Events: `page_view`, `file_download` (CV PDFs), `click` (outbound links), `email_click`, `human_check` and `arcade_play`. `came_from` and `visitor_type` are registered as custom dimensions, so any report can be split by them.

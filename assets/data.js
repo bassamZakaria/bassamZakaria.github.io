@@ -542,13 +542,13 @@ const SIDE = [
     stack: 'TypeScript · Chrome extension',
   },
   {
-    id: 'portfolio-game', group: SideGroup.FUN, repo: 'bassamZakaria.github.io', sha: 'g4m3m0d', cats: [Cat.WEB],
-    commit: 'feat(portfolio): a CV you can play',
-    name: { en: 'This portfolio: game mode', ar: 'هذا الموقع: وضع اللعبة' },
-    tagline: { en: 'My career as a playable quest: a world map, quests that earn XP, achievements, a skill tree, two arcade mini-games and a final boss.', ar: 'مسيرتي كمغامرة قابلة للعب: خريطة عالم ومهام تمنح نقاط خبرة وإنجازات وشجرة مهارات ولعبتان صغيرتان وزعيم أخير.' },
+    id: 'portfolio-story', group: SideGroup.FUN, repo: 'bassamZakaria.github.io', sha: '5t0ry01', cats: [Cat.WEB],
+    commit: 'feat(portfolio): a CV you can watch',
+    name: { en: 'This portfolio: story mode', ar: 'هذا الموقع: عرض القصة' },
+    tagline: { en: 'My career as a full-screen slideshow: one chapter per company, project details on tap, autoplay, and an arcade with two mini-games based on real projects.', ar: 'مسيرتي كعرض شرائح بملء الشاشة: فصل لكل شركة، وتفاصيل المشاريع بلمسة، وتشغيل تلقائي، وصالة ألعاب بلعبتين صغيرتين مبنيتين على مشاريع حقيقية.' },
     points: [{ en: 'Plain HTML, CSS and JavaScript, no framework and no build step, in English and Arabic.', ar: 'HTML وCSS وJavaScript فقط، بلا إطار عمل ولا خطوة بناء، بالعربية والإنجليزية.' }],
     stack: 'JavaScript · HTML · CSS',
-    live: 'https://bassamzakaria.vercel.app/?view=game',
+    live: 'https://bassamzakaria.vercel.app/?view=story',
   },
 ];
 
@@ -567,11 +567,10 @@ const SKILLS = [
 const ABOUT = {
   h: { en: 'Hi, I’m Bassam 👋', ar: 'أهلاً، أنا بسام 👋' },
   hEng: { en: 'README.md', ar: 'README.md' },
-  hGame: { en: 'Player profile', ar: 'ملف اللاعب' },
   paras: [
     { en: 'I’m a senior software engineer and squad lead, fullstack and product engineer from Alexandria, living in Cairo. For 9+ years I’ve turned real-world problems into products people use every day, across web, back-end, mobile and cloud: a concert platform that carried 80,000+ viewers at a single show, a real-estate platform that runs three developer brands from one codebase, and the systems that moved Hollywood films and series to cinemas and streamers.', ar: 'أنا مهندس برمجيات أول وقائد فريق ومهندس Fullstack ومهندس منتج من الإسكندرية، وأعيش في القاهرة. منذ أكثر من 9 سنوات أحوّل مشكلات حقيقية إلى منتجات يستخدمها الناس كل يوم، في الويب والخلفية والموبايل والسحابة: منصة حفلات تابعها أكثر من 80 ألف مشاهد في حفل واحد، ومنصة عقارية تخدم ثلاث علامات من قاعدة كود واحدة، وأنظمة نقلت أفلام ومسلسلات هوليوود إلى دور السينما ومنصات البث.' },
     { en: 'The part of the job I love most comes before the code: getting to know the real problem. With a client or with one of our own internal teams, I sit with the people doing the work, find where their day gets stuck, and look for a fix from the product side, not just the ticket. I’ve done it many times, from revamping how admins run events in the back office (events, tickets and chat) to shaping the Olympus website around what each developer brand needed. My deepest roots are in the front-end (React, Next.js, React Native), and I’m just as at home in NestJS, Spring Boot and AWS.', ar: 'أكثر ما أحبه في عملي يأتي قبل الكود: أن أفهم المشكلة الحقيقية. سواء مع عميل أو مع أحد فرقنا الداخلية، أجلس مع من يقومون بالعمل، وأجد أين يتعطل يومهم، وأبحث عن حل من منظور المنتج لا من التذكرة فقط. فعلت ذلك مرات كثيرة، من إعادة تصميم طريقة إدارة المشرفين للفعاليات في لوحة التحكم (الفعاليات والتذاكر والمحادثات)، إلى تشكيل موقع Olympus حول ما تحتاجه كل علامة عقارية. جذوري الأعمق في الواجهات (React وNext.js وReact Native)، وأعمل بالراحة نفسها في NestJS وSpring Boot وAWS.' },
-    { en: 'Lately I’ve been rethinking how teams ship with AI agents: I built Flow, whose features were merged into Minly’s internal SDLC platform, and Mezan, an ERP built with Claude Code agents. And I’m a big believer in gamification. That’s why this page has a game mode.', ar: 'مؤخراً أعيد التفكير في طريقة إطلاق الفرق للمنتجات مع وكلاء الذكاء الاصطناعي: بنيت Flow التي دُمجت ميزاتها في منصة إدارة دورة التطوير الداخلية في Minly، وميزان، نظام ERP بُني بوكلاء Claude Code. وأنا مؤمن كبير بالتلعيب، ولهذا في هذه الصفحة وضع للعبة.' },
+    { en: 'Lately I’ve been rethinking how teams ship with AI agents: I built Flow, whose features were merged into Minly’s internal SDLC platform, and Mezan, an ERP built with Claude Code agents. And I’m a big believer in gamification. That’s why this page has a story mode with a small arcade.', ar: 'مؤخراً أعيد التفكير في طريقة إطلاق الفرق للمنتجات مع وكلاء الذكاء الاصطناعي: بنيت Flow التي دُمجت ميزاتها في منصة إدارة دورة التطوير الداخلية في Minly، وميزان، نظام ERP بُني بوكلاء Claude Code. وأنا مؤمن كبير بالتلعيب، ولهذا في هذه الصفحة عرض للقصة مع صالة ألعاب صغيرة.' },
   ],
   factsH: { en: 'Quick facts', ar: 'معلومات سريعة' },
   facts: [
@@ -593,7 +592,6 @@ const ABOUT = {
 const LIFE = {
   h: { en: 'Off the clock', ar: 'بعيداً عن العمل' },
   hEng: { en: '~/.hobbies', ar: '~/.hobbies' },
-  hGame: { en: 'Side stats', ar: 'إحصاءات جانبية' },
   intro: { en: 'When the laptop closes, this is where you’ll find me.', ar: 'حين يُغلق اللابتوب، هنا ستجدني.' },
   items: [
     { icon: '⚽', h: { en: 'Football (Arsenal, sorry)', ar: 'كرة القدم (أرسنال، آسف)' }, p: { en: 'Die-hard Arsenal fan since 2002. I arrived just in time for the Invincibles, then spent the next twenty years saying “this is our year”. Great training for patience with legacy code. If you hate Arsenal, please don’t take it personally: I’ll still review your PRs fairly.', ar: 'مشجع أرسنال حتى النخاع منذ 2002. وصلت في الوقت المناسب لموسم الفريق الذي لا يُقهر، ثم قضيت العشرين عاماً التالية أقول «هذه سنتنا». تدريب ممتاز على الصبر مع الكود القديم. وإن كنت تكره أرسنال، فلا تأخذ الأمر على محمل شخصي: سأراجع كودك بإنصاف رغم ذلك.' } },
@@ -603,29 +601,9 @@ const LIFE = {
   ],
 };
 
-// "Why I love gamification": shown in every view.
-const GAMIFY = {
-  hGame: { en: 'Why this game exists', ar: 'لماذا توجد هذه اللعبة' },
-  intro: { en: 'I believe almost anything gets better when it feels like a game, and learning most of all. Clear goals, quick feedback and visible progress turn “I should” into “one more level”.', ar: 'أؤمن بأن كل شيء تقريباً يصبح أفضل حين يبدو كلعبة، والتعلّم قبل كل شيء. الأهداف الواضحة والتغذية الراجعة السريعة والتقدّم المرئي تحوّل «يجب أن أفعل» إلى «مستوى واحد آخر».' },
-  ideas: [
-    { icon: '🎯', h: { en: 'Clear goals', ar: 'أهداف واضحة' }, p: { en: 'Each level says exactly what to do next, so a big task stops feeling vague.', ar: 'كل مستوى يقول بالضبط ما الخطوة التالية، فلا تعود المهمة الكبيرة غامضة.' } },
-    { icon: '⚡', h: { en: 'Instant feedback', ar: 'تغذية راجعة فورية' }, p: { en: 'Points and hints show right away what worked, so people correct course while it still matters.', ar: 'النقاط والتلميحات تُظهر فوراً ما نجح، فيصحّح الناس مسارهم في الوقت المناسب.' } },
-    { icon: '📈', h: { en: 'Visible progress', ar: 'تقدّم مرئي' }, p: { en: 'XP bars and levels make small wins visible, and small wins keep people going.', ar: 'أشرطة الخبرة والمستويات تُظهر الإنجازات الصغيرة، وهي ما يجعل الناس يستمرون.' } },
-    { icon: '🔁', h: { en: 'A reason to come back', ar: 'سبب للعودة' }, p: { en: 'Streaks, badges and unlocks turn a one-off effort into a habit.', ar: 'السلاسل والشارات والمكافآت تحوّل الجهد المؤقت إلى عادة.' } },
-  ],
-  usedH: { en: 'Where I’ve used it', ar: 'أين استخدمته' },
-  used: [
-    { target: 'p-valeo', highlight: { en: 'Where it started: my graduation project was gamification', ar: 'من هنا بدأت: مشروع تخرجي كان عن التلعيب' }, h: { en: 'Graduation project, with Valeo Egypt', ar: 'مشروع التخرج، مع Valeo مصر' }, p: { en: 'A Unity 3D game in C# where employees level up their skills by answering questions from a question bank and solving algorithm-based levels. Grade: Excellent.', ar: 'لعبة Unity 3D بلغة C# يرفع فيها الموظفون مستوى مهاراتهم بالإجابة عن أسئلة من بنك أسئلة وحلّ مستويات مبنية على الخوارزميات. التقدير: امتياز.' } },
-    { view: 'game', h: { en: 'This portfolio', ar: 'هذا الموقع' }, p: { en: 'The game view turns my career into quests, XP and achievements. Same facts, more fun.', ar: 'عرض اللعبة يحوّل مسيرتي إلى مهام ونقاط خبرة وإنجازات. الحقائق نفسها، بمتعة أكبر.' } },
-  ],
-  outro: { en: 'It helps with onboarding, training, habits and team rituals too: wherever people need to keep going, a little play goes a long way.', ar: 'ويفيد أيضاً في تهيئة الموظفين الجدد والتدريب والعادات وطقوس الفريق: أينما احتاج الناس إلى الاستمرار، يصنع قليل من اللعب فرقاً كبيراً.' },
-  playing: { en: 'You’re playing it right now', ar: 'أنت تلعبها الآن' },
-  open: { en: 'See the project', ar: 'اعرض المشروع' },
-};
-
 // "Ask me about my work": target is the element id the page scrolls to.
 const QA = [
-  { target: 'p-valeo', game: 'fun', q: { en: 'Why is there a game mode?', ar: 'لماذا يوجد وضع اللعبة؟' }, a: { en: 'Because I love gamification. Clear goals, quick feedback and visible progress help with almost everything, learning most of all. My graduation project with Valeo Egypt was a game that helps employees level up their skills.', ar: 'لأنني أحب التلعيب. الأهداف الواضحة والتغذية الراجعة السريعة والتقدّم المرئي تساعد في كل شيء تقريباً، والتعلّم قبل كل شيء. كان مشروع تخرجي مع Valeo مصر لعبة تساعد الموظفين على رفع مستوى مهاراتهم.' } },
+  { target: 'p-valeo', q: { en: 'Why do you love gamification?', ar: 'لماذا تحب التلعيب؟' }, a: { en: 'Clear goals, quick feedback and visible progress help with almost everything, learning most of all. My graduation project with Valeo Egypt was a game that helps employees level up their skills.', ar: 'الأهداف الواضحة والتغذية الراجعة السريعة والتقدّم المرئي تساعد في كل شيء تقريباً، والتعلّم قبل كل شيء. كان مشروع تخرجي مع Valeo مصر لعبة تساعد الموظفين على رفع مستوى مهاراتهم.' } },
   { target: 'co-minly', q: { en: 'What do you do now?', ar: 'ماذا تعمل حالياً؟' }, a: { en: 'I’m a senior software engineer and squad lead at Minly, working across the full stack. My squad is part of the team building Olympus, a white-label real-estate platform for three property developers in Egypt and Saudi Arabia. I own its website and work directly with the clients.', ar: 'أعمل مهندس برمجيات أول وقائد فريق في Minly، وأعمل على كل طبقات المنتج (Fullstack). فريقي جزء من الفريق الذي يبني Olympus، منصة عقارية متعددة العلامات لثلاث شركات تطوير في مصر والسعودية. أنا مسؤول عن موقعها وأعمل مباشرة مع العملاء.' } },
   { target: 'co-minly', q: { en: 'What is Minly?', ar: 'ما هي Minly؟' }, a: { en: 'Think Cameo for the Middle East: fans book personalized video messages from their favorite stars. Minly also builds products for its sister companies, like the real-estate platform where I lead a squad and own the website.', ar: 'تخيّل Cameo للشرق الأوسط: يطلب المعجبون رسائل فيديو مخصصة من نجومهم المفضلين. وتبني Minly أيضاً منتجات لشركاتها الشقيقة، مثل المنصة العقارية التي أقود فيها فريقاً وأنا مسؤول عن موقعها.' } },
   { target: 'contact', q: { en: 'What role are you looking for?', ar: 'ما الدور الذي تبحث عنه؟' }, a: { en: 'A full-time Senior, Staff or Lead role where I own architecture and delivery, including Product Engineer and Forward Deployed Engineer roles. On-site or hybrid in Cairo or Alexandria, remote, or with relocation (Gulf, EU and beyond; EU Blue Card eligible); part-time and freelance work too.', ar: 'دور بدوام كامل بمستوى Senior أو Staff أو قيادي أتولى فيه البنية والتسليم، ومنها أدوار Product Engineer وForward Deployed Engineer. حضوري أو هجين في القاهرة أو الإسكندرية، أو عن بُعد، أو مع الانتقال (الخليج وأوروبا وغيرهما؛ مؤهل للبطاقة الزرقاء الأوروبية)، ودوام جزئي وعمل مستقل أيضاً.' } },
