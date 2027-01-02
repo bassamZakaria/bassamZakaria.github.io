@@ -20,3 +20,11 @@
 - Crossworkers (2020 – 2021): Senior Software Engineer on MyAmesto, a Norwegian client. Owned the React front-end as the team’s only front-end engineer, and built Spring Boot back-end features.
 - Pixelogic Media (2017 – 2020): Operation Manager, Digital Cinema, DCKM, ITV integration and Blu-ray authoring tools for major Hollywood studios.
 - AAST (2011 – 2016): graduation project with Valeo Egypt (Unity 3D, C#).
+
+## Projects
+- [Mezan ERP](https://github.com/bassamZakaria/mezan-erp): Arabic-first accounting and ERP for small Egyptian trading, retail and light-manufacturing businesses.
+- [Flow](https://github.com/bassamZakaria/flow): workflow-driven project management where each team defines its own lifecycle, with an MCP server for AI coding agents.
+- [Masareef](https://github.com/bassamZakaria/masareef): an expense tracker for Egypt that turns bank SMS alerts into a ledger, with budgets.
+- [Agent Skills](https://github.com/bassamZakaria/agent-skills): the Claude Code skills he uses every day, written to work in any project.
+- [NestJS + Next.js auth](https://github.com/bassamZakaria/nestjs-nextjs-auth): sign-up and sign-in with tokens in HttpOnly cookies.
+- [Zero Presence](https://github.com/bassamZakaria/zero-presence): a Chrome extension that removes your likes, reposts and comments on social networks.

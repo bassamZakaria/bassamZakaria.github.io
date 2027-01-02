@@ -10,9 +10,12 @@
     if (/[?&]me=0\b/.test(q)) localStorage.removeItem('no-track');
     if (localStorage.getItem('no-track') === '1') return;
   } catch (e) { /* storage blocked: track as normal */ }
+  if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname)) return;
 
   window.dataLayer = window.dataLayer || [];
-  function gtag() { window.dataLayer.push(arguments); }
+  var base = {};
+  // GA drops custom params given to set/config (the automatic page_view has none), so every other event carries them itself.
+  function gtag() { if (arguments[0] === 'event') arguments[2] = Object.assign({}, base, arguments[2]); window.dataLayer.push(arguments); }
   window.gtag = gtag;
 
   var ASK = ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'];
@@ -50,7 +53,7 @@
   // Only real visits reach Analytics: bots send nothing, and a visit is sent only on its first real interaction.
   if (visitor !== 'unverified') return;
 
-  gtag('set', { came_from: cameFrom, visitor_type: 'human' });
+  base = { came_from: cameFrom, visitor_type: 'human' };
   gtag('js', new Date());
   gtag('config', ID, { page_location: location.href });
 
@@ -60,7 +63,7 @@
     if (done || !e.isTrusted || (e.type === 'pointermove' && !e.movementX && !e.movementY)) return;
     done = true;
     ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (k) { removeEventListener(k, onUse, true); });
-    gtag('event', 'human_check', { visitor_type: 'human', via: e.type, seconds_to_act: Math.round((Date.now() - t0) / 1000) });
+    gtag('event', 'human_check', { via: e.type, seconds_to_act: Math.round((Date.now() - t0) / 1000) });
     var s = document.createElement('script');
     s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
     document.head.appendChild(s);

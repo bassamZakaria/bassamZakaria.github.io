@@ -1,5 +1,6 @@
 const Lang = Object.freeze({ EN: 'en', AR: 'ar' });
 const View = Object.freeze({ RECRUITER: 'recruiter', ENGINEER: 'engineer', STORY: 'story' });
+const Ev = Object.freeze({ SECTION: 'section_view', SHOW_MORE: 'show_more', TIMELINE: 'timeline_jump', DETAILS: 'project_details', VIDEO: 'video_play', VIEW: 'view_switch', LANG: 'language_switch', BOOK: 'book_call_click' });
 const Theme = Object.freeze({ LIGHT: 'light', DARK: 'dark' });
 
 const UI = {
@@ -217,7 +218,7 @@ function renderHero() {
     </div>`;
   const right = isEng()
     ? `<div class="term rv" aria-label="Terminal"><div class="tbar"><i></i><i></i><i></i></div><pre id="term" aria-live="off"></pre></div>`
-    : `<figure class="hero-photo rv"><img src="assets/bassam.jpg" alt="${t(UI.photoAlt)}" width="520" height="520"></figure>`;
+    : `<figure class="hero-photo rv"><img src="assets/bassam.jpg" alt="${t(UI.photoAlt)}" width="520" height="520" fetchpriority="high"></figure>`;
   $('hero').innerHTML = `<div class="hero">${left}${right}</div>
     ${isEng() ? '' : timeline('co-line rv', UI.timelineLabel)}
     <div class="stats${isEng() ? '' : ' brief'}">${STATS.filter(s => isEng() || s.brief).map(s => `<div class="stat rv"><b data-count="${s.n}" data-prefix="${s.prefix || ''}" data-suffix="${s.suffix}">${s.prefix || ''}${s.n}${s.suffix}</b><span>${t(s.label)}</span></div>`).join('')}</div>`;
@@ -494,7 +495,7 @@ const sideGroups = list => groupedList(SIDE_GROUPS, SIDE, list, 'h3');
 const cardTag = (c, p) => !c?.groups ? 'h4' : c.groups.find(g => g.id === p.group)?.part ? 'h6' : 'h5';
 const projectList = (c, list) => c.groups ? groupedList(c.groups, c.projects, list, 'h4') : list(c.projects);
 function renderSide() {
-  const codeLink = p => p.private ? `<span class="private">${t(UI.private)}</span>` : `<a ${ext(`${GITHUB}/${p.repo}`)}>${t(UI.viewCode)}</a>`;
+  const codeLink = p => p.private ? `<span class="private">${t(UI.private)}</span>` : `<a ${ext(`${GITHUB}/${p.repo}`)}>${t(UI.viewCode)}<span class="sr"> (${t(p.name)})</span></a>`;
   const live = p => p.live ? `<a ${ext(p.live)}>${t(UI.liveSite)}</a>` : '';
   const list = (items, tag = 'h4') => isEng()
     ? `<div class="commits rv">${items.map(p => commitRow({ ...p, impact: { en: p.stack, ar: p.stack }, private: false }, live(p) + codeLink(p))).join('')}</div>`
@@ -647,7 +648,34 @@ function render() {
   }
   renderAsk();
   observe();
+  trackSections();
 }
+
+const track = (name, params) => window.gtag?.('event', name, { view, lang, ...params });
+const seenSections = new Set();
+let sectionIo = null;
+function trackSections() {
+  sectionIo?.disconnect();
+  if (isStory()) return;
+  sectionIo = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting || seenSections.has(e.target.id)) return;
+    seenSections.add(e.target.id);
+    sectionIo.unobserve(e.target);
+    track(Ev.SECTION, { section: e.target.id });
+  }), { threshold: .3 });
+  document.querySelectorAll('main section[id]:not(:empty), #hero, #work .company[id]').forEach(el => sectionIo.observe(el));
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest?.('[data-collapse], .co-line a, .work-rail a, .card summary, .commit > summary, .yt, [data-view-btn], #lang, a[href]');
+  if (!el) return;
+  if (el.matches('[data-collapse]')) track(Ev.SHOW_MORE, { section: el.dataset.collapse, open: el.getAttribute('aria-expanded') !== 'true' });
+  else if (el.matches('.co-line a, .work-rail a')) track(Ev.TIMELINE, { company: el.dataset.co, where: el.closest('.work-rail') ? 'side' : 'top' });
+  else if (el.matches('.card summary, .commit > summary')) track(Ev.DETAILS, { project: el.closest('.card, .commit').id.slice(2), open: !el.parentElement.open });
+  else if (el.matches('.yt')) track(Ev.VIDEO, { video: el.dataset.yt });
+  else if (el.matches('[data-view-btn]') && el.dataset.viewBtn !== view) track(Ev.VIEW, { to: el.dataset.viewBtn });
+  else if (el.matches('#lang')) track(Ev.LANG, { to: lang === Lang.EN ? Lang.AR : Lang.EN });
+  else if (el.getAttribute('href') === BOOK) track(Ev.BOOK);
+}, true);
 const HEAD = {
   en: { url: 'https://bassamzakaria.vercel.app/', title: 'Bassam Zakaria · Senior Software Engineer, Squad Lead, Fullstack & Product Engineer', desc: 'Senior software engineer and squad lead, fullstack and product engineer in Cairo. 9+ years building products across web, back-end, mobile and cloud, working directly with clients.' },
   ar: { url: 'https://bassamzakaria.vercel.app/?lang=ar', title: 'بسام زكريا · مهندس برمجيات أول وقائد فريق ومهندس Fullstack ومهندس منتج', desc: 'بسام زكريا، مهندس برمجيات أول وقائد فريق ومهندس Fullstack ومهندس منتج في القاهرة، يبني منتجات للويب والخلفية والموبايل والسحابة، ويعمل مباشرة مع العملاء. خبرة تزيد على 9 سنوات.' },
