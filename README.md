@@ -58,17 +58,21 @@ I treat this portfolio like any product I ship: if I can't see how people use it
 - **Is anyone visiting, and when?** Visits per day and hour, reported in Cairo time.
 - **Where did they come from?** Every visit gets a `came_from` value: `cv`, `linkedin`, `github`, `search`, `ai` (ChatGPT, Perplexity, Claude, Gemini and similar), `email`, another site's name, or `direct`.
 - **Which source leads to real interest?** Page views alone don't tell me much, so I also track the actions that matter: CV downloads, email clicks, LinkedIn and GitHub clicks, and arcade plays. That shows which source sends people who actually engage.
-- **Was it a person, a bot or an AI agent?** Every visit gets a `visitor_type` value (below).
+- **Was it a person?** Only visits that look human are counted (below).
 
 **How sources are attributed**
 
 Links I control carry a `utm_source` tag, so their visits are labelled even when the browser hides where they came from: the portfolio link in the CV PDF (`utm_source=cv`, campaign `cv-short`) and every link on my GitHub profile (`utm_source=github`). For a job application I can send a link of its own, like `?utm_source=company-name`, and see when someone from that application opens it. Everything else falls back to the referring site.
 
-**How human, bot or AI agent is decided**
+**How real visits are decided**
 
-1. Crawlers and AI tools that name themselves (GPTBot, ChatGPT, Claude, Perplexity and others) become `ai_agent`; other bots and scripts become `bot`.
-2. Browsers that show signs of remote control (`navigator.webdriver`, headless browsers) become `automated`.
-3. Everyone else starts as `unverified` and becomes `human` on their first real interaction: an actual pointer movement, a tap, a key press or a mouse-wheel scroll. A `human_check` event records how many seconds that took. Browsers also fire a pointer event when the page changes under a resting cursor; it has no movement, so it doesn't count.
+Google Analytics isn't loaded until a visit passes, so everything in the reports is a visit that looked real.
+
+1. Crawlers, AI tools and scripts that name themselves are never counted.
+2. Browsers that show signs of remote control (`navigator.webdriver`, headless browsers) are never counted.
+3. Everyone else is counted after 10 seconds on screen with activity (pointer movement, taps, keys or wheel) in at least 3 different seconds. One interaction isn't enough: email security scanners open links in the CV and fake a mouse move within a second.
+
+Until January 2027 every visit was counted and labelled with `visitor_type`, so older numbers include bots.
 
 **Privacy by design**
 
@@ -79,9 +83,10 @@ Links I control carry a `utm_source` tag, so their visits are labelled even when
 
 **Known limits**
 
-- An AI agent driving a normal browser can look like a person, so `human` means "behaved like a person", not proof.
+- An AI agent driving a normal browser can look like a person, so a counted visit "behaved like a person", which isn't proof.
+- Real people who leave within 10 seconds aren't counted.
 - Crawlers that don't run JavaScript (Googlebot, GPTBot) never reach Analytics. Google's crawling shows up in Search Console instead. GitHub Pages keeps no server logs; a custom domain behind a CDN would add those.
 
 **Setup**
 
-`assets/analytics.js` loads Google Analytics 4 (ID `G-HV3TK151Q0`, reporting in Egypt time) on the home page and the skill pages. Events: `page_view`, `file_download` (CV PDFs), `click` (outbound links), `email_click`, `human_check` and `arcade_play`. `came_from` and `visitor_type` are registered as custom dimensions, so any report can be split by them.
+`assets/analytics.js` loads Google Analytics 4 (ID `G-HV3TK151Q0`, reporting in Egypt time) on the home page and the skill pages. Events: `page_view`, `file_download` (CV PDFs), `click` (outbound links), `email_click`, `real_visit` and `arcade_play`. `came_from` and `visitor_type` are registered as custom dimensions, so any report can be split by them.
