@@ -660,3 +660,35 @@ kbd { font-family: var(--mono); font-size: 11px; border: 1px solid currentColor;
   .slide, .slide.past, :root[dir="rtl"] .slide, :root[dir="rtl"] .slide.past, .slide.on { transform: none; transition: opacity .2s ease, visibility 0s linear .2s; }
   .slide.on .s-in > *, .slide.on .s-ghost, .sheet[open], .deck.playing .seg.on i::after { animation: none; }
 }
+
+.co-line { margin: 8px 0 28px; }
+.co-line ol, .work-rail ol { list-style: none; margin: 0; padding: 0; }
+.co-line ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--line); }
+.co-line a, .work-rail a { position: relative; display: block; color: inherit; text-decoration: none; }
+.co-line a { padding: 16px 16px 0 0; }
+:root[dir="rtl"] .co-line a { padding: 16px 0 0 16px; }
+.co-line a::before, .work-rail a::before { content: ""; position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--muted); box-sizing: border-box; }
+.co-line a::before { top: -7px; inset-inline-start: 0; }
+.co-line .now a::before, .work-rail .now a::before { background: var(--signal); border-color: var(--signal); }
+.co-line b, .work-rail b { display: block; font-size: 17px; }
+.co-line span, .work-rail span { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+.co-line a:hover b, .work-rail a:hover b { text-decoration: underline; }
+@media (max-width: 640px) {
+  .co-line ol { grid-template-columns: 1fr; border-top: 0; border-inline-start: 2px solid var(--line); gap: 12px; }
+  .co-line a, :root[dir="rtl"] .co-line a { padding: 0; padding-inline-start: 18px; }
+  .co-line a::before { top: 5px; inset-inline-start: -7px; }
+}
+.work-rail { display: none; }
+@media (min-width: 1100px) {
+  .work-grid { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 36px; align-items: start; }
+  .work-rail { display: block; position: sticky; top: 96px; }
+  .work-rail ol { border-inline-start: 2px solid var(--line); display: grid; gap: 6px; }
+  .work-rail a { padding: 8px 0; padding-inline-start: 18px; color: var(--muted); border-radius: 8px; }
+  .work-rail a::before { top: 13px; inset-inline-start: -7px; }
+  .work-rail a b { font-size: 15px; }
+  .work-rail a span { font-size: 13px; }
+  .work-rail a[aria-current] { color: var(--ink); }
+  .work-rail a[aria-current]::before { border-color: var(--ink); }
+  .work-rail a[aria-current] span { color: var(--ink); }
+}
+@media print { .work-rail, .co-line { display: none; } }

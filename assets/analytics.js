@@ -40,37 +40,37 @@
     : ref ? ref : 'direct';
 
   // Who it looks like. Known crawlers and AI fetchers name themselves; automated browsers often set
-  // navigator.webdriver. Everyone else starts as "unverified" and becomes "human" on a real interaction.
+  // navigator.webdriver. Everyone else counts as human only after a real interaction.
   // An AI agent driving a normal browser can still look human: this is a best guess, not proof.
   var ua = navigator.userAgent || '';
   var visitor = /ChatGPT|GPTBot|OAI-SearchBot|Claude|anthropic|Perplexity|Google-Extended|Gemini|Bytespider|CCBot|Amazonbot|Applebot|cohere|YouBot|Diffbot|meta-externalagent/i.test(ua) ? 'ai_agent'
     : /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|lighthouse|pagespeed|gtmetrix|python|curl|wget|httpclient|axios|node-fetch|go-http|java\//i.test(ua) ? 'bot'
     : (navigator.webdriver || /HeadlessChrome|PhantomJS|Puppeteer|Playwright/i.test(ua) || (navigator.languages && navigator.languages.length === 0)) ? 'automated'
     : 'unverified';
+  // Only real visits reach Analytics: bots send nothing, and a visit is sent only on its first real interaction.
+  if (visitor !== 'unverified') return;
 
-  gtag('set', { came_from: cameFrom, visitor_type: visitor });
+  gtag('set', { came_from: cameFrom, visitor_type: 'human' });
   gtag('js', new Date());
   gtag('config', ID, { page_location: location.href });
 
-  if (visitor === 'unverified') {
-    var t0 = Date.now(), done = false;
-    var onUse = function (e) {
-      // Browsers fire a still pointermove when the page changes under a resting cursor; real moves have movement.
-      if (done || !e.isTrusted || (e.type === 'pointermove' && !e.movementX && !e.movementY)) return;
-      done = true;
-      ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (k) { removeEventListener(k, onUse, true); });
-      gtag('set', { visitor_type: 'human' });
-      gtag('event', 'human_check', { visitor_type: 'human', via: e.type, seconds_to_act: Math.round((Date.now() - t0) / 1000) });
-    };
-    ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (k) { addEventListener(k, onUse, { capture: true, passive: true }); });
-  }
-
-  var s = document.createElement('script');
-  s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
-  document.head.appendChild(s);
+  var t0 = Date.now(), done = false;
+  var onUse = function (e) {
+    // Browsers fire a still pointermove when the page changes under a resting cursor; real moves have movement.
+    if (done || !e.isTrusted || (e.type === 'pointermove' && !e.movementX && !e.movementY)) return;
+    done = true;
+    ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (k) { removeEventListener(k, onUse, true); });
+    gtag('event', 'human_check', { visitor_type: 'human', via: e.type, seconds_to_act: Math.round((Date.now() - t0) / 1000) });
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(s);
+  };
+  ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (k) { addEventListener(k, onUse, { capture: true, passive: true }); });
 
   // Email clicks aren't counted automatically (CV downloads and outbound links are).
   document.addEventListener('click', function (e) {
+    var dl = e.target.closest && e.target.closest('a[download], a[href$=".pdf"]');
+    if (dl && !window.google_tag_manager) gtag('event', 'file_download', { link_url: dl.href, file_name: dl.href.split('/').pop() });
     var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
     if (a) gtag('event', 'email_click', { link_text: (a.textContent || '').trim().slice(0, 60) });
   });

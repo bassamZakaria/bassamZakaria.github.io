@@ -4,7 +4,7 @@ Personal portfolio of Bassam Zakaria: **https://bassamzakaria.vercel.app** (Verc
 
 Static files, no framework and no build step. English and Arabic (`?lang=ar`), and three views of the same content:
 
-- **Recruiter** (default): a short hero with photo, then each company with its top projects (no career timeline or shipping theme); the rest open with "Show more".
+- **Recruiter** (default): a short hero with photo and a one-line timeline of every company, then each company with its top projects beside a sticky side timeline on wide screens (no shipping theme); the rest open with "Show more".
 - **Engineer** (`?view=engineer`): the career as pull requests, commits, CI checks and a `package.json`.
 - **Story** (`?view=story`; old `?view=game` links land here): the career as a full-screen slideshow, always dark. One chapter per company (oldest first), project tiles that open a details sheet, a chapter scrubber, optional autoplay, arrow keys and swipe (flipped in Arabic), `#s-<slide>` deep links, and an arcade slide with two mini-games based on real projects (Chat Guard for the bilingual AI chat moderation, Delivery Rush for the Hollywood delivery system).
 
@@ -58,17 +58,16 @@ I treat this portfolio like any product I ship: if I can't see how people use it
 - **Is anyone visiting, and when?** Visits per day and hour, reported in Cairo time.
 - **Where did they come from?** Every visit gets a `came_from` value: `cv`, `linkedin`, `github`, `search`, `ai` (ChatGPT, Perplexity, Claude, Gemini and similar), `email`, another site's name, or `direct`.
 - **Which source leads to real interest?** Page views alone don't tell me much, so I also track the actions that matter: CV downloads, email clicks, LinkedIn and GitHub clicks, and arcade plays. That shows which source sends people who actually engage.
-- **Was it a person, a bot or an AI agent?** Every visit gets a `visitor_type` value (below).
+- **Only real visits.** Bots, AI agents and automated browsers send nothing to Analytics; a visit is counted only once it behaves like a person (below).
 
 **How sources are attributed**
 
 Links I control carry a `utm_source` tag, so their visits are labelled even when the browser hides where they came from: the portfolio link in the CV PDF (`utm_source=cv`, campaign `cv-short`) and every link on my GitHub profile (`utm_source=github`). For a job application I can send a link of its own, like `?utm_source=company-name`, and see when someone from that application opens it. Everything else falls back to the referring site.
 
-**How human, bot or AI agent is decided**
+**How real visits are told apart from bots**
 
-1. Crawlers and AI tools that name themselves (GPTBot, ChatGPT, Claude, Perplexity and others) become `ai_agent`; other bots and scripts become `bot`.
-2. Browsers that show signs of remote control (`navigator.webdriver`, headless browsers) become `automated`.
-3. Everyone else starts as `unverified` and becomes `human` on their first real interaction: an actual pointer movement, a tap, a key press or a mouse-wheel scroll. A `human_check` event records how many seconds that took. Browsers also fire a pointer event when the page changes under a resting cursor; it has no movement, so it doesn't count.
+1. Crawlers and AI tools that name themselves (GPTBot, ChatGPT, Claude, Perplexity and others), other bots and scripts, and browsers that show signs of remote control (`navigator.webdriver`, headless browsers) are never sent to Analytics.
+2. Everyone else is counted (page view, `visitor_type: human`) only on their first real interaction, and Google's script loads only then: an actual pointer movement, a tap, a key press or a mouse-wheel scroll. A `human_check` event records how many seconds that took. Browsers also fire a pointer event when the page changes under a resting cursor; it has no movement, so it doesn't count.
 
 **Privacy by design**
 

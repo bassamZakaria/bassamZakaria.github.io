@@ -37,6 +37,8 @@ const UI = {
   routeIntroEng: { en: 'Each job is a stage. The current one is still running. The last one needs your approval.', ar: 'كل وظيفة مرحلة. المرحلة الحالية ما زالت تعمل، والأخيرة تنتظر موافقتك.' },
   nextName: { en: 'Your team', ar: 'فريقك' }, nextWhen: { en: 'You decide', ar: 'القرار لك' },
   stage: { aast: { en: 'init', ar: 'init' }, pixelogic: { en: 'build', ar: 'build' }, crossworkers: { en: 'test', ar: 'test' }, minly: { en: 'deploy', ar: 'deploy' }, next: { en: 'review: you', ar: 'review: أنت' } },
+  timelineLabel: { en: 'Career timeline', ar: 'الخط الزمني المهني' },
+  workTimelineLabel: { en: 'Work timeline', ar: 'الخط الزمني للخبرة' },
   workH: { en: 'Where I’ve worked, and what I built', ar: 'أين عملت، وماذا بنيت' },
   workIntro: { en: 'Each company starts with a short intro and the projects that matter most. Open a card for the details, or show the rest.', ar: 'تبدأ كل شركة بتعريف قصير ثم أبرز المشاريع. افتح أي بطاقة لترى التفاصيل، أو اعرض بقية المشاريع.' },
   workHEng: { en: 'Pull requests', ar: 'طلبات الدمج' },
@@ -217,6 +219,7 @@ function renderHero() {
     ? `<div class="term rv" aria-label="Terminal"><div class="tbar"><i></i><i></i><i></i></div><pre id="term" aria-live="off"></pre></div>`
     : `<figure class="hero-photo rv"><img src="assets/bassam.jpg" alt="${t(UI.photoAlt)}" width="520" height="520"></figure>`;
   $('hero').innerHTML = `<div class="hero">${left}${right}</div>
+    ${isEng() ? '' : timeline('co-line rv', UI.timelineLabel)}
     <div class="stats${isEng() ? '' : ' brief'}">${STATS.filter(s => isEng() || s.brief).map(s => `<div class="stat rv"><b data-count="${s.n}" data-prefix="${s.prefix || ''}" data-suffix="${s.suffix}">${s.prefix || ''}${s.n}${s.suffix}</b><span>${t(s.label)}</span></div>`).join('')}</div>`;
   if (isEng()) typeTerminal();
 }
@@ -447,12 +450,27 @@ function companyEngineer(c) {
   </div>`;
 }
 
+const timeline = (cls, label) => `<nav class="${cls}" aria-label="${t(label)}"><ol>${COMPANIES.map(c => `<li${c.kind === Kind.NOW ? ' class="now"' : ''}><a href="#co-${c.id}" data-jump="co-${c.id}" data-co="${c.id}"><b>${t(c.org)}</b><span>${t(c.role)}</span><span>${t(c.when)}</span></a></li>`).join('')}</ol></nav>`;
+
+let railIo = null;
+function trackRail() {
+  railIo?.disconnect();
+  const links = document.querySelectorAll('.work-rail [data-co]');
+  if (!links.length) return;
+  railIo = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.dataset.co === e.target.id.slice(3) ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+  }), { rootMargin: '-35% 0px -60% 0px' });
+  document.querySelectorAll('#work .company').forEach(el => railIo.observe(el));
+}
+
 function renderWork() {
+  const list = COMPANIES.map(isEng() ? companyEngineer : companyRecruiter).join('');
   $('work').innerHTML = `<div class="wrap">
     <h2>${t(isEng() ? UI.workHEng : UI.workH)}</h2>
     <p class="intro">${t(isEng() ? UI.workIntroEng : UI.workIntro)}</p>
-    ${COMPANIES.map(isEng() ? companyEngineer : companyRecruiter).join('')}
+    ${isEng() ? list : `<div class="work-grid">${timeline('work-rail', UI.workTimelineLabel)}<div>${list}</div></div>`}
   </div>`;
+  trackRail();
   $('work').querySelectorAll('[data-filter]').forEach(b => b.onclick = () => {
     const [id, cat] = b.dataset.filter.split(':'); filters[id] = cat; applyFilter(id);
   });
