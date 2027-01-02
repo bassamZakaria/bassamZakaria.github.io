@@ -22,15 +22,15 @@ const CATS = [
 
 const STATS = [
   { n: 9, suffix: '+', label: { en: 'years shipping products', ar: 'سنوات من إطلاق المنتجات' } },
-  { n: 3, suffix: '', label: { en: 'developer brands on one codebase', ar: 'علامات عقارية على قاعدة كود واحدة' } },
-  { n: 60, suffix: 'K', prefix: '~', label: { en: 'fans at Minly Live', ar: 'معجب في Minly Live' } },
+  { n: 3, suffix: '', brief: true, label: { en: 'developer brands on one codebase', ar: 'علامات عقارية على قاعدة كود واحدة' } },
+  { n: 80, suffix: 'K+', brief: true, label: { en: 'viewers at one Minly Live concert', ar: 'مشاهد في حفل واحد على Minly Live' } },
   { n: 100, suffix: 'K+', label: { en: 'Android installs', ar: 'تثبيت على أندرويد' } },
-  { n: 10, suffix: '', label: { en: 'Hollywood studios & streamers served at Pixelogic', ar: 'استوديوهات ومنصات بث خدمتها في Pixelogic' } },
+  { n: 10, suffix: '', brief: true, label: { en: 'Hollywood studios & streamers served at Pixelogic', ar: 'استوديوهات ومنصات بث خدمتها في Pixelogic' } },
 ];
 
 const COMPANIES = [
   {
-    id: 'minly', kind: Kind.NOW, pr: 2021,
+    id: 'minly', kind: Kind.NOW, pr: 2021, featured: ['olympus', 'live', 'moderation'],
     groups: [
       { id: WorkGroup.SAAS, part: SOFTWARE_HOUSE, title: { en: 'SaaS platform', ar: 'منصة SaaS' }, intro: { en: 'Olympus, the white-label real-estate platform Minly builds and runs for property developers.', ar: 'Olympus، المنصة العقارية متعددة العلامات التي تبنيها Minly وتديرها لشركات التطوير العقاري.' } },
       { id: WorkGroup.SISTER, part: SOFTWARE_HOUSE, title: { en: 'Sister companies', ar: 'الشركات الشقيقة' }, intro: { en: 'Work for companies in the same group.', ar: 'أعمال لشركات ضمن المجموعة نفسها.' } },
@@ -41,7 +41,6 @@ const COMPANIES = [
     role: { en: 'Senior Software Engineer & Squad Lead', ar: 'مهندس برمجيات أول وقائد فريق' },
     when: { en: 'Jun 2021 – present', ar: 'يونيو 2021 – الآن' },
     place: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
-    stop: { en: 'Current job', ar: 'الوظيفة الحالية' },
     about: {
       en: 'Minly is an Egypt-based creator-economy platform, often described as the Middle East’s Cameo. Fans book a personalized video message from their favorite actor, singer or athlete, the star records it in a companion app, and the fan gets a video to keep and share. Minly raised a $3.6M seed round in 2021 and also builds products for its sister companies, including a white-label real-estate platform.',
       ar: 'Minly منصة مصرية في اقتصاد صنّاع المحتوى، وتُوصف غالباً بأنها Cameo الشرق الأوسط. يطلب المعجب رسالة فيديو مخصصة من ممثله أو مطربه أو لاعبه المفضل، فيسجلها النجم من تطبيق خاص به، ويحصل المعجب على فيديو يحتفظ به ويشاركه. جمعت Minly تمويلاً تأسيسياً بقيمة 3.6 مليون دولار في 2021، وتبني أيضاً منتجات لشركاتها الشقيقة، منها منصة عقارية متعددة العلامات.',
@@ -278,12 +277,11 @@ const COMPANIES = [
     ],
   },
   {
-    id: 'crossworkers', kind: Kind.DONE, pr: 2020,
+    id: 'crossworkers', kind: Kind.DONE, pr: 2020, featured: ['myamesto'],
     org: { en: 'Crossworkers', ar: 'Crossworkers' },
     role: { en: 'Senior Software Engineer', ar: 'مهندس برمجيات أول' },
     when: { en: 'Mar 2020 – Jun 2021', ar: 'مارس 2020 – يونيو 2021' },
     place: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
-    stop: { en: 'Job', ar: 'وظيفة' },
     about: {
       en: 'Crossworkers is a Danish IT outsourcing company with a software delivery center in Cairo. It builds dedicated development teams for companies in Europe and the Gulf, so I worked as part of a client’s own team, across Egypt and Norway.',
       ar: 'Crossworkers شركة دنماركية للتعهيد التقني لديها مركز تطوير في القاهرة. تبني فرق تطوير مخصصة لشركات في أوروبا والخليج، فعملت ضمن فريق العميل نفسه بين مصر والنرويج.',
@@ -315,12 +313,11 @@ const COMPANIES = [
     ],
   },
   {
-    id: 'pixelogic', kind: Kind.DONE, pr: 2017,
+    id: 'pixelogic', kind: Kind.DONE, pr: 2017, featured: ['opman', 'dcp'],
     org: { en: 'Pixelogic Media', ar: 'Pixelogic Media' },
     role: { en: 'Software Engineer', ar: 'مهندس برمجيات' },
     when: { en: 'Jan 2017 – Mar 2020', ar: 'يناير 2017 – مارس 2020' },
     place: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
-    stop: { en: 'First job', ar: 'أول وظيفة' },
     about: {
       en: 'Pixelogic is a global localization and distribution company for the media and entertainment industry: subtitles, dubbing, digital cinema, Blu-ray and digital delivery. It is based in Culver City, California, with offices in London, Berlin, Cairo and Cape Town, and its clients include major Hollywood studios and streaming platforms. I was on the engineering team in Cairo that built the systems behind it.',
       ar: 'Pixelogic شركة عالمية للترجمة والتوزيع في صناعة الإعلام والترفيه: الترجمة النصية والدبلجة والسينما الرقمية وأقراص Blu-ray والتسليم الرقمي. مقرها كلفر سيتي في كاليفورنيا، ولها مكاتب في لندن وبرلين والقاهرة وكيب تاون، ومن عملائها كبرى استوديوهات هوليوود ومنصات البث. كنت ضمن فريق الهندسة في القاهرة الذي بنى الأنظمة التي تعمل بها.',
@@ -395,12 +392,11 @@ const COMPANIES = [
     ],
   },
   {
-    id: 'aast', kind: Kind.SCHOOL, pr: 2011,
+    id: 'aast', kind: Kind.SCHOOL, pr: 2011, featured: ['valeo'],
     org: { en: 'AAST', ar: 'الأكاديمية العربية' },
     role: { en: 'B.Sc. Computer Engineering', ar: 'بكالوريوس هندسة الحاسبات' },
     when: { en: '2011 – 2016', ar: '2011 – 2016' },
     place: { en: 'Alexandria, Egypt', ar: 'الإسكندرية، مصر' },
-    stop: { en: 'Education', ar: 'الدراسة' },
     about: {
       en: 'Arab Academy for Science, Technology & Maritime Transport. Alongside the degree I competed in programming contests and mentored newer students.',
       ar: 'الأكاديمية العربية للعلوم والتكنولوجيا والنقل البحري. إلى جانب الدراسة شاركت في مسابقات البرمجة وأرشدت الطلاب الجدد.',
@@ -480,18 +476,6 @@ const SIDE = [
     stack: 'Expo · React Native · TypeScript · Kotlin · Swift · SQLite · Vitest · Maestro',
   },
   {
-    id: 'unitfinder', group: SideGroup.SHOWCASE, repo: 'unitfinder', sha: 'f4st4p1', cats: [Cat.WEB, Cat.BACK],
-    commit: 'feat(unitfinder): Python API, React UI, one contract',
-    name: { en: 'UnitFinder', ar: 'UnitFinder' },
-    tagline: { en: 'Real-estate unit search in one monorepo: a Python (FastAPI) API and a React + TypeScript web app, where buyers filter units and register interest. Arabic and English, with right-to-left layout.', ar: 'بحث عن الوحدات العقارية في مستودع واحد: واجهة برمجية بـ Python (FastAPI) وتطبيق ويب بـ React وTypeScript، يفلتر فيه المشترون الوحدات ويسجلون اهتمامهم. بالعربية والإنجليزية، مع واجهة من اليمين لليسار.' },
-    points: [
-      { en: 'The web app’s types are generated from the API’s OpenAPI schema, so a breaking API change fails the build instead of production; CI checks both stay in sync.', ar: 'أنواع البيانات في تطبيق الويب مولّدة من مخطط OpenAPI للواجهة البرمجية، فأي تغيير يكسر التوافق يوقف البناء بدل أن يصل للمستخدمين، ويتحقق CI من تطابقهما.' },
-      { en: 'Register-interest is idempotent: a double-submit returns the original lead instead of a duplicate, backed by a unique constraint so it holds under concurrent requests.', ar: 'تسجيل الاهتمام آمن من التكرار: الإرسال المزدوج يعيد الطلب الأصلي بدل إنشاء نسخة ثانية، مدعوماً بقيد تفرّد في قاعدة البيانات يصمد أمام الطلبات المتزامنة.' },
-      { en: 'Tested with pytest and Vitest + Testing Library; ruff, tsc and the build run in GitHub Actions on every push.', ar: 'مختبر بـ pytest وVitest مع Testing Library، ويُشغّل GitHub Actions أدوات ruff وtsc والبناء مع كل دفع.' },
-    ],
-    stack: 'Python · FastAPI · SQLAlchemy · Pydantic · React · TypeScript · Vite · TanStack Query · pytest · Vitest',
-  },
-  {
     id: 'skills', group: SideGroup.SIDE, repo: 'agent-skills', sha: '5k1ll50', cats: [Cat.AI, Cat.WEB],
     commit: 'feat(skills): teach the agents to open the browser',
     name: { en: 'Agent Skills', ar: 'Agent Skills' },
@@ -502,17 +486,6 @@ const SIDE = [
       { en: 'An ERP persona pack of 37 reviewers (accountants, tax, audit, construction, warehouse and SMB clients) that works in any market, with notes for Egypt.', ar: 'حزمة من 37 شخصية مراجِعة لأنظمة ERP (محاسبون وضرائب ومراجعة ومقاولات ومخازن وعملاء من الشركات الصغيرة) تصلح لأي سوق، مع ملاحظات خاصة بمصر.' },
     ],
     stack: 'Claude Code · SKILL.md · Playwright',
-  },
-  {
-    id: 'wayfin', group: SideGroup.SHOWCASE, repo: 'wayfin', sha: 'w4yf1n0', cats: [Cat.WEB, Cat.MOBILE],
-    commit: 'feat(wayfin): book hotels in Arabic, on web and phone',
-    name: { en: 'Wayfin', ar: 'Wayfin' },
-    tagline: { en: 'A member-price hotel booking demo: Next.js web app, Expo mobile app (iOS and Android) and a back office in one Turborepo, Arabic-first with English.', ar: 'تطبيق تجريبي لحجز الفنادق بأسعار الأعضاء: موقع Next.js وتطبيق Expo لـ iOS وأندرويد ولوحة إدارة في مستودع Turborepo واحد، بالعربية أولاً ثم الإنجليزية.' },
-    points: [
-      { en: 'Shared packages for types (zod), pure pricing and search logic, RTK Query API and auth adapters (Firebase or mock), used by both web and mobile.', ar: 'حزم مشتركة للأنواع (zod) ومنطق التسعير والبحث وواجهة RTK Query ومحوّلات المصادقة (Firebase أو تجريبية)، يستخدمها الويب والموبايل معاً.' },
-      { en: 'Tested with Vitest and Playwright; runs on mock data with no keys needed.', ar: 'مختبر بـ Vitest وPlaywright، ويعمل ببيانات تجريبية دون أي مفاتيح.' },
-    ],
-    stack: 'Next.js 16 · MUI 9 · Expo · RTK Query · Turborepo · Playwright',
   },
   {
     id: 'auth', group: SideGroup.SHOWCASE, repo: 'nestjs-nextjs-auth', sha: 'a0th123', cats: [Cat.WEB, Cat.BACK],
@@ -575,9 +548,9 @@ const ABOUT = {
   factsH: { en: 'Quick facts', ar: 'معلومات سريعة' },
   facts: [
     { icon: '📍', k: { en: 'Based in', ar: 'أقيم في' }, v: { en: 'Cairo, Egypt (from Alexandria)', ar: 'القاهرة، مصر (من الإسكندرية)' } },
-    { icon: '🧭', k: { en: 'Experience', ar: 'الخبرة' }, v: { en: '9+ years, since 2017', ar: 'أكثر من 9 سنوات، منذ 2017' } },
+    { icon: '🧭', inHero: true, k: { en: 'Experience', ar: 'الخبرة' }, v: { en: '9+ years, since 2017', ar: 'أكثر من 9 سنوات، منذ 2017' } },
     { icon: '🗣️', k: { en: 'Languages', ar: 'اللغات' }, v: { en: 'Arabic (native), English (fluent)', ar: 'العربية (الأم)، الإنجليزية (بطلاقة)' } },
-    { icon: '✈️', k: { en: 'Open to', ar: 'متاح لـ' }, v: { en: 'On-site or hybrid in Egypt · remote · relocation · EU Blue Card eligible · part-time & freelance too', ar: 'حضوري أو هجين في مصر · عن بُعد · الانتقال · مؤهل للبطاقة الزرقاء الأوروبية · ودوام جزئي وعمل مستقل أيضاً' } },
+    { icon: '✈️', k: { en: 'Open to', ar: 'متاح للعمل' }, v: { en: 'On-site or hybrid in Egypt · remote · relocation · EU Blue Card eligible · part-time & freelance too', ar: 'حضوري أو هجين في مصر · عن بُعد · الانتقال · مؤهل للبطاقة الزرقاء الأوروبية · ودوام جزئي وعمل مستقل أيضاً' } },
   ],
   howH: { en: 'How I work', ar: 'كيف أعمل' },
   how: [

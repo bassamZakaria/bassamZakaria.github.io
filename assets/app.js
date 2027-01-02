@@ -9,6 +9,12 @@ const UI = {
   playVideo: { en: 'Play video', ar: 'تشغيل الفيديو' },
   name: { en: 'Bassam Zakaria', ar: 'بسام زكريا' },
   role: { en: 'Senior Software Engineer · Squad Lead · Fullstack Engineer · Product Engineer · web, back-end, mobile & cloud', ar: 'مهندس برمجيات أول · قائد فريق · مهندس Fullstack · مهندس منتج · الويب والخلفية والموبايل والسحابة' },
+  roleShort: { en: 'Senior Software Engineer and Squad Lead', ar: 'مهندس برمجيات أول وقائد فريق' },
+  pitchShort: { en: 'I build products end to end and work with clients to find the problem behind each request. Today I lead a squad at Minly.', ar: 'أبني المنتجات من البداية للنهاية وأعمل مع العملاء لفهم المشكلة وراء كل طلب. أقود اليوم فريقاً في Minly.' },
+  showMore: { en: 'Show {n} more projects', ar: 'عرض المزيد من المشاريع: {n}' },
+  showMoreOne: { en: 'Show 1 more project', ar: 'عرض مشروع آخر' },
+  listSep: { en: ', ', ar: '، ' },
+  showFewer: { en: 'Show fewer projects', ar: 'عرض مشاريع أقل' },
   seekingK: { en: 'Looking for', ar: 'أبحث عن' },
   seeking: { en: 'Senior, Staff or Lead engineering roles, including Product Engineer and Forward Deployed Engineer.', ar: 'أدوار هندسية بمستوى Senior أو Staff أو قيادية، ومنها Product Engineer وForward Deployed Engineer.' },
   pitch: { en: 'I build products end to end and work directly with clients to find the problem behind each request. 9+ years, from Minly Live, MENA’s first interactive online concert platform (80,000+ viewers in one concert, 60,000+ concurrent), to a white-label real-estate platform that runs three developer brands from one codebase, and before that the media systems behind deliveries for Netflix, Disney and Sony Pictures. Today I lead a squad at Minly and own the real-estate website.', ar: 'أبني المنتجات من البداية للنهاية وأعمل مباشرة مع العملاء لفهم المشكلة وراء كل طلب. أكثر من 9 سنوات، من Minly Live، أول منصة حفلات تفاعلية عبر الإنترنت في المنطقة (أكثر من 80 ألف مشاهد في حفل واحد، منهم أكثر من 60 ألفاً في الوقت نفسه)، إلى منصة عقارية تخدم ثلاث علامات من قاعدة كود واحدة، وقبل ذلك الأنظمة التي تقف وراء عمليات التسليم لـ Netflix وDisney وSony Pictures. أقود اليوم فريقاً في Minly وأنا مسؤول عن الموقع العقاري.' },
@@ -27,20 +33,12 @@ const UI = {
   book: { en: 'Book a call', ar: 'احجز مكالمة' },
   cv: { en: 'Download CV', ar: 'تحميل السيرة الذاتية' },
   cvShort: { en: 'CV (1 page)', ar: 'السيرة الذاتية (صفحة)' },
-  label: { en: 'Shipping label', ar: 'ملصق الشحنة' },
-  tracking: { en: 'Tracking no.', ar: 'رقم التتبع' },
-  from: { en: 'From', ar: 'من' }, fromV: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' },
-  now: { en: 'Currently at', ar: 'حالياً في' }, nowV: { en: 'Minly, leading a squad', ar: 'Minly، أقود فريقاً' },
-  to: { en: 'Open to', ar: 'متاح لـ' }, toV: { en: 'Full-time: on-site or hybrid in Cairo or Alexandria, remote, or with relocation (Gulf, EU, beyond). Part-time and freelance too. EU Blue Card eligible.', ar: 'دوام كامل: حضوري أو هجين في القاهرة أو الإسكندرية، أو عن بُعد، أو مع الانتقال (الخليج وأوروبا وغيرهما). ودوام جزئي وعمل مستقل أيضاً. مؤهل للبطاقة الزرقاء الأوروبية.' },
-  status: { en: 'Status', ar: 'الحالة' }, statusV: { en: 'Open to the next stop', ar: 'متاح للمحطة التالية' },
-  routeH: { en: 'Career, tracked', ar: 'المسار المهني' },
-  routeIntro: { en: 'Every stop on the route so far. Tap one to jump to it.', ar: 'كل المحطات حتى الآن. اضغط على أي محطة للانتقال إليها.' },
   routeHEng: { en: 'Career pipeline', ar: 'خط الإنتاج المهني' },
   routeIntroEng: { en: 'Each job is a stage. The current one is still running. The last one needs your approval.', ar: 'كل وظيفة مرحلة. المرحلة الحالية ما زالت تعمل، والأخيرة تنتظر موافقتك.' },
-  nextName: { en: 'Your team', ar: 'فريقك' }, nextStop: { en: 'Next stop', ar: 'المحطة التالية' }, nextWhen: { en: 'You decide', ar: 'القرار لك' },
+  nextName: { en: 'Your team', ar: 'فريقك' }, nextWhen: { en: 'You decide', ar: 'القرار لك' },
   stage: { aast: { en: 'init', ar: 'init' }, pixelogic: { en: 'build', ar: 'build' }, crossworkers: { en: 'test', ar: 'test' }, minly: { en: 'deploy', ar: 'deploy' }, next: { en: 'review: you', ar: 'review: أنت' } },
   workH: { en: 'Where I’ve worked, and what I built', ar: 'أين عملت، وماذا بنيت' },
-  workIntro: { en: 'Each company starts with a short intro, then every project I worked on. Open a card for the details.', ar: 'تبدأ كل شركة بتعريف قصير، ثم كل مشروع عملت عليه. افتح أي بطاقة لترى التفاصيل.' },
+  workIntro: { en: 'Each company starts with a short intro and the projects that matter most. Open a card for the details, or show the rest.', ar: 'تبدأ كل شركة بتعريف قصير ثم أبرز المشاريع. افتح أي بطاقة لترى التفاصيل، أو اعرض بقية المشاريع.' },
   workHEng: { en: 'Pull requests', ar: 'طلبات الدمج' },
   workIntroEng: { en: 'My career as PRs. Click a commit to read the diff (in plain English, promise).', ar: 'مسيرتي على شكل طلبات دمج. اضغط على أي commit لقراءة التفاصيل.' },
   aboutCo: { en: 'About the company', ar: 'عن الشركة' },
@@ -53,7 +51,7 @@ const UI = {
   private: { en: 'Private code', ar: 'الكود خاص' },
   viewCode: { en: 'View code', ar: 'عرض الكود' },
   liveSite: { en: 'Live site', ar: 'الموقع' },
-  chip: { now: { en: 'Now', ar: 'الآن' }, done: { en: 'Delivered', ar: 'تم التسليم' }, school: { en: 'Graduated', ar: 'تخرّج' } },
+  chip: { now: { en: 'Now', ar: 'الآن' }, done: { en: 'Past role', ar: 'سابقاً' }, school: { en: 'Graduated', ar: 'تخرّج' } },
   merged: { en: 'Merged', ar: 'تم الدمج' }, open: { en: 'Open', ar: 'مفتوح' },
   wantsMerge: { en: 'bassam wants to merge {n} commits into', ar: 'bassam يريد دمج {n} commits في' },
   mergedInto: { en: 'bassam merged {n} commits into', ar: 'bassam دمج {n} commits في' },
@@ -66,7 +64,7 @@ const UI = {
   skillsH: { en: 'Skills', ar: 'المهارات' },
   skillsIntro: { en: 'What I use, grouped by where it lives.', ar: 'ما أستخدمه، مقسّماً حسب مكانه.' },
   skillsHEng: { en: 'package.json', ar: 'package.json' },
-  contactH: { en: 'Ready for delivery?', ar: 'جاهز للتسليم؟' },
+  contactH: { en: 'Let’s talk', ar: 'لنتحدث' },
   contactText: { en: 'If your team needs someone who can lead a squad, talk to clients and still ship the hard parts, I’d love to hear from you. Email is the fastest way to reach me.', ar: 'إذا كان فريقك يحتاج شخصاً يقود فريقاً ويتحدث مع العملاء ويبني الأجزاء الصعبة بنفسه، يسعدني أن أسمع منك. البريد الإلكتروني هو الأسرع.' },
   mergeH: { en: 'This branch has no conflicts with your base branch', ar: 'لا توجد تعارضات مع فرعك الأساسي' },
   mergeP: { en: 'Merging is blocked: waiting for a review from you. Approving opens an email to me.', ar: 'الدمج متوقف: بانتظار مراجعتك. الموافقة تفتح رسالة بريد إليّ.' },
@@ -88,7 +86,7 @@ const UI = {
 let lang = Lang.EN;
 let view = View.RECRUITER;
 const filters = {};
-const collapsed = {};
+let collapsed = {};
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const t = v => (v == null ? '' : typeof v === 'string' ? v : v[lang] ?? v.en);
 const ext = href => `href="${href}" target="_blank" rel="noopener"`;
@@ -97,8 +95,7 @@ const isEng = () => view === View.ENGINEER;
 const isStory = () => view === View.STORY;
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 
-const LOGO = '<svg class="logo" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="5" width="26" height="22" rx="3" fill="#F2B705" stroke="#13203A" stroke-width="2"/><path d="M2 12h26" stroke="#13203A" stroke-width="2"/><rect x="12" y="5" width="6" height="7" fill="#13203A"/></svg>';
-const TRUCK = '<svg viewBox="0 0 46 40" aria-hidden="true"><rect x="2" y="8" width="26" height="20" rx="3" fill="#F2B705" stroke="#13203A" stroke-width="2"/><path d="M28 14h8l7 7v7H28z" fill="#E8ECF2" stroke="#13203A" stroke-width="2" stroke-linejoin="round"/><circle cx="11" cy="31" r="4" fill="#13203A"/><circle cx="35" cy="31" r="4" fill="#13203A"/><path d="M8 14h10" stroke="#13203A" stroke-width="2"/></svg>';
+const LOGO = '<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#13203A"/><g fill="none" stroke="#F2B705" stroke-width="7" stroke-linejoin="miter"><path d="M12 14v36h9a10 10 0 0 0 0-20h-9h7a8 8 0 0 0 0-16z"/><path d="M36 14h18L36 50h18"/></g></svg>';
 
 /* ---------- bar ---------- */
 const NAV_KEYS = ['about', 'route', 'work', 'side', 'contact'];
@@ -107,7 +104,7 @@ function renderBar() {
   const themeLabel = t(theme() === Theme.DARK ? UI.themeToLight : UI.themeToDark);
   const links = isStory()
     ? [['about', n.about], [`co-${COMPANIES[0].id}`, n.work], ['side', n.side], ['arcade', GUI.arcadeH], ['contact', n.contact]].map(([k, l]) => `<a href="#s-${k}" data-jump="${k}">${t(l)}</a>`).join('')
-    : NAV_KEYS.map(k => `<a href="#${k}">${t(n[k])}</a>`).join('');
+    : NAV_KEYS.filter(k => isEng() || k !== 'route').map(k => `<a href="#${k}">${t(n[k])}</a>`).join('');
   const views = Object.values(View).map(v => `<button type="button" role="menuitemradio" aria-checked="${v === view}" data-view-btn="${v}">
       <b>${t(UI.views[v])}</b><small>${t(UI.viewNotes[v])}</small></button>`).join('');
   $('bar').innerHTML = `<div class="wrap">
@@ -153,9 +150,9 @@ function renderAbout() {
   $('about').innerHTML = `<div class="wrap">
     ${sectionH(ABOUT)}
     <div class="about-grid">
-      <div class="about-text rv">${ABOUT.paras.map(p => `<p>${t(p)}</p>`).join('')}</div>
+      <div class="about-text rv">${(isEng() ? ABOUT.paras : [ABOUT.paras[1]]).map(p => `<p>${t(p)}</p>`).join('')}</div>
       <aside class="about-facts rv" aria-labelledby="facts-h"><h3 id="facts-h">${t(ABOUT.factsH)}</h3>
-        <dl>${ABOUT.facts.map(f => `<div><dt><span aria-hidden="true">${f.icon}</span> ${t(f.k)}</dt><dd>${t(f.v)}</dd></div>`).join('')}</dl>
+        <dl>${ABOUT.facts.filter(f => isEng() || !f.inHero).map(f => `<div><dt><span aria-hidden="true">${f.icon}</span> ${t(f.k)}</dt><dd>${t(f.v)}</dd></div>`).join('')}</dl>
         <div class="ctas">${cvBtns()}</div>
       </aside>
     </div>
@@ -164,6 +161,7 @@ function renderAbout() {
   </div>`;
 }
 function renderLife() {
+  if (!isEng()) { $('life').innerHTML = ''; return; }
   $('life').innerHTML = `<div class="wrap">
     ${sectionH(LIFE)}
     <p class="intro">${t(LIFE.intro)}</p>
@@ -173,13 +171,14 @@ function renderLife() {
 
 /* ---------- view switcher ---------- */
 const ICON = Object.freeze({
-  package: '<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8M7.5 5.5l9 5"/></svg>',
+  person: '<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
   terminal: '<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>',
   slides: '<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="m10 8 4 2.5-4 2.5Z"/><path d="M7 21h10M12 17v4"/></svg>',
   calendar: '<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
 });
-const VIEW_ICON = { [View.RECRUITER]: ICON.package, [View.ENGINEER]: ICON.terminal, [View.STORY]: ICON.slides };
+const VIEW_ICON = { [View.RECRUITER]: ICON.person, [View.ENGINEER]: ICON.terminal, [View.STORY]: ICON.slides };
 function renderModes() {
+  if (!isEng()) { $('modes').innerHTML = ''; return; }
   $('modes').innerHTML = `<div class="modes" role="group" aria-label="${t(UI.modesH)}">
     <span class="modes-h">${t(UI.modesH)}</span>
     <div class="modes-row">${Object.values(View).map(v => `<button type="button" class="mode" data-mode="${v}" aria-pressed="${v === view}" aria-label="${t(UI.views[v])}: ${t(UI.viewNotes[v])}">
@@ -208,25 +207,17 @@ function renderHero() {
       </div>
       <div class="avatar-row"><img class="avatar" src="assets/bassam.jpg" alt="${t(UI.photoAlt)}" width="72" height="72"><span class="mono handle">@bassamZakaria</span></div>` : `<span class="kicker">${t(UI.kicker)}</span>`}
       <h1>${t(UI.name)}</h1>
-      <p class="role">${t(UI.role)}</p>
-      <p class="pitch">${t(UI.pitch)}</p>
+      <p class="role">${t(isEng() ? UI.role : UI.roleShort)}</p>
+      <p class="pitch">${t(isEng() ? UI.pitch : UI.pitchShort)}</p>
       <p class="seeking"><b>${t(UI.seekingK)}:</b> ${t(UI.seeking)}</p>
-      <div class="ctas">${contactBtns()}<a class="btn" href="${CV_SHORT}" download>${t(UI.cv)}</a></div>
+      ${isEng() ? `<div class="ctas">${contactBtns()}<a class="btn" href="${CV_SHORT}" download>${t(UI.cv)}</a></div>` : `<div class="ctas"><a class="btn primary" href="mailto:${EMAIL}">${t(UI.email)}</a><a class="btn" href="${CV_SHORT}" download>${t(UI.cv)}</a></div>
+      <p class="links hero-links"><a ${ext(LINKEDIN)}>LinkedIn</a><a ${ext(GITHUB)}>GitHub</a><a ${ext(BOOK)}>${t(UI.book)}</a></p>`}
     </div>`;
   const right = isEng()
     ? `<div class="term rv" aria-label="Terminal"><div class="tbar"><i></i><i></i><i></i></div><pre id="term" aria-live="off"></pre></div>`
-    : `<div class="label-card rv">
-        <div class="head"><span>${t(UI.label)}</span></div>
-        <div class="label-top"><img class="label-photo" src="assets/bassam.jpg" alt="${t(UI.photoAlt)}" width="104" height="104"><div class="label-id"><b>${t(UI.name)}</b></div></div>
-        <dl>
-          <dt>${t(UI.from)}</dt><dd>${t(UI.fromV)}</dd>
-          <dt>${t(UI.now)}</dt><dd>${t(UI.nowV)}</dd>
-          <dt>${t(UI.to)}</dt><dd>${t(UI.toV)}</dd>
-          <dt>${t(UI.status)}</dt><dd><span class="dot-live" aria-hidden="true"></span>${t(UI.statusV)}</dd>
-        </dl>
-      </div>`;
+    : `<figure class="hero-photo rv"><img src="assets/bassam.jpg" alt="${t(UI.photoAlt)}" width="520" height="520"></figure>`;
   $('hero').innerHTML = `<div class="hero">${left}${right}</div>
-    <div class="stats">${STATS.map(s => `<div class="stat rv"><b data-count="${s.n}" data-prefix="${s.prefix || ''}" data-suffix="${s.suffix}">${s.prefix || ''}${s.n}${s.suffix}</b><span>${t(s.label)}</span></div>`).join('')}</div>`;
+    <div class="stats${isEng() ? '' : ' brief'}">${STATS.filter(s => isEng() || s.brief).map(s => `<div class="stat rv"><b data-count="${s.n}" data-prefix="${s.prefix || ''}" data-suffix="${s.suffix}">${s.prefix || ''}${s.n}${s.suffix}</b><span>${t(s.label)}</span></div>`).join('')}</div>`;
   if (isEng()) typeTerminal();
 }
 
@@ -257,27 +248,26 @@ function typeTerminal() {
 
 /* ---------- route / pipeline ---------- */
 function routeStops() {
-  const past = [...COMPANIES].reverse().map(c => ({ id: c.id, kind: c.kind, name: c.org, role: c.role, when: c.when, label: isEng() ? UI.stage[c.id] : c.stop }));
-  return [...past, { id: 'next', kind: 'next', name: UI.nextName, when: UI.nextWhen, label: isEng() ? UI.stage.next : UI.nextStop }];
+  const past = [...COMPANIES].reverse().map(c => ({ id: c.id, kind: c.kind, name: c.org, role: c.role, when: c.when, label: UI.stage[c.id] }));
+  return [...past, { id: 'next', kind: 'next', name: UI.nextName, when: UI.nextWhen, label: UI.stage.next }];
 }
 function nodeIcon(s) {
-  if (isEng()) return { school: '✓', done: '✓', now: '⟳', next: '?' }[s.kind];
-  return { school: '✓', done: '✓', now: '●', next: lang === Lang.AR ? '←' : '→' }[s.kind];
+  return { school: '✓', done: '✓', now: '⟳', next: '?' }[s.kind];
 }
 function renderRoute() {
+  if (!isEng()) { $('route').innerHTML = ''; return; }
   const stops = routeStops();
   $('route').innerHTML = `<div class="wrap">
-    <h2 id="route-h">${t(isEng() ? UI.routeHEng : UI.routeH)}</h2>
-    <p class="intro">${t(isEng() ? UI.routeIntroEng : UI.routeIntro)}</p>
+    <h2 id="route-h">${t(UI.routeHEng)}</h2>
+    <p class="intro">${t(UI.routeIntroEng)}</p>
     <div class="route rv" id="track">
       <span class="fill" id="fill"></span>
-      ${isEng() ? '' : `<span class="truck" id="truck">${TRUCK}</span>`}
       ${stops.map((s, i) => `<button type="button" class="stop ${s.kind === 'school' ? 'done' : s.kind}" data-i="${i}" data-go="${s.id === 'next' ? 'contact' : 'co-' + s.id}">
         <span class="node" aria-hidden="true">${nodeIcon(s)}</span>
         <span class="st">${t(s.label)}</span><span class="sn">${t(s.name)}</span>${s.role ? `<span class="srole">${t(s.role)}</span>` : ''}<span class="sw">${t(s.when)}</span>
       </button>`).join('')}
     </div></div>`;
-  $('track').querySelectorAll('.stop').forEach(b => b.onclick = () => { moveTruck(+b.dataset.i); jump(b.dataset.go); });
+  $('track').querySelectorAll('.stop').forEach(b => b.onclick = () => { moveRoute(+b.dataset.i); jump(b.dataset.go); });
 }
 function stopCenter(i) {
   const track = $('track'), stop = track.querySelectorAll('.stop')[i];
@@ -286,17 +276,16 @@ function stopCenter(i) {
   const x = (r.left + r.width / 2) - tr.left;
   return lang === Lang.AR ? tr.width - x : x;
 }
-function moveTruck(i) {
+function moveRoute(i) {
   const track = $('track'); if (!track) return;
   const stops = track.querySelectorAll('.stop');
   if (!stops[i]) return;
   stops.forEach((s, k) => s.classList.toggle('on', k === i));
-  const fill = $('fill'), truck = $('truck');
+  const fill = $('fill');
   const vertical = matchMedia('(max-width: 760px)').matches;
   const start = stopCenter(0);
   if (vertical) { fill.style.width = ''; fill.style.height = `${stops[i].offsetTop + 6}px`; return; }
   fill.style.height = ''; fill.style.width = `${Math.max(0, stopCenter(i) - start)}px`;
-  if (truck) truck.style.insetInlineStart = `${stopCenter(i)}px`;
 }
 const nowIndex = () => routeStops().findIndex(s => s.kind === Kind.NOW);
 
@@ -313,18 +302,28 @@ document.addEventListener('click', e => {
   f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
   f.className = 'yt-frame'; b.replaceWith(f);
 });
-const toggleLabel = c => !collapsed[c.id] ? t(UI.hideProjects) : c.projects.length === 1 ? t(UI.showProject) : t(UI.showProjects).replace('{n}', c.projects.length);
-const collapseBtn = c => `<button class="btn co-toggle" type="button" data-collapse="${c.id}" aria-controls="body-${c.id}" aria-expanded="${!collapsed[c.id]}">${toggleLabel(c)}</button>`;
-const bodyAttrs = c => `id="body-${c.id}"${collapsed[c.id] ? ' hidden' : ''}`;
+const SIDE_ID = 'side';
+const isCollapsed = id => collapsed[id] ?? !isEng();
+const featuredOf = c => { const f = c.projects.filter(p => (c.featured ?? []).includes(p.id)); return c.projects.length - f.length === 1 ? c.projects : f; };
+const restOf = c => isEng() ? c.projects : c.projects.filter(p => !featuredOf(c).includes(p));
+const sideRest = () => SIDE.filter(p => p.group !== SideGroup.SIDE);
+const hiddenCount = id => id === SIDE_ID ? sideRest().length : restOf(COMPANIES.find(x => x.id === id)).length;
+function toggleLabel(id) {
+  const n = hiddenCount(id);
+  if (isEng()) return !isCollapsed(id) ? t(UI.hideProjects) : n === 1 ? t(UI.showProject) : t(UI.showProjects).replace('{n}', n);
+  return !isCollapsed(id) ? t(UI.showFewer) : n === 1 ? t(UI.showMoreOne) : t(UI.showMore).replace('{n}', n);
+}
+const collapseOwner = id => id === SIDE_ID ? '' : `<span class="sr"> (${t(COMPANIES.find(x => x.id === id).org)})</span>`;
+const collapseBtn = id => `<button class="btn co-toggle" type="button" data-collapse="${id}" aria-controls="body-${id}" aria-expanded="${!isCollapsed(id)}"><span class="tl">${toggleLabel(id)}</span>${collapseOwner(id)}</button>`;
+const bodyAttrs = id => `id="body-${id}"${isCollapsed(id) ? ' hidden' : ''}`;
 function setCollapsed(id, v) {
   collapsed[id] = v;
-  const c = COMPANIES.find(x => x.id === id);
-  const b = document.querySelector(`[data-collapse="${id}"]`); if (b) { b.setAttribute('aria-expanded', String(!v)); b.textContent = toggleLabel(c); }
+  const b = document.querySelector(`[data-collapse="${id}"]`); if (b) { b.setAttribute('aria-expanded', String(!v)); b.querySelector('.tl').textContent = toggleLabel(id); }
   const body = $('body-' + id); if (body) body.hidden = v;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-collapse]'); if (!b) return;
-  setCollapsed(b.dataset.collapse, !collapsed[b.dataset.collapse]);
+  setCollapsed(b.dataset.collapse, !isCollapsed(b.dataset.collapse));
 });
 document.addEventListener('click', e => { const a = e.target.closest('[data-jump]'); if (!a) return; e.preventDefault(); jump(a.dataset.jump); });
 const linkList = links => (links || []).map(l => `<a ${ext(l.href)}>${t(l.label)}</a>`).join('');
@@ -348,7 +347,7 @@ function cardRecruiter(p, c) {
       ${p.points.length ? `<ul>${p.points.map(x => `<li>${t(x)}</li>`).join('')}</ul>` : ''}
       <p class="stack">${p.stack}</p>
       <div class="links">${linkList(p.links)}${code}</div>`;
-  return `<div class="card rv${p.flow ? ' wide' : ''}${p.highlight ? ' hl' : ''}" id="p-${p.id}" data-cats="${p.cats.join(' ')}">
+  return `<div class="card rv${p.flow ? ' wide' : ''}${p.highlight && isEng() ? ' hl' : ''}" id="p-${p.id}" data-cats="${p.cats.join(' ')}">
     <div class="top">
       <span class="impact">${t(p.impact)}</span>
       <${cardTag(c, p)}>${t(p.name)}</${cardTag(c, p)}>
@@ -389,6 +388,7 @@ function applyFilter(id) {
 
 function companyRecruiter(c) {
   const chip = `<span class="chip ${c.kind}">${t(UI.chip[c.kind])}</span>`;
+  const rest = restOf(c);
   return `<div class="company" id="co-${c.id}">
     <div class="co-head rv">
       <div class="co-mark${mark(c).length > 2 ? ' long' : ''}" aria-hidden="true">${mark(c)}</div>
@@ -398,14 +398,15 @@ function companyRecruiter(c) {
         <p class="role">${t(c.role)}</p>
         <p class="about"><span class="sr">${t(UI.aboutCo)}: </span>${t(c.about)}</p>
         <div class="links">${linkList(c.links)}</div>
-        ${c.videos ? `<div class="co-videos">${videoList(c.videos)}</div>` : ''}
-        ${collapseBtn(c)}
       </div>
     </div>
-    <div data-scope="${c.id}" ${bodyAttrs(c)}>
-      ${filterBar(c.id, c.projects)}
-      ${projectList(c, items => `<div class="grid">${items.map(p => cardRecruiter(p, c)).join('')}</div>`)}
-    </div>
+    <div class="grid">${featuredOf(c).map(p => cardRecruiter(p, null)).join('')}</div>
+    ${rest.length ? `${collapseBtn(c.id)}
+    <div data-scope="${c.id}" ${bodyAttrs(c.id)}>
+      ${c.videos ? `<div class="co-videos">${videoList(c.videos)}</div>` : ''}
+      ${filterBar(c.id, rest)}
+      ${projectList({ ...c, projects: rest }, items => `<div class="grid">${items.map(p => cardRecruiter(p, c)).join('')}</div>`)}
+    </div>` : ''}
   </div>`;
 }
 
@@ -424,14 +425,14 @@ function companyEngineer(c) {
       <div class="pr-head">
         <p class="pr-title">feat(career): ${t(c.role)} @ ${t(c.org)} <span class="num">#${c.pr}</span></p>
         ${state}<span class="pr-meta">${meta} <code>${c.id}:main</code> ← <code>bassam:${c.id}</code> · ${t(c.when)}${open ? ` · ${t(UI.stillRunning)}` : ''}</span>
-        ${collapseBtn(c)}
+        ${collapseBtn(c.id)}
       </div>
       <div class="pr-body">
         <div data-scope="${c.id}">
           <p class="pr-desc">${t(c.about)}</p>
           <div class="links" style="margin-bottom:14px">${linkList(c.links)}</div>
           ${c.videos ? `<div class="co-videos">${videoList(c.videos)}</div>` : ''}
-          <div ${bodyAttrs(c)}>
+          <div ${bodyAttrs(c.id)}>
             ${filterBar(c.id, c.projects)}
             ${projectList(c, items => `<div class="commits">${items.map(p => commitRow(p)).join('')}</div>`)}
           </div>
@@ -476,15 +477,15 @@ const projectList = (c, list) => c.groups ? groupedList(c.groups, c.projects, li
 function renderSide() {
   const codeLink = p => p.private ? `<span class="private">${t(UI.private)}</span>` : `<a ${ext(`${GITHUB}/${p.repo}`)}>${t(UI.viewCode)}</a>`;
   const live = p => p.live ? `<a ${ext(p.live)}>${t(UI.liveSite)}</a>` : '';
-  const list = items => isEng()
+  const list = (items, tag = 'h4') => isEng()
     ? `<div class="commits rv">${items.map(p => commitRow({ ...p, impact: { en: p.stack, ar: p.stack }, private: false }, live(p) + codeLink(p))).join('')}</div>`
     : `<div class="grid">${items.map(p => `<div class="card rv" id="p-${p.id}">
-        <div class="top"><h4 class="card-h">${t(p.name)}</h4><p class="tag">${t(p.tagline)}</p></div>
+        <div class="top"><${tag} class="card-h">${t(p.name)}</${tag}><p class="tag">${t(p.tagline)}</p></div>
         <details><summary>${t(UI.details)}</summary><div class="body">
           ${p.points.length ? `<ul>${p.points.map(x => `<li>${t(x)}</li>`).join('')}</ul>` : ''}
           <p class="stack">${p.stack}</p><div class="links">${live(p)}${codeLink(p)}</div>
         </div></details></div>`).join('')}</div>`;
-  const body = sideGroups(list);
+  const body = isEng() ? sideGroups(list) : `${list(SIDE.filter(p => p.group === SideGroup.SIDE), 'h3')}${collapseBtn(SIDE_ID)}<div ${bodyAttrs(SIDE_ID)}>${groupedList(SIDE_GROUPS, sideRest(), list, 'h3')}</div>`;
   $('side').innerHTML = `<div class="wrap"><h2>${t(isEng() ? UI.sideHEng : UI.sideH)}</h2><p class="intro">${t(UI.sideIntro)}</p>${body}</div>`;
 }
 
@@ -507,7 +508,7 @@ ${groups}
     return;
   }
   $('skills').innerHTML = `<div class="wrap"><h2>${t(UI.skillsH)}</h2><p class="intro">${t(UI.skillsIntro)}</p>
-    <div class="skills">${SKILLS.map(g => `<div class="skill-group rv"><h3>${t(g.group)}</h3><div class="tags">${g.items.map(i => `<span>${t(i)}</span>`).join('')}</div></div>`).join('')}</div></div>`;
+    <dl class="skill-list rv">${SKILLS.map(g => `<div><dt>${t(g.group)}</dt><dd>${g.items.map(i => `<bdi>${t(i)}</bdi>`).join(t(UI.listSep))}</dd></div>`).join('')}</dl></div>`;
 }
 
 /* ---------- contact ---------- */
@@ -550,7 +551,7 @@ function renderAsk() {
   clearInterval(typing); typing = null;
   answerEl.innerHTML = `<p>${t(UI.askHello)}</p>`;
   qs.innerHTML = '';
-  QA.forEach(item => {
+  QA.filter(item => isStory() || $(item.target)?.matches(':not(:empty)')).forEach(item => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'q'; b.textContent = t(item.q);
     b.onclick = () => answer(item, b); qs.appendChild(b);
   });
@@ -569,7 +570,7 @@ function answer(item, btn) {
 function jump(id) {
   if (isStory()) return storyJump(id);
   const el = $(id); if (!el) return;
-  const co = el.closest('.company'); if (co && collapsed[co.id.slice(3)]) setCollapsed(co.id.slice(3), false);
+  const body = el.closest('[id^="body-"]'); if (body?.hidden) setCollapsed(body.id.slice(5), false);
   if (el.tagName === 'DETAILS') el.open = true;
   const card = el.closest('.card'); const det = card?.querySelector('details'); if (det) det.open = true;
   const scope = el.closest('[data-scope]'); if (scope && el.hidden) { const id = scope.dataset.scope; filters[id] = 'all'; applyFilter(id); }
@@ -584,7 +585,7 @@ function observe() {
   io = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.classList.add('in');
-    if (e.target.id === 'track') setTimeout(() => moveTruck(nowIndex()), 200);
+    if (e.target.id === 'track') setTimeout(() => moveRoute(nowIndex()), 200);
     e.target.querySelectorAll?.('[data-count]').forEach(countUp);
     if (e.target.matches('[data-count]')) countUp(e.target);
     io.unobserve(e.target);
@@ -649,7 +650,7 @@ function syncUrl() {
 }
 function theme() { return document.documentElement.dataset.theme === Theme.DARK ? Theme.DARK : Theme.LIGHT; }
 function setTheme(th) { document.documentElement.dataset.theme = th; store.set('theme', th); renderBar(); }
-function setView(v) { if (v === view) return; view = v; store.set('view', v); syncUrl(); render(); }
+function setView(v) { if (v === view) return; view = v; collapsed = {}; store.set('view', v); syncUrl(); render(); }
 function setLang(l) { lang = l; store.set('lang', l); syncUrl(); render(); }
 
 const params = new URLSearchParams(location.search);
@@ -661,5 +662,5 @@ if (params.get('view') === LEGACY_GAME_VIEW) syncUrl();
 askBtn.onclick = () => setPanel(panel.hidden);
 $('close').onclick = () => { setPanel(false); askBtn.focus(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { setPanel(false); askBtn.focus(); } });
-addEventListener('resize', () => { const tr = $('track'); if (tr?.classList.contains('in')) moveTruck([...tr.querySelectorAll('.stop')].findIndex(s => s.classList.contains('on'))); });
+addEventListener('resize', () => { const tr = $('track'); if (tr?.classList.contains('in')) moveRoute([...tr.querySelectorAll('.stop')].findIndex(s => s.classList.contains('on'))); });
 render();

@@ -4,7 +4,7 @@ Personal portfolio of Bassam Zakaria: **https://bassamzakaria.vercel.app** (Verc
 
 Static files, no framework and no build step. English and Arabic (`?lang=ar`), and three views of the same content:
 
-- **Recruiter** (default): the career as a shipment route, company intros and project cards.
+- **Recruiter** (default): a short hero with photo, then each company with its top projects (no career timeline or shipping theme); the rest open with "Show more".
 - **Engineer** (`?view=engineer`): the career as pull requests, commits, CI checks and a `package.json`.
 - **Story** (`?view=story`; old `?view=game` links land here): the career as a full-screen slideshow, always dark. One chapter per company (oldest first), project tiles that open a details sheet, a chapter scrubber, optional autoplay, arrow keys and swipe (flipped in Arabic), `#s-<slide>` deep links, and an arcade slide with two mini-games based on real projects (Chat Guard for the bilingual AI chat moderation, Delivery Rush for the Hollywood delivery system).
 
@@ -23,12 +23,13 @@ Static files, no framework and no build step. English and Arabic (`?lang=ar`), a
 
 Everything lives in `assets/data.js`. Every text field has `en` and `ar`.
 
-- `COMPANIES`: newest first. Each has an `about` intro, `links`, the engineer-view `checks` and `comments`, and `projects`. Each project has `cats` (filter chips), `tagline`, `impact`, `role`, `points`, `stack`, optional `links`, and a `commit` message and `sha` for the engineer view. `flow: true` adds the moderation flow diagram. `groups` (with a `WorkGroup` `group` on each project) splits a company's projects under subheadings, as Minly does; groups that share a `part` (like `SOFTWARE_HOUSE`) are nested under one heading.
-- `SIDE`: projects outside work. `group` (a `SideGroup` member, required) picks the subheading from `SIDE_GROUPS` (Side, Showcase, Fun). `repo` links to `github.com/bassamZakaria/<repo>`; `live` adds a live-site link; `private: true` shows a note instead of a code link.
-- `assets/bassam.jpg`: the photo on the shipping label and the engineer-view avatar.
-- `ABOUT`: the "Hi, I'm Bassam" intro under the hero (paragraphs, quick facts, "How I work" cards). `LIFE`: the "Off the clock" hobbies section above Contact. Both show in every view.
-- `STATS`, `SKILLS`, `QA` (the "Ask me" answers; `target` is the element id to scroll to: `co-<company>` or `p-<project>`).
-- To add a job: add it at the top of `COMPANIES` with `kind: Kind.NOW`, and change the previous one to `Kind.DONE`.
+- `COMPANIES`: newest first. Each has an `about` intro, `featured` (project ids the recruiter view shows before "Show more"), `links`, the engineer-view `checks` and `comments`, and `projects`. Each project has `cats` (filter chips), `tagline`, `impact`, `role`, `points`, `stack`, optional `links`, and a `commit` message and `sha` for the engineer view. `flow: true` adds the moderation flow diagram. `groups` (with a `WorkGroup` `group` on each project) splits a company's projects under subheadings, as Minly does; groups that share a `part` (like `SOFTWARE_HOUSE`) are nested under one heading.
+- `SIDE`: projects outside work. `group` (a `SideGroup` member, required) picks the subheading from `SIDE_GROUPS` (Side, Showcase, Fun). The recruiter view shows the Side group and puts the rest behind "Show more". `repo` links to `github.com/bassamZakaria/<repo>`; `live` adds a live-site link; `private: true` shows a note instead of a code link.
+- `assets/bassam.jpg`: the recruiter hero photo, the engineer-view avatar and the story title slide.
+- `ABOUT`: the "Hi, I'm Bassam" intro under the hero (paragraphs, quick facts, "How I work" cards). `LIFE`: the "Off the clock" hobbies section above Contact. The recruiter view shows only the second paragraph and skips `LIFE`; the engineer and story views show everything.
+- `STATS` (`brief: true` marks the 3 the recruiter hero shows), `SKILLS`, `QA` (the "Ask me" answers; `target` is the element id to scroll to: `co-<company>` or `p-<project>`).
+- To add a job: add it at the top of `COMPANIES` with `kind: Kind.NOW`, and change the previous one to `Kind.DONE`, and give it `featured: [...]` (project ids the recruiter view shows before "Show more"; if only one would be left hidden, all are shown).
+- `ABOUT.facts` with `inHero: true` are left out of the recruiter Quick facts because the hero already says them.
 
 ## Run locally
 
