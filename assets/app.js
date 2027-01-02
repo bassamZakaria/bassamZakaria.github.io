@@ -404,10 +404,10 @@ function companyRecruiter(c) {
         <div class="links">${linkList(c.links)}</div>
       </div>
     </div>
+    ${c.videos ? `<div class="co-videos rv">${videoList(c.videos)}</div>` : ''}
     <div class="grid">${featuredOf(c).map(p => cardRecruiter(p, null)).join('')}</div>
     ${rest.length ? `${collapseBtn(c.id)}
     <div data-scope="${c.id}" ${bodyAttrs(c.id)}>
-      ${c.videos ? `<div class="co-videos">${videoList(c.videos)}</div>` : ''}
       ${filterBar(c.id, rest)}
       ${projectList({ ...c, projects: rest }, items => `<div class="grid">${items.map(p => cardRecruiter(p, c)).join('')}</div>`)}
     </div>` : ''}
