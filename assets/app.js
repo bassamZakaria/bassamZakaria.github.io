@@ -342,7 +342,8 @@ function flowDiagram() {
 
 function cardRecruiter(p, c) {
   const code = p.private ? `<span class="private">${t(UI.private)}</span>` : '';
-  const body = `${videoList(p.videos)}
+  const companyVids = COMPANIES.flatMap(x => x.videos || []).map(v => v.id);
+  const body = `${videoList(p.videos?.filter(v => !companyVids.includes(v.id)))}
       ${p.flow ? flowDiagram() : ''}
       ${p.points.length ? `<ul>${p.points.map(x => `<li>${t(x)}</li>`).join('')}</ul>` : ''}
       <p class="stack">${p.stack}</p>

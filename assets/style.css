@@ -282,6 +282,7 @@ h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin: 0 0 8px; font-
 .yt:hover .yt-play svg { transform: scale(1.1); }
 .yt-wrap figcaption { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
 .co-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 380px)); gap: 12px; margin-top: 14px; }
+[data-view="recruiter"] .co-videos { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px; margin: 0 0 24px; }
 
 /* project groups (Projects section and grouped companies) */
 .pgroup + .pgroup { margin-top: 40px; }
